@@ -1,0 +1,25 @@
+[
+ {
+  "name": "9G4P",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGUAUAGAGGAUGGAACGGGCAGCCAUCGCCCGCC",
+     "count": 1,
+     "modifications": [
+      {
+       "basePosition": 32,
+       "modificationType": "CCD_CBV"
+      }
+     ]
+    }
+   },
+   {
+    "rnaSequence": {
+     "sequence": "GGCGGGAGAUGAGGAUUGUCACCCUCCUAUACC",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

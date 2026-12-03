@@ -1,0 +1,34 @@
+name: r2429_strict_diverse
+description: >
+  R2429 strict_diverse_20260703 arm, MSA ON + 9KGG template. Run in MAIN (fleet_predict passes
+  --load_strict False; bpp/chemmap/self-conditioning arms drop as unexpected keys; arch falls back
+  to protenix_base_default_v1.0.0). Documented main-vs-worktree cost <=~0.01 lDDT.
+  🚨 The M1435 finding that these ckpts DISOBEY the token-3D template was a checkpoint x
+  COMPLEX-CONTEXT interaction: with a 562-aa protein dominating the tokens, m1/m2 formed the pinned
+  motif only 9%; on an RNA-ONLY task with an RNA-only pin every member formed it 100%. R2429 is
+  RNA-only single-chain, i.e. the regime where they behaved -- but the documented rule is to
+  SMOKE-TEST template obedience before committing, which is what this spec is for.
+  m3 excluded from the template arm: trained no-3dt, so it cannot use the 9KGG pin.
+  m4 is rnaonly scope; harmless here (single RNA chain, nothing to delete).
+checkpoints:
+- id: sd_m1_complex_3dt
+  ckpt_dir: release_data/checkpoints/strict_diverse_20260703
+  model_name: m1_sc48_complex_3dt_chem_s3499
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+- id: sd_m2_complex_3dt
+  ckpt_dir: release_data/checkpoints/strict_diverse_20260703
+  model_name: m2_sc48_complex_3dt_bpp_s5499
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+- id: sd_m4_rnaonly_3dt
+  ckpt_dir: release_data/checkpoints/strict_diverse_20260703
+  model_name: m4_scgrid_rnaonly_3dt_bpp_s22499
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: plddt

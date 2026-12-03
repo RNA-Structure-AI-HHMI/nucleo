@@ -1,0 +1,38 @@
+{
+  "protein_chain": "A",
+  "domains": [
+    {
+      "pdb": "6DU4",
+      "src_chain": "A",
+      "target_ranges": [
+        [
+          5,
+          291
+        ]
+      ],
+      "pinned": 277,
+      "seq_mismatches_skipped": 0
+    },
+    {
+      "pdb": "6M1U",
+      "src_chain": "A",
+      "target_ranges": [
+        [
+          310,
+          381
+        ],
+        [
+          513,
+          562
+        ]
+      ],
+      "pinned": 122,
+      "seq_mismatches_skipped": 0
+    }
+  ],
+  "rna": "templates/src/M1435_rna_4plx.pdb",
+  "rna_chains": {
+    "B": 18,
+    "C": 42
+  }
+}

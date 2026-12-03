@@ -1,0 +1,20 @@
+# Single-ckpt spec for the atom-template/contact specialist (R2387 NAD+ pocket).
+# Run as a SEPARATE fleet_predict invocation, one per conditioning input JSON
+# (fleet_inputs/specialist/{atomtpl_nad,atomtpl_contact_nad,contact_nad}.json).
+# Complex ckpt (rnaonly:false) -> predicts NAD+ -> emit as HETATM.
+name: specialist_atomT_contact
+description: >
+  ITT atom-template + contact specialist for the R2387 NAD+ pocket. use_contact +
+  use_atom_template ON so the model CONSUMES conditioning.atom_template_cif /
+  contact_pairs from the input JSON. MSA on; 3D-template (C1') off (the pocket comes
+  from the atom-template, not the C1' template).
+checkpoints:
+  - id: ITT_contact
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: true
+    use_atom_template: true
+    description: ITT specialist, atom-template + contact conditioning (NAD+ pocket)

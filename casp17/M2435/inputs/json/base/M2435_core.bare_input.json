@@ -1,0 +1,71 @@
+[
+  {
+    "name": "M2435_core",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MALSKSMHARNRYKDKPPDFAYLASKYPDFKQHVQINLNGRVSLNFKDPEAVRALTCTLLREDFGLSIDIPLERLIPTVPLRLNYIHWVEDLIGHQDSDKSTLRRGIDIGTGASCIYPLLGATLNGWYFLATEVDDMCFNYAKKNVEQNNLSDLIKVVKVPQKTLLMDALKEESEIIYDFCMCNPPFFANQLEAKGVNSRNPRRPPPSSVNTGGITEIMAEGGELEFVKRIIHDSLQLKKRLRWYSCMLGKKCSLAPLKEELRIQGVPKVTYTEFCQGRTMRWALAWSFYDDVTVPSPPSKRRKLEKPRKPITFVVLASVMKELSLKASPLRSETAEGIVVVTTWIEKILTDLKVQHKRVPCGKEEVSLFLTAIENSWIHLRRKKRERVRQLREVPRAPEDVIQALEEKKPTPKESGNSQELARGPQERTPCGPALREGEAAAVEGPCPSQESLSQEENPEPTEDERSEEKGGVEVLESCQGSSNGAQDQEASEQFGSPVAERGKRLPGVAGQYLFKCLINVKKEVDDALVEMHWVEGQNRDLMNQLCTYIRNQIFRLVAVN",
+          "count": 1,
+          "unpairedMsaPath": "../../msa/M1435_A_protein.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGGUUUUUCUUUUCC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGUUUUGCUUUUUGGCCUUUCUUAAAAAAAAAAAAAGCAAAA",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "../../templates/M2435_token3d.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "template_slot_groups": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                5,
+                301
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                310,
+                381
+              ],
+              [
+                513,
+                562
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+]

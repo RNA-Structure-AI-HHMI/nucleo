@@ -1,0 +1,14 @@
+# sha256 of the release weights, paths relative to release_data/checkpoints/ (checked by scripts/fetch_weights.sh).
+# The kernel row is the prebuilt fused layer-norm kernel (torch 2.7.1, CUDA 12.8; sm_80, sm_90), placed in
+# nucleo/model/layer_norm/. The last row is the Protenix v1.0.0 base, which comes from upstream Protenix and is not
+# part of the release; it is checked when present.
+88a1d8ff7ba7e40632434067745e6cd0446fb154c6deaeb09895a99870d57d51  nucleo_post_casp.pt
+3d004b62af192e8bb168b0dc8c01da62e87c983b316ade516a8f5292382282ff  casp_fleet/PDB-1.pt
+fcc26b4af64a6d83a989504ba1653d92f4dc6614e12d4904ece4b1cccf3ac19c  casp_fleet/PDB-2.pt
+da4c45a75abb0f800cc0f2e0a8b41e8d0729418b24cc78c3168697b8b9ed68e7  casp_fleet/Distilled-1.pt
+9fc38e1383b57a2589cfbfedbc76c14db54307cee744f56bcc6fe7cb4ca079d1  casp_fleet/Distilled-2.pt
+c2ad537af7b9759498369c9c21580c6092ff239882956e6b82ad726a38b6ba6a  casp_fleet/Distilled-3.pt
+8e63e9ef33c42594f318434a77dcfe6c96006342dd2fa94e2ec92dbcfaa7754a  specialists/contact.pt
+e15335cf4541300c28341719903670045ef7ca6c4cd161d0a78b792680f245a7  specialists/atom_template_contacts.pt
+8fce443f5b1cd051f49f41d4978ca26b4e377e33851f89769e0fc653027472c7  kernels/torch2.7.1_cu128/fast_layer_norm_cuda_v2.so
+e850a6b16b3d254ba9a7f67cefd9b59e111fb2036ae036d2703d050aff6ab611  protenix_base_20250630_v1.0.0.pt

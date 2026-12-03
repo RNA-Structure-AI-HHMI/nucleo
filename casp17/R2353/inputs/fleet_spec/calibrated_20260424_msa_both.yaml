@@ -1,0 +1,128 @@
+# 10-effective-checkpoint fleet — each calibrated_20260424 ckpt run with
+# MSA on AND MSA off, pooled into a single inference call.
+#
+# Recommended invocation:
+#
+#   python fleet_predict.py \
+#     --fleet_spec fleet_specs/calibrated_20260424_msa_both.yaml \
+#     --input_json <bare>.json \
+#     --top_n 5 --max_per_ckpt 1 --rank_by plddt \
+#     --n_sample 5 --seeds 101,202,303
+#
+# At max_per_ckpt=1 over the 10 effective ckpts (5 underlying ckpts × {on, off}),
+# top-5 picks one slot per (ckpt × condition). Two msa-variants of the same
+# underlying ckpt CAN both occupy slots — this is intentional and is the
+# mechanism behind the mean-of-5 improvement (the ranker is free to take
+# both the msa-on and msa-off variants of a strong ckpt rather than being
+# forced to fill rank 2+ with a weaker ckpt). See PROVENANCE for analysis.
+#
+# Underlying ckpts come from calibrated_20260424.yaml. Same .pt files,
+# loaded twice per inference run (once with use_msa=true, once with
+# use_msa=false). Output dirs are keyed on the suffixed `id` so the two
+# runs of the same underlying ckpt do not collide on disk.
+#
+# Note on cost: 2× the GPU runtime + 2× the disk vs single-condition fleet.
+# Each underlying ckpt now produces 30 predictions per target (5 samples ×
+# 3 seeds × 2 conditions), so the full pool is 150 predictions per target.
+
+name: calibrated_20260424_msa_both
+description: >
+  10-effective-ckpt fleet — calibrated_20260424 with each ckpt run twice
+  (use_msa: true and false). Pool ranker: plddt. Pair with --max_per_ckpt 1
+  --top_n 5 for the validated ALT-B strategy.
+
+checkpoints:
+  # ===================================================================
+  # 1. complex + 3DT off  (predicts all chain types; no template pathway)
+  # ===================================================================
+  - id: A1_complex_no_tpl_msaon
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A1_complex_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    description: A1 with MSA on. Source same as calibrated_20260424.yaml::A1_complex_no_tpl.
+
+  - id: A1_complex_no_tpl_msaoff
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A1_complex_no_tpl
+    use_msa: false
+    use_template: false
+    rnaonly: false
+    description: A1 with MSA off. Same .pt weights as the msaon entry.
+
+  # ===================================================================
+  # 2. complex + 3DT on   (predicts all chain types; template_csv_files accepted)
+  # ===================================================================
+  - id: A2_complex_tpl_msaon
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: false
+    description: A2 with MSA on.
+
+  - id: A2_complex_tpl_msaoff
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: false
+    use_template: true
+    rnaonly: false
+    description: A2 with MSA off.
+
+  # ===================================================================
+  # 3. rnaonly + 3DT off  (strongest single category — mean LDDT 0.537)
+  # ===================================================================
+  - id: A3_rnaonly_no_tpl_msaon
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    description: A3 with MSA on.
+
+  - id: A3_rnaonly_no_tpl_msaoff
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl
+    use_msa: false
+    use_template: false
+    rnaonly: true
+    description: A3 with MSA off.
+
+  # ===================================================================
+  # 4. rnaonly + 3DT on   (kept for 2x2 coverage; weakest individual gains)
+  # ===================================================================
+  - id: A4_rnaonly_tpl_msaon
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A4_rnaonly_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: true
+    description: A4 with MSA on.
+
+  - id: A4_rnaonly_tpl_msaoff
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A4_rnaonly_tpl
+    use_msa: false
+    use_template: true
+    rnaonly: true
+    description: A4 with MSA off.
+
+  # ===================================================================
+  # 5. rnaonly + 3DT off (wildcard) — same category as #3, different parent step
+  # ===================================================================
+  - id: A3_rnaonly_no_tpl_wildcard_msaon
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl_wildcard
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    description: A3 wildcard with MSA on.
+
+  - id: A3_rnaonly_no_tpl_wildcard_msaoff
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl_wildcard
+    use_msa: false
+    use_template: false
+    rnaonly: true
+    description: A3 wildcard with MSA off.

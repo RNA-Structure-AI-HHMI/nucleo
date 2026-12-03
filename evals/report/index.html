@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nucleo evaluation results</title>
+<style>
+/* the visual language of the benchmark reports */
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1b1b1b; --dim:#5c6470; --line:#e2e5ea;
+  --pre:#1b6ca8; --ext:#c8442b; --hl:#eaf3ea; --accent:#1b6ca8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1c1f23; --ink:#e8eaed; --dim:#9aa3ae; --line:#2b3037;
+    --pre:#63a8dc; --ext:#e8795f; --hl:#1e2a20; --accent:#63a8dc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1c1f23; --ink:#e8eaed; --dim:#9aa3ae; --line:#2b3037;
+  --pre:#63a8dc; --ext:#e8795f; --hl:#1e2a20; --accent:#63a8dc;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;padding-block:0;
+  font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1560px;margin:0 auto;padding:0 20px 80px}
+header{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:34px}
+h1{font-size:29px;line-height:1.22;margin:0 0 8px;letter-spacing:-.015em;font-weight:650}
+.lede{color:var(--dim);margin:0;max-width:76ch;font-size:15.5px}
+.meta{margin-top:16px;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
+h2{font-size:20px;margin:46px 0 6px;letter-spacing:-.01em;font-weight:650}
+h2 .num{color:var(--dim);font-weight:400;margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font-size:15px;margin:30px 0 8px;font-weight:650}
+p{max-width:82ch}
+.hmctl{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.hmctl label{color:var(--dim);font-size:13px}
+.hmctl select{font:inherit;font-size:13px;padding:3px 6px;background:var(--panel);
+  color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.hmrows{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.hmrows .hmrow{color:var(--dim);font-size:12.5px;display:flex;align-items:center;gap:5px;
+  white-space:nowrap;cursor:pointer}
+.hmwrap{overflow-x:auto;margin:0 0 26px}
+.hmwrap svg{display:block}
+.hm-ttl{font-weight:600;margin:0 0 6px}
+.hm-ttl .n{color:var(--dim);font-weight:400}
+
+.sec-note{color:var(--dim);margin:0 0 20px;max-width:82ch}
+section{scroll-margin-top:20px}
+table.hl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;
+  font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden}
+table.hl th,table.hl td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line)}
+table.hl thead th{background:color-mix(in srgb,var(--accent) 7%,var(--panel));
+  font-weight:600;font-size:12px;color:var(--ink)}
+table.hl th.grp{border-left:1px solid var(--line);letter-spacing:.01em}
+table.hl td.rowfoot{text-align:left;font-size:.78rem;color:var(--dim);padding-top:0;border-bottom:1px solid var(--line)}
+table.hl tr.grp td{background:var(--bg);font-weight:600;color:var(--dim);font-size:.82rem;letter-spacing:.02em;padding-top:.55rem}
+table.hl th.sub{font-weight:500;color:var(--dim);padding-top:4px;padding-bottom:7px}
+table.hl th.sub .n{font-weight:400;opacity:.65;font-size:11px}
+table.hl th.mth,table.hl td.mth{text-align:left;min-width:11ch;font-weight:500}
+h3.tbl{font-size:14.5px;margin:26px 0 8px;font-weight:650}
+h3.tbl:first-of-type{margin-top:4px}
+h3.tbl .n{font-weight:400;color:var(--dim);font-size:12.5px;margin-left:8px}
+table.hl tbody tr.hi{background:var(--hl)}
+table.hl tbody tr:last-child td{border-bottom:none}
+table.hl td .mean{color:var(--dim);margin-left:6px;font-size:12.5px}
+.tnote{color:var(--dim);font-size:12.5px;margin-top:10px;max-width:96ch}
+/* The numeric cells have no break opportunity ("0.571(0.592)"), so the table has
+   a hard min-content width of ~800px. Without this wrapper that overflow escapes
+   to the body and the whole page scrolls sideways on a phone. */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.checks{display:flex;flex-wrap:wrap;gap:.15rem 1rem;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:.35rem;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.chk .sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.rkrow{display:flex;align-items:center;gap:.35rem;margin-top:.3rem}
+.rklab{font-size:.75rem;color:var(--dim);letter-spacing:.02em}
+.rkna{font-size:.75rem;color:var(--dim);font-style:italic}
+select.rk{font-size:.78rem;padding:1px 3px;margin-left:.2rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink)}
+table.kv{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.9rem}
+table.kv td,table.kv th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.kv thead th{background:color-mix(in srgb,var(--accent) 7%,var(--panel));font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--dim)}
+table.kv td:first-child{font-weight:600;white-space:nowrap}
+table.kv tbody tr:last-child td{border-bottom:none}
+table.kv.cat td:first-child{white-space:nowrap}
+table.kv.cat td:nth-child(2),table.kv.cat td:nth-child(4){text-align:right}
+table.kv.cat td:nth-child(n+7){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.kv.cat .n{font-weight:400;opacity:.7;font-size:11px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:15px 17px;margin:0 0 18px}
+.ctl{display:flex;flex-direction:column;gap:5px;min-width:270px;flex:1 1 270px}
+.ctl label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);
+  font-weight:600}
+.ctl select{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:7px;background:var(--bg);color:var(--ink);width:100%}
+.swap{align-self:flex-end}
+button{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.axkey{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);
+  margin:0 0 14px;padding-left:2px}
+.axkey b{font-weight:600}
+.axkey .sx{color:var(--pre)}
+.axkey .sy{color:var(--ext)}
+/* One row of four. auto-fit put three up and orphaned the fourth at common
+   widths, which reads as a 3+1 split rather than four views of one comparison.
+   Explicit counts, stepping 4 -> 2 -> 1 as the viewport narrows. */
+.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1200px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.panels{grid-template-columns:1fr}}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 10px 8px;
+  min-width:0}
+.pan h4{margin:0 0 2px;font-size:12.8px;font-weight:650;text-align:center}
+.pan .verdict{margin:0 0 7px;font-size:12px;color:var(--dim);text-align:center;
+  font-variant-numeric:tabular-nums}
+.pan .stats{font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);
+  text-align:left;margin-bottom:5px;font-variant-numeric:tabular-nums;
+  overflow-x:auto;white-space:nowrap}
+/* text-align:left, not center: centred content overflows both sides and in LTR
+   the inline-start overflow is outside the scrollable region, so the leading
+   "median"/"mean" labels were unreachable at phone width. */
+.pan .lgd{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 0 6px;
+  font-size:11.5px}
+.pan .lgd .sx{color:var(--pre)}
+.pan .lgd .sy{color:var(--ext)}
+.pan svg{display:block;width:100%;height:auto;max-width:100%;overflow:hidden}
+.pan .foot{font-size:11px;color:var(--dim);text-align:center;margin:3px 0 0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);
+  font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .09s;
+  z-index:20;font-variant-numeric:tabular-nums;white-space:normal;
+  max-width:min(90vw,320px)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:13px 17px;margin:18px 0}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:10px}
+details ul{margin:0;padding-left:22px}
+details li{margin:6px 0;max-width:86ch}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:4px}
+.log{border-left:2px solid var(--line);padding-left:18px;margin-top:10px}
+.log .entry{margin-bottom:18px}
+.log .when{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;
+  text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.log p{margin:3px 0 0}
+.pending{color:var(--dim)}
+.pending li{margin:5px 0}
+
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 12px 8px;max-width:560px}
+.svg{width:100%;height:auto;display:block}
+.ax{stroke:var(--dim);stroke-width:1}
+.dg{stroke:var(--dim);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.tk{fill:var(--dim);font-size:10px}
+.al{fill:var(--dim);font-size:11px}
+.pt.int{fill:var(--pre);opacity:.8}
+.pt.ext{fill:var(--ext);opacity:.8}
+.tblwrap{overflow-x:auto}
+td.l,th.l{text-align:left}
+</style>
+</head><body><div class="wrap">
+<header><h1>Nucleo evaluation results</h1><p class="lede">Nucleo post-CASP and the Nucleo CASP fleet on the 60 targets of the evaluation set. Means over targets of the best of the five shipped structures, with 95% target-bootstrap intervals (10,000 resamples). Every number comes from evals/paper_results/.</p></header><section><h2>Accuracy</h2><h3 class="tbl">All 60 targets</h3><div class="tblwrap"><table class="hl"><thead><tr><th class="l">Metric</th><th class="">Nucleo post-CASP</th><th class="">Nucleo CASP fleet</th><th class="">Post-CASP minus fleet</th><th class="">Better / worse</th></tr></thead><tbody><tr><td class="l">TM-score</td><td class="">0.621 [0.568, 0.673]</td><td class="">0.592 [0.540, 0.645]</td><td class="">+0.029 [+0.001, +0.060]</td><td class="">32 / 28</td></tr><tr><td class="l">lDDT</td><td class="">0.730 [0.702, 0.757]</td><td class="">0.717 [0.691, 0.742]</td><td class="">+0.0136 [+0.0003, +0.0270]</td><td class="">34 / 24</td></tr><tr><td class="l">GDT-TS</td><td class="">0.602 [0.551, 0.652]</td><td class="">0.577 [0.527, 0.626]</td><td class="">+0.025 [+0.002, +0.050]</td><td class="">33 / 25</td></tr><tr><td class="l">RMSD (A)</td><td class="">8.84 [6.72, 11.25]</td><td class="">8.28 [6.72, 9.98]</td><td class="">+0.56 [-1.13, +2.46]</td><td class="">28 / 32</td></tr></tbody></table></div><h3 class="tbl">Natural (35) and synthetic (25) targets</h3><div class="tblwrap"><table class="hl"><thead><tr><th class="l">Metric</th><th class="">Group</th><th class="">Nucleo post-CASP</th><th class="">Nucleo CASP fleet</th><th class="">Post-CASP minus fleet</th><th class="">Better / worse</th></tr></thead><tbody><tr><td class="l">TM-score</td><td class="">natural</td><td class="">0.724 [0.667, 0.777]</td><td class="">0.684 [0.619, 0.747]</td><td class="">+0.040 [+0.005, +0.079]</td><td class="">19 / 16</td></tr><tr><td class="l">TM-score</td><td class="">synthetic</td><td class="">0.476 [0.411, 0.544]</td><td class="">0.462 [0.410, 0.520]</td><td class="">+0.014 [-0.032, +0.061]</td><td class="">13 / 12</td></tr><tr><td class="l">lDDT</td><td class="">natural</td><td class="">0.763 [0.739, 0.787]</td><td class="">0.744 [0.717, 0.771]</td><td class="">+0.0192 [+0.0070, +0.0321]</td><td class="">23 / 12</td></tr><tr><td class="l">lDDT</td><td class="">synthetic</td><td class="">0.684 [0.631, 0.736]</td><td class="">0.678 [0.635, 0.722]</td><td class="">+0.0058 [-0.0209, +0.0329]</td><td class="">11 / 12</td></tr><tr><td class="l">GDT-TS</td><td class="">natural</td><td class="">0.618 [0.564, 0.672]</td><td class="">0.584 [0.520, 0.644]</td><td class="">+0.034 [+0.007, +0.065]</td><td class="">22 / 12</td></tr><tr><td class="l">GDT-TS</td><td class="">synthetic</td><td class="">0.580 [0.486, 0.673]</td><td class="">0.568 [0.488, 0.647]</td><td class="">+0.012 [-0.028, +0.054]</td><td class="">11 / 13</td></tr><tr><td class="l">RMSD (A)</td><td class="">natural</td><td class="">7.89 [5.80, 10.17]</td><td class="">8.79 [6.49, 11.25]</td><td class="">-0.90 [-2.69, +0.46]</td><td class="">17 / 18</td></tr><tr><td class="l">RMSD (A)</td><td class="">synthetic</td><td class="">10.16 [6.11, 14.96]</td><td class="">7.56 [5.62, 9.70]</td><td class="">+2.60 [-0.48, +6.40]</td><td class="">11 / 14</td></tr></tbody></table></div></section><section><h2>Confidence</h2><p class="sec-note">Spearman correlation of confidence with accuracy over structures, with a target-bootstrap interval. Post-CASP: 15 structures per target (seeds 101-103); the fleet: 75 per target.</p><div class="tblwrap"><table class="hl"><thead><tr><th class="l">Confidence vs accuracy</th><th class="">Nucleo post-CASP</th><th class="">Nucleo CASP fleet</th></tr></thead><tbody><tr><td class="l">RNA pTM vs TM-score</td><td class="">0.811 [0.688, 0.879]</td><td class="">0.545 [0.412, 0.630]</td></tr><tr><td class="l">pTM (all chains) vs TM-score</td><td class="">0.547 [0.316, 0.706]</td><td class="">0.498 [0.409, 0.560]</td></tr><tr><td class="l">pLDDT vs lDDT</td><td class="">0.449 [0.228, 0.625]</td><td class="">0.516 [0.371, 0.630]</td></tr></tbody></table></div></section><section><h2>Per target</h2><div class="panel"><svg class="svg" viewBox="0 0 400 400" role="img" aria-label="Per-target best-of-5 TM-score, Nucleo post-CASP against the Nucleo CASP fleet"><line class="ax" x1="40" y1="360" x2="360" y2="360"/><line class="ax" x1="40" y1="40" x2="40" y2="360"/><line class="dg" x1="40" y1="360" x2="360" y2="40"/><text class="tk" x="40.0" y="374" text-anchor="middle">0.0</text><text class="tk" x="34" y="363.0" text-anchor="end">0.0</text><text class="tk" x="104.0" y="374" text-anchor="middle">0.2</text><text class="tk" x="34" y="299.0" text-anchor="end">0.2</text><text class="tk" x="168.0" y="374" text-anchor="middle">0.4</text><text class="tk" x="34" y="235.0" text-anchor="end">0.4</text><text class="tk" x="232.0" y="374" text-anchor="middle">0.6</text><text class="tk" x="34" y="171.0" text-anchor="end">0.6</text><text class="tk" x="296.0" y="374" text-anchor="middle">0.8</text><text class="tk" x="34" y="107.0" text-anchor="end">0.8</text><text class="tk" x="360.0" y="374" text-anchor="middle">1.0</text><text class="tk" x="34" y="43.0" text-anchor="end">1.0</text><circle class="pt ext" cx="228.4" cy="119.9" r="3.5"><title>23vw: post-CASP 0.750, fleet 0.589</title></circle><circle class="pt ext" cx="179.0" cy="231.2" r="3.5"><title>9cfn: post-CASP 0.403, fleet 0.434</title></circle><circle class="pt ext" cx="308.1" cy="65.9" r="3.5"><title>9e74: post-CASP 0.919, fleet 0.838</title></circle><circle class="pt ext" cx="307.0" cy="94.5" r="3.5"><title>9e75: post-CASP 0.830, fleet 0.834</title></circle><circle class="pt ext" cx="230.9" cy="164.6" r="3.5"><title>9e9q: post-CASP 0.611, fleet 0.597</title></circle><circle class="pt ext" cx="213.3" cy="179.0" r="3.5"><title>9ebp: post-CASP 0.566, fleet 0.541</title></circle><circle class="pt ext" cx="295.7" cy="103.5" r="3.5"><title>9g4j: post-CASP 0.802, fleet 0.799</title></circle><circle class="pt ext" cx="185.7" cy="201.2" r="3.5"><title>9g4p: post-CASP 0.496, fleet 0.455</title></circle><circle class="pt ext" cx="216.2" cy="187.3" r="3.5"><title>9g4qmono: post-CASP 0.540, fleet 0.550</title></circle><circle class="pt ext" cx="178.2" cy="164.1" r="3.5"><title>9g4r: post-CASP 0.612, fleet 0.432</title></circle><circle class="pt ext" cx="171.6" cy="211.3" r="3.5"><title>9hrdmono: post-CASP 0.465, fleet 0.411</title></circle><circle class="pt ext" cx="139.1" cy="146.5" r="3.5"><title>9jfo: post-CASP 0.667, fleet 0.310</title></circle><circle class="pt ext" cx="239.8" cy="144.4" r="3.5"><title>9k2z: post-CASP 0.674, fleet 0.625</title></circle><circle class="pt ext" cx="250.5" cy="165.2" r="3.5"><title>9k9g: post-CASP 0.609, fleet 0.658</title></circle><circle class="pt ext" cx="316.8" cy="86.8" r="3.5"><title>9k9j: post-CASP 0.854, fleet 0.865</title></circle><circle class="pt ext" cx="328.3" cy="65.7" r="3.5"><title>9kgg: post-CASP 0.920, fleet 0.901</title></circle><circle class="pt ext" cx="148.7" cy="118.0" r="3.5"><title>9lec: post-CASP 0.756, fleet 0.340</title></circle><circle class="pt ext" cx="154.2" cy="152.8" r="3.5"><title>9lel: post-CASP 0.647, fleet 0.357</title></circle><circle class="pt ext" cx="329.9" cy="65.9" r="3.5"><title>9liq: post-CASP 0.919, fleet 0.906</title></circle><circle class="pt ext" cx="205.9" cy="147.1" r="3.5"><title>9m6cmono: post-CASP 0.665, fleet 0.518</title></circle><circle class="pt ext" cx="192.0" cy="173.4" r="3.5"><title>9m6dmono: post-CASP 0.583, fleet 0.475</title></circle><circle class="pt ext" cx="272.1" cy="109.5" r="3.5"><title>9na1: post-CASP 0.783, fleet 0.725</title></circle><circle class="pt ext" cx="241.9" cy="191.6" r="3.5"><title>9nam: post-CASP 0.526, fleet 0.631</title></circle><circle class="pt ext" cx="188.1" cy="285.0" r="3.5"><title>9nbh: post-CASP 0.234, fleet 0.463</title></circle><circle class="pt ext" cx="221.3" cy="202.2" r="3.5"><title>9nln: post-CASP 0.493, fleet 0.567</title></circle><circle class="pt ext" cx="174.0" cy="233.5" r="3.5"><title>9rvp: post-CASP 0.395, fleet 0.419</title></circle><circle class="pt ext" cx="213.3" cy="160.4" r="3.5"><title>9y4j: post-CASP 0.624, fleet 0.542</title></circle><circle class="pt int" cx="186.3" cy="198.6" r="3.5"><title>argholo: post-CASP 0.504, fleet 0.457</title></circle><circle class="pt int" cx="244.0" cy="123.9" r="3.5"><title>ba23postcatfix: post-CASP 0.738, fleet 0.637</title></circle><circle class="pt int" cx="271.5" cy="124.5" r="3.5"><title>ba23precat: post-CASP 0.736, fleet 0.723</title></circle><circle class="pt int" cx="280.8" cy="130.4" r="3.5"><title>bci4postcat: post-CASP 0.718, fleet 0.752</title></circle><circle class="pt int" cx="281.1" cy="112.2" r="3.5"><title>bci4precat: post-CASP 0.774, fleet 0.753</title></circle><circle class="pt int" cx="194.8" cy="255.2" r="3.5"><title>bisprstate2: post-CASP 0.328, fleet 0.484</title></circle><circle class="pt int" cx="349.7" cy="50.7" r="3.5"><title>cpoidimer: post-CASP 0.967, fleet 0.968</title></circle><circle class="pt int" cx="315.0" cy="91.8" r="3.5"><title>ctetpost1shydrolysis: post-CASP 0.838, fleet 0.859</title></circle><circle class="pt int" cx="312.1" cy="94.4" r="3.5"><title>glyriboswitchdhaholo: post-CASP 0.830, fleet 0.850</title></circle><circle class="pt int" cx="310.3" cy="92.1" r="3.5"><title>glyriboswitchlmoholo: post-CASP 0.837, fleet 0.845</title></circle><circle class="pt int" cx="176.5" cy="246.1" r="3.5"><title>hisholo: post-CASP 0.356, fleet 0.426</title></circle><circle class="pt int" cx="160.8" cy="241.7" r="3.5"><title>ileholo: post-CASP 0.370, fleet 0.378</title></circle><circle class="pt int" cx="206.6" cy="278.1" r="3.5"><title>minittr11dimer: post-CASP 0.256, fleet 0.521</title></circle><circle class="pt int" cx="260.6" cy="150.8" r="3.5"><title>minittr11mut2: post-CASP 0.654, fleet 0.690</title></circle><circle class="pt int" cx="299.8" cy="108.7" r="3.5"><title>minittr2wt: post-CASP 0.785, fleet 0.812</title></circle><circle class="pt int" cx="189.6" cy="204.3" r="3.5"><title>mol105: post-CASP 0.487, fleet 0.468</title></circle><circle class="pt int" cx="127.7" cy="274.3" r="3.5"><title>mol11bamhidimer: post-CASP 0.268, fleet 0.274</title></circle><circle class="pt int" cx="128.0" cy="278.4" r="3.5"><title>mol13: post-CASP 0.255, fleet 0.275</title></circle><circle class="pt int" cx="142.7" cy="217.8" r="3.5"><title>mol14: post-CASP 0.444, fleet 0.321</title></circle><circle class="pt int" cx="158.8" cy="211.6" r="3.5"><title>mol9: post-CASP 0.464, fleet 0.371</title></circle><circle class="pt int" cx="340.2" cy="62.0" r="3.5"><title>plipostcat: post-CASP 0.931, fleet 0.938</title></circle><circle class="pt int" cx="324.8" cy="77.0" r="3.5"><title>pliprecat: post-CASP 0.884, fleet 0.890</title></circle><circle class="pt int" cx="145.2" cy="274.5" r="3.5"><title>pz72: post-CASP 0.267, fleet 0.329</title></circle><circle class="pt int" cx="249.6" cy="147.3" r="3.5"><title>pz73: post-CASP 0.665, fleet 0.655</title></circle><circle class="pt int" cx="125.5" cy="291.5" r="3.5"><title>r10c03: post-CASP 0.214, fleet 0.267</title></circle><circle class="pt int" cx="175.2" cy="111.6" r="3.5"><title>samuriholo: post-CASP 0.776, fleet 0.422</title></circle><circle class="pt int" cx="336.4" cy="61.0" r="3.5"><title>smai1precat: post-CASP 0.934, fleet 0.926</title></circle><circle class="pt int" cx="302.4" cy="103.8" r="3.5"><title>taitintronfixiep: post-CASP 0.801, fleet 0.820</title></circle><circle class="pt int" cx="340.3" cy="59.4" r="3.5"><title>taitintronrna: post-CASP 0.940, fleet 0.938</title></circle><circle class="pt int" cx="196.1" cy="212.3" r="3.5"><title>tc19z: post-CASP 0.462, fleet 0.488</title></circle><circle class="pt int" cx="153.5" cy="196.5" r="3.5"><title>tpr1e: post-CASP 0.511, fleet 0.355</title></circle><circle class="pt int" cx="177.9" cy="204.0" r="3.5"><title>trpapo: post-CASP 0.487, fleet 0.431</title></circle><circle class="pt int" cx="166.8" cy="223.0" r="3.5"><title>trpholo: post-CASP 0.428, fleet 0.396</title></circle><text class="al" x="200.0" y="394" text-anchor="middle">Nucleo CASP fleet, best-of-5 TM-score</text><text class="al" x="12" y="200.0" text-anchor="middle" transform="rotate(-90 12 200.0)">Nucleo post-CASP, best-of-5 TM-score</text></svg><p class="sec-note">Each point is one target: blue internal (33), red external (27).</p></div></section>
+</div></body></html>

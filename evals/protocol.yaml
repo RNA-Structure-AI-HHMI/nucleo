@@ -1,0 +1,116 @@
+# The evaluation protocol of the evals harness (evals/README.md, evals/lib/protocol.py).
+# Hashed: every block except `executors` and `paths`. A run records the sha of its eval (run.json), and `compare`
+# refuses a run made under another one. `executors` (LSF queues, slots, walltimes, the local executor) and `paths`
+# move no number and are not hashed.
+version: 1
+
+# Target bootstrap: targets resampled with replacement, 10,000 resamples, seed 0, 95% percentile interval, values
+# sorted by target first. unit: target (each target one unit; a fleet run's or calibration's structures of a target
+# move together).
+bootstrap: {n: 10000, seed: 0, ci: 0.95, unit: target}
+
+# runner/inference_rna.py, the checkpoint route. evals/lib/card.py adds the card's weights, conditioning, input type,
+# template source and architecture flags, the part's test set and the seed, then --load_strict.
+inference_rna:
+  model_name: protenix_base_default_v1.0.0
+  base_args: >-
+    --eval_metrics true --eval_first true --eval_only true --save_eval_structures true --use_wandb false
+    --project Nucleo_evals --data.num_dl_workers 4 --data.template.atom_template_inject_mode input
+    --data.chemical_mapping.enable_1D false --data.chemical_mapping.enable_2D false
+    --test_max_n_token 1024 --metrics.per_entity_metrics true
+    --metrics.clash.chunk_size 1024 --dtype bf16 --log_interval 1
+    --eval_interval 1 --checkpoint_interval 1 --max_steps 100000 --warmup_steps 1 --lr 0.0001
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+
+# fleet_predict.py, the fleet route: one task per target, every member of the card's fleet spec on the target's input
+# folder (<fleet_inputs>/<target>/input.json with its per-chain MSAs and template CSVs beside it), raw output.
+fleet_predict:
+  args: >-
+    --top_n 5 --max_per_ckpt 1 --rank_by plddt --postprocess none --postprocess_family v1 --openmm_iter 100
+    --timeout_per_ckpt_seconds 86400 --inference_dropout false
+  env:
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+    NUCLEO_EMPTY_CACHE_BETWEEN_BLOCKS: "1"
+
+# OpenMM relax of every structure (runner/postprocess.py); every structure and calibration metric is read after it.
+# An OpenMM failure keeps the raw coordinates as the relaxed file (relax_status openmm_failed), an outcome.
+relax: {recipe: openmm, model_family: v1, openmm_iter: 100}
+
+# The metrics of the structure evals, over the five shipped structures of a target, after relax.
+structure_metrics: &structure_metrics
+  best5_tm: {higher_is_better: true, definition: "max TM-score (US-align, C1', normalised by the reference) over the shipped five"}
+  best5_lddt: {higher_is_better: true, definition: "max lDDT (OpenStructure 2.11.1, stereochemistry checks, 15 A) over the shipped five"}
+  best5_gdtts: {higher_is_better: true, definition: "max GDT-TS (OpenStructure) over the shipped five"}
+  best5_rmsd: {higher_is_better: false, definition: "min all-atom RMSD (A, Kabsch superposition) over the shipped five"}
+  top1_tm: {higher_is_better: true, definition: "TM-score of the shipped structure ranked first"}
+  best5_tm_raw: {higher_is_better: true, definition: "max TM-score over the shipped five, before relax"}
+
+evals:
+  structure_internal:
+    kind: structure
+    targets_sha256: 698d90ed590f09c21a0671f5fc6bc4c5daa491604840ddd75c0213abbb9fc734
+    metrics: *structure_metrics
+    score_shards: 120
+    # the ship rule of each route: a checkpoint ships the five structures with the highest raw pLDDT of its 75 (ties
+    # by seed, sample); a fleet ships each member's top structure, then the five with the highest pLDDT
+    checkpoint: {seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115], n_sample: 5, ship: {rank_by: plddt, top_n: 5}}
+    fleet: {seeds: [101, 102, 103], n_sample: 5, ship: {rank_by: plddt, top_n: 5, max_per_member: 1}}
+    template_source: mmseqs
+    parts:
+      internal:
+        test_set: eval_internal
+        n_targets: 33
+        fleet_inputs: ${NUCLEO_DATA_ROOT}/eval_internal/fleet_inputs
+        templates:
+          mmseqs: {}
+          # loader-format JohnTBM templates (no identity columns: the gate, the homolog fallback and the dedup are off)
+          john_tbm:
+            templates_dir_mmseqs: ${NUCLEO_DATA_ROOT}/eval_internal/templates_johntbm
+            template_gate_feature: similarity
+            template_min_similarity: 0.0
+            template_min_aligned: 0
+            template_min_aligned_frac: 0
+            template_dedup_identical: false
+            template_homolog_fallback.enabled: false
+  structure_external:
+    kind: structure
+    targets_sha256: 9226a00f21d7cd06fd52a260bcf6bf239d5fc1ed4ab63a9933c657ee59ae0406
+    metrics: *structure_metrics
+    score_shards: 160
+    checkpoint: {seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115], n_sample: 5, ship: {rank_by: plddt, top_n: 5}}
+    fleet: {seeds: [101, 102, 103], n_sample: 5, ship: {rank_by: plddt, top_n: 5, max_per_member: 1}}
+    template_source: mmseqs
+    parts:
+      external:
+        test_set: eval_external
+        n_targets: 27
+        fleet_inputs: ${NUCLEO_DATA_ROOT}/eval_external/fleet_inputs
+        templates:
+          mmseqs: {}
+          john_tbm: null   # no loader-format JohnTBM templates for this cell; the fleet route reads them per target
+  calibration:
+    kind: calibration
+    # the scored structures of the card's two structure-eval runs; a checkpoint's seeds 101-103 (15 per target), a
+    # fleet's 75 per target and each member's 15. Confidence of the raw structure, accuracy of the relaxed one.
+    checkpoint_seeds: [101, 102, 103]
+    sources: {internal: structure_internal, external: structure_external}
+    # statistics: evals/lib/summary.py confidence_arm (the code that recomputes the published numbers)
+
+# Not hashed.
+paths:
+  runs_root: ${NUCLEO_EVALS_ROOT}   # unset: evals/runs/ in this checkout (gitignored)
+executors:
+  local: {}   # every task in order on this host's GPU, in the same run layout (evals/lib/local.py)
+  # LSF: the queues and the project are your site's. Jobs inherit the submitting shell's environment (activate the
+  # nucleo env before submitting). A variable left unset stops a submission that needs it.
+  lsf:
+    project: ${NUCLEO_LSF_PROJECT}     # the -P of every job; unset: no -P
+    cpu_queue: ${NUCLEO_CPU_QUEUE}
+    gpu_queue: ${NUCLEO_GPU_QUEUE}  # every GPU part (--queue picks another)
+    gpu_name: ${NUCLEO_LSF_GPU_NAME}    # what nvidia-smi reports on that queue (the GPU census); unset: one GPU type per part
+    cpu_slots: 1
+    cpu_walltime: "3:00"
+    parts:
+      internal: {slots: 12, walltime: "2:00", fleet_walltime: "12:00"}
+      external: {slots: 12, walltime: "3:00", fleet_walltime: "12:00"}

@@ -1,0 +1,22 @@
+name: smoke_fleet_contact
+description: >
+  SMOKE: do the frozen fleet_0424 complex ckpts (A1 no-tpl, A2 tpl) consume contact_pairs at all?
+  use_contact ON, use_template OFF (contact-only). If the ligand doesn't move vs unconditioned, the
+  fleet ignores contacts and BASE/Pool-B must fall back to template + anchored post-relax.
+checkpoints:
+  - id: A1_complex_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A1_complex_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: true
+    use_atom_template: false
+  - id: A2_complex_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: true
+    use_atom_template: false

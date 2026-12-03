@@ -1,0 +1,21 @@
+name: m1435_v2_core
+description: >
+  M1435 v2 core. Template-based complex cells ONLY (no no-template A1 cell -- it is a diagnostic,
+  not a candidate, on a target whose RNA fold is template-determined). Protein domains templated
+  from exact PDBs (6DU4 MTD + 6M1U KA-1) via per-range slot_groups; RNA triplex co-slotted; protein
+  MSA on; RNA MSA off (query-only).
+checkpoints:
+- id: A2_complex_tpl_msaon_re0512
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+- id: A2_complex_tpl_msaon_0424
+  ckpt_dir: release_data/checkpoints/calibrated_20260424
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt

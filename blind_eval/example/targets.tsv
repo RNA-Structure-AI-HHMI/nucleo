@@ -1,0 +1,6 @@
+target	input_json	sequence	reference	cutoff	description
+9OBM	tutorial/examples/01_monomer_9OBM/input_msa_on_tpl_off.json		tutorial/examples/01_monomer_9OBM/groundtruth.cif	2025-01-01	RNA monomer (tutorial 01); MSA supplied, templates computed
+9RVP	tutorial/examples/02_protein_complex_9RVP/input_msa_on_tpl_off.json		tutorial/examples/02_protein_complex_9RVP/groundtruth.cif	2025-01-01	RNA-protein complex (tutorial 02); RNA MSA supplied, protein MSA and templates computed
+9HRO	tutorial/examples/03_ligand_9HRO/input_msa_on_tpl_off.json		tutorial/examples/03_ligand_9HRO/groundtruth.cif	2025-01-01	RNA-ligand complex (tutorial 03); MSA supplied, templates computed
+9G4Q	tutorial/examples/04_dimer_9G4Q/input_msa_on_tpl_off.json		tutorial/examples/04_dimer_9G4Q/groundtruth.cif	2025-01-01	RNA homodimer (tutorial 04, two copies of one chain); one MSA for both copies, templates computed per chain
+9M6C	tutorial/examples/05_templates_9M6C/input_msa_on_tpl_on.json		tutorial/examples/05_templates_9M6C/groundtruth.cif	2025-01-01	RNA-ligand complex (tutorial 05, one copy of a two-copy deposit); MSA and templates supplied

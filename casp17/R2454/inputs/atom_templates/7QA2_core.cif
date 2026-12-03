@@ -1,0 +1,342 @@
+data_7QA2_core
+_entry.id '7QA2_core'
+
+_cell.entry_id '7QA2_core'
+_cell.length_a 1
+_cell.length_b 1
+_cell.length_c 1
+_cell.angle_alpha 90
+_cell.angle_beta 90
+_cell.angle_gamma 90
+
+_symmetry.entry_id '7QA2_core'
+_symmetry.space_group_name_H-M ''
+
+loop_
+_entity.id
+_entity.type
+A polymer
+
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code
+A polyribonucleotide A ?
+
+
+
+loop_
+_chem_comp.id
+_chem_comp.type
+G .
+
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+Axp A
+
+
+
+
+loop_
+_atom_type.symbol
+C
+N
+O
+P
+
+
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_formal_charge
+_atom_site.auth_seq_id
+_atom_site.auth_asym_id
+_atom_site.pdbx_PDB_model_num
+ATOM 1 O "O5'" . G Axp A . ? 18.592 6.164 -5.848 1 0 ? 1 A 1
+ATOM 2 C "C5'" . G Axp A . ? 17.209 6.383 -5.558 1 0 ? 1 A 1
+ATOM 3 C "C4'" . G Axp A . ? 16.921 6.225 -4.083 1 0 ? 1 A 1
+ATOM 4 O "O4'" . G Axp A . ? 15.604 6.738 -3.75 1 0 ? 1 A 1
+ATOM 5 C "C3'" . G Axp A . ? 16.887 4.79 -3.579 1 0 ? 1 A 1
+ATOM 6 O "O3'" . G Axp A . ? 18.195 4.3 -3.309 1 0 ? 1 A 1
+ATOM 7 C "C2'" . G Axp A . ? 16.06 4.916 -2.306 1 0 ? 1 A 1
+ATOM 8 O "O2'" . G Axp A . ? 16.796 5.486 -1.24 1 0 ? 1 A 1
+ATOM 9 C "C1'" . G Axp A . ? 15.001 5.907 -2.776 1 0 ? 1 A 1
+ATOM 10 N N9 . G Axp A . ? 13.834 5.269 -3.375 1 0 ? 1 A 1
+ATOM 11 C C8 . G Axp A . ? 13.485 5.256 -4.703 1 0 ? 1 A 1
+ATOM 12 N N7 . G Axp A . ? 12.382 4.604 -4.942 1 0 ? 1 A 1
+ATOM 13 C C5 . G Axp A . ? 11.975 4.156 -3.692 1 0 ? 1 A 1
+ATOM 14 C C6 . G Axp A . ? 10.841 3.389 -3.317 1 0 ? 1 A 1
+ATOM 15 O O6 . G Axp A . ? 9.943 2.94 -4.039 1 0 ? 1 A 1
+ATOM 16 N N1 . G Axp A . ? 10.804 3.154 -1.944 1 0 ? 1 A 1
+ATOM 17 C C2 . G Axp A . ? 11.749 3.607 -1.052 1 0 ? 1 A 1
+ATOM 18 N N2 . G Axp A . ? 11.548 3.283 0.233 1 0 ? 1 A 1
+ATOM 19 N N3 . G Axp A . ? 12.809 4.323 -1.39 1 0 ? 1 A 1
+ATOM 20 C C4 . G Axp A . ? 12.859 4.558 -2.715 1 0 ? 1 A 1
+ATOM 21 P P . G Axp A . ? 18.487 2.722 -3.397 1 0 ? 2 A 1
+ATOM 22 O OP1 . G Axp A . ? 19.956 2.534 -3.27 1 0 ? 2 A 1
+ATOM 23 O OP2 . G Axp A . ? 17.779 2.18 -4.585 1 0 ? 2 A 1
+ATOM 24 O "O5'" . G Axp A . ? 17.798 2.126 -2.09 1 0 ? 2 A 1
+ATOM 25 C "C5'" . G Axp A . ? 18.265 2.479 -0.791 1 0 ? 2 A 1
+ATOM 26 C "C4'" . G Axp A . ? 17.443 1.779 0.263 1 0 ? 2 A 1
+ATOM 27 O "O4'" . G Axp A . ? 16.083 2.26 0.282 1 0 ? 2 A 1
+ATOM 28 C "C3'" . G Axp A . ? 17.272 0.278 0.062 1 0 ? 2 A 1
+ATOM 29 O "O3'" . G Axp A . ? 18.412 -0.445 0.512 1 0 ? 2 A 1
+ATOM 30 C "C2'" . G Axp A . ? 16.045 -0.022 0.911 1 0 ? 2 A 1
+ATOM 31 O "O2'" . G Axp A . ? 16.329 -0.024 2.296 1 0 ? 2 A 1
+ATOM 32 C "C1'" . G Axp A . ? 15.195 1.198 0.571 1 0 ? 2 A 1
+ATOM 33 N N9 . G Axp A . ? 14.323 0.999 -0.582 1 0 ? 2 A 1
+ATOM 34 C C8 . G Axp A . ? 14.515 1.467 -1.858 1 0 ? 2 A 1
+ATOM 35 N N7 . G Axp A . ? 13.562 1.128 -2.682 1 0 ? 2 A 1
+ATOM 36 C C5 . G Axp A . ? 12.686 0.388 -1.903 1 0 ? 2 A 1
+ATOM 37 C C6 . G Axp A . ? 11.464 -0.247 -2.245 1 0 ? 2 A 1
+ATOM 38 O O6 . G Axp A . ? 10.897 -0.281 -3.344 1 0 ? 2 A 1
+ATOM 39 N N1 . G Axp A . ? 10.889 -0.895 -1.153 1 0 ? 2 A 1
+ATOM 40 C C2 . G Axp A . ? 11.434 -0.92 0.11 1 0 ? 2 A 1
+ATOM 41 N N2 . G Axp A . ? 10.739 -1.593 1.038 1 0 ? 2 A 1
+ATOM 42 N N3 . G Axp A . ? 12.572 -0.333 0.443 1 0 ? 2 A 1
+ATOM 43 C C4 . G Axp A . ? 13.14 0.297 -0.605 1 0 ? 2 A 1
+ATOM 44 P P . G Axp A . ? 18.805 -1.835 -0.192 1 0 ? 3 A 1
+ATOM 45 O OP1 . G Axp A . ? 20.13 -2.242 0.336 1 0 ? 3 A 1
+ATOM 46 O OP2 . G Axp A . ? 18.613 -1.683 -1.657 1 0 ? 3 A 1
+ATOM 47 O "O5'" . G Axp A . ? 17.716 -2.864 0.35 1 0 ? 3 A 1
+ATOM 48 C "C5'" . G Axp A . ? 17.661 -3.21 1.731 1 0 ? 3 A 1
+ATOM 49 C "C4'" . G Axp A . ? 16.533 -4.185 1.975 1 0 ? 3 A 1
+ATOM 50 O "O4'" . G Axp A . ? 15.259 -3.546 1.745 1 0 ? 3 A 1
+ATOM 51 C "C3'" . G Axp A . ? 16.498 -5.385 1.037 1 0 ? 3 A 1
+ATOM 52 O "O3'" . G Axp A . ? 17.428 -6.39 1.421 1 0 ? 3 A 1
+ATOM 53 C "C2'" . G Axp A . ? 15.061 -5.856 1.207 1 0 ? 3 A 1
+ATOM 54 O "O2'" . G Axp A . ? 14.873 -6.574 2.413 1 0 ? 3 A 1
+ATOM 55 C "C1'" . G Axp A . ? 14.335 -4.517 1.298 1 0 ? 3 A 1
+ATOM 56 N N9 . G Axp A . ? 13.785 -4.078 0.019 1 0 ? 3 A 1
+ATOM 57 C C8 . G Axp A . ? 14.298 -3.116 -0.815 1 0 ? 3 A 1
+ATOM 58 N N7 . G Axp A . ? 13.586 -2.936 -1.894 1 0 ? 3 A 1
+ATOM 59 C C5 . G Axp A . ? 12.538 -3.839 -1.765 1 0 ? 3 A 1
+ATOM 60 C C6 . G Axp A . ? 11.442 -4.103 -2.626 1 0 ? 3 A 1
+ATOM 61 O O6 . G Axp A . ? 11.175 -3.576 -3.713 1 0 ? 3 A 1
+ATOM 62 N N1 . G Axp A . ? 10.606 -5.096 -2.117 1 0 ? 3 A 1
+ATOM 63 C C2 . G Axp A . ? 10.812 -5.746 -0.923 1 0 ? 3 A 1
+ATOM 64 N N2 . G Axp A . ? 9.901 -6.673 -0.593 1 0 ? 3 A 1
+ATOM 65 N N3 . G Axp A . ? 11.829 -5.507 -0.108 1 0 ? 3 A 1
+ATOM 66 C C4 . G Axp A . ? 12.647 -4.549 -0.589 1 0 ? 3 A 1
+ATOM 67 P P . G Axp A . ? 11.778 1.307 8.247 1 0 ? 9 A 1
+ATOM 68 O OP1 . G Axp A . ? 11.549 2.05 9.512 1 0 ? 9 A 1
+ATOM 69 O OP2 . G Axp A . ? 12.621 0.084 8.256 1 0 ? 9 A 1
+ATOM 70 O "O5'" . G Axp A . ? 10.359 0.933 7.628 1 0 ? 9 A 1
+ATOM 71 C "C5'" . G Axp A . ? 10.249 -0.015 6.571 1 0 ? 9 A 1
+ATOM 72 C "C4'" . G Axp A . ? 8.799 -0.191 6.181 1 0 ? 9 A 1
+ATOM 73 O "O4'" . G Axp A . ? 8.327 0.914 5.371 1 0 ? 9 A 1
+ATOM 74 C "C3'" . G Axp A . ? 8.503 -1.407 5.31 1 0 ? 9 A 1
+ATOM 75 O "O3'" . G Axp A . ? 8.405 -2.594 6.085 1 0 ? 9 A 1
+ATOM 76 C "C2'" . G Axp A . ? 7.168 -1.038 4.673 1 0 ? 9 A 1
+ATOM 77 O "O2'" . G Axp A . ? 6.086 -1.193 5.57 1 0 ? 9 A 1
+ATOM 78 C "C1'" . G Axp A . ? 7.403 0.444 4.41 1 0 ? 9 A 1
+ATOM 79 N N9 . G Axp A . ? 7.94 0.713 3.081 1 0 ? 9 A 1
+ATOM 80 C C8 . G Axp A . ? 9.227 1.077 2.766 1 0 ? 9 A 1
+ATOM 81 N N7 . G Axp A . ? 9.415 1.252 1.487 1 0 ? 9 A 1
+ATOM 82 C C5 . G Axp A . ? 8.175 0.986 0.922 1 0 ? 9 A 1
+ATOM 83 C C6 . G Axp A . ? 7.761 1.01 -0.436 1 0 ? 9 A 1
+ATOM 84 O O6 . G Axp A . ? 8.433 1.281 -1.439 1 0 ? 9 A 1
+ATOM 85 N N1 . G Axp A . ? 6.415 0.675 -0.575 1 0 ? 9 A 1
+ATOM 86 C C2 . G Axp A . ? 5.583 0.358 0.471 1 0 ? 9 A 1
+ATOM 87 N N2 . G Axp A . ? 4.315 0.062 0.144 1 0 ? 9 A 1
+ATOM 88 N N3 . G Axp A . ? 5.955 0.33 1.739 1 0 ? 9 A 1
+ATOM 89 C C4 . G Axp A . ? 7.255 0.652 1.891 1 0 ? 9 A 1
+ATOM 90 P P . G Axp A . ? 8.746 -4.015 5.417 1 0 ? 10 A 1
+ATOM 91 O OP1 . G Axp A . ? 8.782 -5.021 6.507 1 0 ? 10 A 1
+ATOM 92 O OP2 . G Axp A . ? 9.932 -3.843 4.537 1 0 ? 10 A 1
+ATOM 93 O "O5'" . G Axp A . ? 7.483 -4.323 4.498 1 0 ? 10 A 1
+ATOM 94 C "C5'" . G Axp A . ? 6.181 -4.45 5.064 1 0 ? 10 A 1
+ATOM 95 C "C4'" . G Axp A . ? 5.146 -4.546 3.968 1 0 ? 10 A 1
+ATOM 96 O "O4'" . G Axp A . ? 5.124 -3.338 3.191 1 0 ? 10 A 1
+ATOM 97 C "C3'" . G Axp A . ? 5.4 -5.629 2.929 1 0 ? 10 A 1
+ATOM 98 O "O3'" . G Axp A . ? 4.985 -6.908 3.391 1 0 ? 10 A 1
+ATOM 99 C "C2'" . G Axp A . ? 4.548 -5.149 1.762 1 0 ? 10 A 1
+ATOM 100 O "O2'" . G Axp A . ? 3.174 -5.431 1.951 1 0 ? 10 A 1
+ATOM 101 C "C1'" . G Axp A . ? 4.776 -3.643 1.853 1 0 ? 10 A 1
+ATOM 102 N N9 . G Axp A . ? 5.84 -3.165 0.977 1 0 ? 10 A 1
+ATOM 103 C C8 . G Axp A . ? 7.11 -2.794 1.345 1 0 ? 10 A 1
+ATOM 104 N N7 . G Axp A . ? 7.845 -2.405 0.34 1 0 ? 10 A 1
+ATOM 105 C C5 . G Axp A . ? 7.007 -2.524 -0.761 1 0 ? 10 A 1
+ATOM 106 C C6 . G Axp A . ? 7.247 -2.247 -2.132 1 0 ? 10 A 1
+ATOM 107 O O6 . G Axp A . ? 8.282 -1.825 -2.661 1 0 ? 10 A 1
+ATOM 108 N N1 . G Axp A . ? 6.126 -2.505 -2.919 1 0 ? 10 A 1
+ATOM 109 C C2 . G Axp A . ? 4.927 -2.974 -2.433 1 0 ? 10 A 1
+ATOM 110 N N2 . G Axp A . ? 3.96 -3.166 -3.343 1 0 ? 10 A 1
+ATOM 111 N N3 . G Axp A . ? 4.693 -3.237 -1.158 1 0 ? 10 A 1
+ATOM 112 C C4 . G Axp A . ? 5.767 -2.99 -0.385 1 0 ? 10 A 1
+ATOM 113 P P . G Axp A . ? 5.583 -8.234 2.708 1 0 ? 11 A 1
+ATOM 114 O OP1 . G Axp A . ? 5.052 -9.4 3.46 1 0 ? 11 A 1
+ATOM 115 O OP2 . G Axp A . ? 7.051 -8.063 2.563 1 0 ? 11 A 1
+ATOM 116 O "O5'" . G Axp A . ? 4.934 -8.246 1.254 1 0 ? 11 A 1
+ATOM 117 C "C5'" . G Axp A . ? 3.536 -8.455 1.076 1 0 ? 11 A 1
+ATOM 118 C "C4'" . G Axp A . ? 3.198 -8.486 -0.395 1 0 ? 11 A 1
+ATOM 119 O "O4'" . G Axp A . ? 3.858 -7.368 -1.067 1 0 ? 11 A 1
+ATOM 120 C "C3'" . G Axp A . ? 3.649 -9.737 -1.138 1 0 ? 11 A 1
+ATOM 121 O "O3'" . G Axp A . ? 2.672 -10.137 -2.091 1 0 ? 11 A 1
+ATOM 122 C "C2'" . G Axp A . ? 4.948 -9.312 -1.808 1 0 ? 11 A 1
+ATOM 123 O "O2'" . G Axp A . ? 5.221 -10.045 -2.987 1 0 ? 11 A 1
+ATOM 124 C "C1'" . G Axp A . ? 4.574 -7.879 -2.176 1 0 ? 11 A 1
+ATOM 125 N N9 . G Axp A . ? 5.716 -7.006 -2.427 1 0 ? 11 A 1
+ATOM 126 C C8 . G Axp A . ? 6.552 -6.447 -1.494 1 0 ? 11 A 1
+ATOM 127 N N7 . G Axp A . ? 7.49 -5.707 -2.018 1 0 ? 11 A 1
+ATOM 128 C C5 . G Axp A . ? 7.257 -5.782 -3.385 1 0 ? 11 A 1
+ATOM 129 C C6 . G Axp A . ? 7.951 -5.184 -4.469 1 0 ? 11 A 1
+ATOM 130 O O6 . G Axp A . ? 8.941 -4.443 -4.433 1 0 ? 11 A 1
+ATOM 131 N N1 . G Axp A . ? 7.383 -5.519 -5.698 1 0 ? 11 A 1
+ATOM 132 C C2 . G Axp A . ? 6.285 -6.331 -5.85 1 0 ? 11 A 1
+ATOM 133 N N2 . G Axp A . ? 5.881 -6.544 -7.111 1 0 ? 11 A 1
+ATOM 134 N N3 . G Axp A . ? 5.63 -6.896 -4.849 1 0 ? 11 A 1
+ATOM 135 C C4 . G Axp A . ? 6.167 -6.58 -3.654 1 0 ? 11 A 1
+ATOM 136 P P . G Axp A . ? -0.243 -4.275 -0.407 1 0 ? 13 A 1
+ATOM 137 O OP1 . G Axp A . ? 1.182 -4.612 -0.163 1 0 ? 13 A 1
+ATOM 138 O OP2 . G Axp A . ? -0.957 -3.373 0.53 1 0 ? 13 A 1
+ATOM 139 O "O5'" . G Axp A . ? -0.363 -3.667 -1.874 1 0 ? 13 A 1
+ATOM 140 C "C5'" . G Axp A . ? -1.632 -3.322 -2.425 1 0 ? 13 A 1
+ATOM 141 C "C4'" . G Axp A . ? -1.451 -2.58 -3.727 1 0 ? 13 A 1
+ATOM 142 O "O4'" . G Axp A . ? -0.901 -1.264 -3.51 1 0 ? 13 A 1
+ATOM 143 C "C3'" . G Axp A . ? -0.464 -3.213 -4.702 1 0 ? 13 A 1
+ATOM 144 O "O3'" . G Axp A . ? -1.064 -4.277 -5.43 1 0 ? 13 A 1
+ATOM 145 C "C2'" . G Axp A . ? -0.106 -2.045 -5.609 1 0 ? 13 A 1
+ATOM 146 O "O2'" . G Axp A . ? -1.114 -1.781 -6.567 1 0 ? 13 A 1
+ATOM 147 C "C1'" . G Axp A . ? -0.062 -0.91 -4.593 1 0 ? 13 A 1
+ATOM 148 N N9 . G Axp A . ? 1.278 -0.654 -4.074 1 0 ? 13 A 1
+ATOM 149 C C8 . G Axp A . ? 1.762 -0.983 -2.833 1 0 ? 13 A 1
+ATOM 150 N N7 . G Axp A . ? 3.004 -0.628 -2.653 1 0 ? 13 A 1
+ATOM 151 C C5 . G Axp A . ? 3.363 -0.024 -3.853 1 0 ? 13 A 1
+ATOM 152 C C6 . G Axp A . ? 4.592 0.56 -4.256 1 0 ? 13 A 1
+ATOM 153 O O6 . G Axp A . ? 5.641 0.663 -3.609 1 0 ? 13 A 1
+ATOM 154 N N1 . G Axp A . ? 4.529 1.059 -5.554 1 0 ? 13 A 1
+ATOM 155 C C2 . G Axp A . ? 3.415 0.996 -6.357 1 0 ? 13 A 1
+ATOM 156 N N2 . G Axp A . ? 3.542 1.53 -7.583 1 0 ? 13 A 1
+ATOM 157 N N3 . G Axp A . ? 2.263 0.456 -5.995 1 0 ? 13 A 1
+ATOM 158 C C4 . G Axp A . ? 2.309 -0.032 -4.738 1 0 ? 13 A 1
+ATOM 159 P P . G Axp A . ? -0.144 -5.456 -6.019 1 0 ? 14 A 1
+ATOM 160 O OP1 . G Axp A . ? -1.05 -6.523 -6.513 1 0 ? 14 A 1
+ATOM 161 O OP2 . G Axp A . ? 0.897 -5.784 -5.012 1 0 ? 14 A 1
+ATOM 162 O "O5'" . G Axp A . ? 0.572 -4.793 -7.278 1 0 ? 14 A 1
+ATOM 163 C "C5'" . G Axp A . ? -0.187 -4.343 -8.397 1 0 ? 14 A 1
+ATOM 164 C "C4'" . G Axp A . ? 0.72 -3.679 -9.405 1 0 ? 14 A 1
+ATOM 165 O "O4'" . G Axp A . ? 1.297 -2.458 -8.864 1 0 ? 14 A 1
+ATOM 166 C "C3'" . G Axp A . ? 1.946 -4.491 -9.812 1 0 ? 14 A 1
+ATOM 167 O "O3'" . G Axp A . ? 1.623 -5.469 -10.793 1 0 ? 14 A 1
+ATOM 168 C "C2'" . G Axp A . ? 2.869 -3.418 -10.368 1 0 ? 14 A 1
+ATOM 169 O "O2'" . G Axp A . ? 2.5 -3.024 -11.676 1 0 ? 14 A 1
+ATOM 170 C "C1'" . G Axp A . ? 2.595 -2.274 -9.397 1 0 ? 14 A 1
+ATOM 171 N N9 . G Axp A . ? 3.545 -2.222 -8.29 1 0 ? 14 A 1
+ATOM 172 C C8 . G Axp A . ? 3.347 -2.667 -7.007 1 0 ? 14 A 1
+ATOM 173 N N7 . G Axp A . ? 4.38 -2.486 -6.233 1 0 ? 14 A 1
+ATOM 174 C C5 . G Axp A . ? 5.321 -1.881 -7.056 1 0 ? 14 A 1
+ATOM 175 C C6 . G Axp A . ? 6.642 -1.445 -6.778 1 0 ? 14 A 1
+ATOM 176 O O6 . G Axp A . ? 7.263 -1.511 -5.709 1 0 ? 14 A 1
+ATOM 177 N N1 . G Axp A . ? 7.254 -0.886 -7.898 1 0 ? 14 A 1
+ATOM 178 C C2 . G Axp A . ? 6.656 -0.766 -9.131 1 0 ? 14 A 1
+ATOM 179 N N2 . G Axp A . ? 7.4 -0.201 -10.093 1 0 ? 14 A 1
+ATOM 180 N N3 . G Axp A . ? 5.426 -1.168 -9.404 1 0 ? 14 A 1
+ATOM 181 C C4 . G Axp A . ? 4.82 -1.713 -8.33 1 0 ? 14 A 1
+ATOM 182 P P . G Axp A . ? 2.492 -6.818 -10.888 1 0 ? 15 A 1
+ATOM 183 O OP1 . G Axp A . ? 1.805 -7.722 -11.845 1 0 ? 15 A 1
+ATOM 184 O OP2 . G Axp A . ? 2.775 -7.288 -9.508 1 0 ? 15 A 1
+ATOM 185 O "O5'" . G Axp A . ? 3.863 -6.348 -11.548 1 0 ? 15 A 1
+ATOM 186 C "C5'" . G Axp A . ? 3.886 -5.764 -12.848 1 0 ? 15 A 1
+ATOM 187 C "C4'" . G Axp A . ? 5.275 -5.256 -13.162 1 0 ? 15 A 1
+ATOM 188 O "O4'" . G Axp A . ? 5.625 -4.167 -12.279 1 0 ? 15 A 1
+ATOM 189 C "C3'" . G Axp A . ? 6.399 -6.262 -12.943 1 0 ? 15 A 1
+ATOM 190 O "O3'" . G Axp A . ? 6.515 -7.167 -14.034 1 0 ? 15 A 1
+ATOM 191 C "C2'" . G Axp A . ? 7.617 -5.355 -12.836 1 0 ? 15 A 1
+ATOM 192 O "O2'" . G Axp A . ? 8.104 -4.982 -14.111 1 0 ? 15 A 1
+ATOM 193 C "C1'" . G Axp A . ? 7.032 -4.131 -12.14 1 0 ? 15 A 1
+ATOM 194 N N9 . G Axp A . ? 7.355 -4.081 -10.718 1 0 ? 15 A 1
+ATOM 195 C C8 . G Axp A . ? 6.52 -4.372 -9.667 1 0 ? 15 A 1
+ATOM 196 N N7 . G Axp A . ? 7.09 -4.237 -8.502 1 0 ? 15 A 1
+ATOM 197 C C5 . G Axp A . ? 8.385 -3.831 -8.802 1 0 ? 15 A 1
+ATOM 198 C C6 . G Axp A . ? 9.473 -3.527 -7.945 1 0 ? 15 A 1
+ATOM 199 O O6 . G Axp A . ? 9.51 -3.559 -6.708 1 0 ? 15 A 1
+ATOM 200 N N1 . G Axp A . ? 10.611 -3.155 -8.659 1 0 ? 15 A 1
+ATOM 201 C C2 . G Axp A . ? 10.679 -3.088 -10.032 1 0 ? 15 A 1
+ATOM 202 N N2 . G Axp A . ? 11.857 -2.708 -10.545 1 0 ? 15 A 1
+ATOM 203 N N3 . G Axp A . ? 9.67 -3.367 -10.842 1 0 ? 15 A 1
+ATOM 204 C C4 . G Axp A . ? 8.563 -3.73 -10.164 1 0 ? 15 A 1
+ATOM 205 P P . G Axp A . ? 4.792 3.188 -16.868 1 0 ? 20 A 1
+ATOM 206 O OP1 . G Axp A . ? 3.668 3.905 -17.52 1 0 ? 20 A 1
+ATOM 207 O OP2 . G Axp A . ? 6.157 3.282 -17.447 1 0 ? 20 A 1
+ATOM 208 O "O5'" . G Axp A . ? 4.862 3.654 -15.346 1 0 ? 20 A 1
+ATOM 209 C "C5'" . G Axp A . ? 5.611 2.912 -14.388 1 0 ? 20 A 1
+ATOM 210 C "C4'" . G Axp A . ? 6.745 3.753 -13.852 1 0 ? 20 A 1
+ATOM 211 O "O4'" . G Axp A . ? 6.388 4.383 -12.602 1 0 ? 20 A 1
+ATOM 212 C "C3'" . G Axp A . ? 8.017 2.986 -13.509 1 0 ? 20 A 1
+ATOM 213 O "O3'" . G Axp A . ? 8.805 2.738 -14.667 1 0 ? 20 A 1
+ATOM 214 C "C2'" . G Axp A . ? 8.719 3.931 -12.543 1 0 ? 20 A 1
+ATOM 215 O "O2'" . G Axp A . ? 9.343 5.012 -13.207 1 0 ? 20 A 1
+ATOM 216 C "C1'" . G Axp A . ? 7.519 4.446 -11.753 1 0 ? 20 A 1
+ATOM 217 N N9 . G Axp A . ? 7.24 3.664 -10.554 1 0 ? 20 A 1
+ATOM 218 C C8 . G Axp A . ? 6.24 2.738 -10.381 1 0 ? 20 A 1
+ATOM 219 N N7 . G Axp A . ? 6.238 2.196 -9.195 1 0 ? 20 A 1
+ATOM 220 C C5 . G Axp A . ? 7.303 2.803 -8.541 1 0 ? 20 A 1
+ATOM 221 C C6 . G Axp A . ? 7.794 2.62 -7.222 1 0 ? 20 A 1
+ATOM 222 O O6 . G Axp A . ? 7.371 1.86 -6.342 1 0 ? 20 A 1
+ATOM 223 N N1 . G Axp A . ? 8.896 3.434 -6.962 1 0 ? 20 A 1
+ATOM 224 C C2 . G Axp A . ? 9.446 4.312 -7.867 1 0 ? 20 A 1
+ATOM 225 N N2 . G Axp A . ? 10.503 5.014 -7.437 1 0 ? 20 A 1
+ATOM 226 N N3 . G Axp A . ? 8.996 4.491 -9.098 1 0 ? 20 A 1
+ATOM 227 C C4 . G Axp A . ? 7.931 3.71 -9.365 1 0 ? 20 A 1
+ATOM 228 P P . G Axp A . ? 9.773 1.457 -14.714 1 0 ? 21 A 1
+ATOM 229 O OP1 . G Axp A . ? 10.291 1.342 -16.101 1 0 ? 21 A 1
+ATOM 230 O OP2 . G Axp A . ? 9.056 0.311 -14.101 1 0 ? 21 A 1
+ATOM 231 O "O5'" . G Axp A . ? 10.988 1.855 -13.764 1 0 ? 21 A 1
+ATOM 232 C "C5'" . G Axp A . ? 11.814 2.976 -14.064 1 0 ? 21 A 1
+ATOM 233 C "C4'" . G Axp A . ? 12.78 3.226 -12.931 1 0 ? 21 A 1
+ATOM 234 O "O4'" . G Axp A . ? 12.083 3.634 -11.728 1 0 ? 21 A 1
+ATOM 235 C "C3'" . G Axp A . ? 13.585 2.012 -12.484 1 0 ? 21 A 1
+ATOM 236 O "O3'" . G Axp A . ? 14.699 1.775 -13.335 1 0 ? 21 A 1
+ATOM 237 C "C2'" . G Axp A . ? 14.026 2.421 -11.084 1 0 ? 21 A 1
+ATOM 238 O "O2'" . G Axp A . ? 15.126 3.311 -11.114 1 0 ? 21 A 1
+ATOM 239 C "C1'" . G Axp A . ? 12.788 3.165 -10.595 1 0 ? 21 A 1
+ATOM 240 N N9 . G Axp A . ? 11.89 2.327 -9.808 1 0 ? 21 A 1
+ATOM 241 C C8 . G Axp A . ? 10.716 1.75 -10.224 1 0 ? 21 A 1
+ATOM 242 N N7 . G Axp A . ? 10.126 1.051 -9.294 1 0 ? 21 A 1
+ATOM 243 C C5 . G Axp A . ? 10.964 1.173 -8.194 1 0 ? 21 A 1
+ATOM 244 C C6 . G Axp A . ? 10.848 0.631 -6.887 1 0 ? 21 A 1
+ATOM 245 O O6 . G Axp A . ? 9.951 -0.089 -6.43 1 0 ? 21 A 1
+ATOM 246 N N1 . G Axp A . ? 11.918 1 -6.075 1 0 ? 21 A 1
+ATOM 247 C C2 . G Axp A . ? 12.965 1.794 -6.481 1 0 ? 21 A 1
+ATOM 248 N N2 . G Axp A . ? 13.907 2.045 -5.559 1 0 ? 21 A 1
+ATOM 249 N N3 . G Axp A . ? 13.085 2.304 -7.696 1 0 ? 21 A 1
+ATOM 250 C C4 . G Axp A . ? 12.057 1.956 -8.494 1 0 ? 21 A 1
+ATOM 251 P P . G Axp A . ? 15.264 0.282 -13.511 1 0 ? 22 A 1
+ATOM 252 O OP1 . G Axp A . ? 16.297 0.32 -14.578 1 0 ? 22 A 1
+ATOM 253 O OP2 . G Axp A . ? 14.107 -0.642 -13.642 1 0 ? 22 A 1
+ATOM 254 O "O5'" . G Axp A . ? 15.992 -0.021 -12.126 1 0 ? 22 A 1
+ATOM 255 C "C5'" . G Axp A . ? 17.122 0.742 -11.713 1 0 ? 22 A 1
+ATOM 256 C "C4'" . G Axp A . ? 17.562 0.308 -10.336 1 0 ? 22 A 1
+ATOM 257 O "O4'" . G Axp A . ? 16.556 0.628 -9.364 1 0 ? 22 A 1
+ATOM 258 C "C3'" . G Axp A . ? 17.761 -1.194 -10.157 1 0 ? 22 A 1
+ATOM 259 O "O3'" . G Axp A . ? 19.026 -1.627 -10.663 1 0 ? 22 A 1
+ATOM 260 C "C2'" . G Axp A . ? 17.675 -1.361 -8.648 1 0 ? 22 A 1
+ATOM 261 O "O2'" . G Axp A . ? 18.911 -1.087 -8.016 1 0 ? 22 A 1
+ATOM 262 C "C1'" . G Axp A . ? 16.669 -0.275 -8.282 1 0 ? 22 A 1
+ATOM 263 N N9 . G Axp A . ? 15.344 -0.812 -7.986 1 0 ? 22 A 1
+ATOM 264 C C8 . G Axp A . ? 14.222 -0.729 -8.773 1 0 ? 22 A 1
+ATOM 265 N N7 . G Axp A . ? 13.179 -1.305 -8.244 1 0 ? 22 A 1
+ATOM 266 C C5 . G Axp A . ? 13.64 -1.801 -7.031 1 0 ? 22 A 1
+ATOM 267 C C6 . G Axp A . ? 12.961 -2.525 -6.017 1 0 ? 22 A 1
+ATOM 268 O O6 . G Axp A . ? 11.778 -2.883 -5.99 1 0 ? 22 A 1
+ATOM 269 N N1 . G Axp A . ? 13.802 -2.836 -4.95 1 0 ? 22 A 1
+ATOM 270 C C2 . G Axp A . ? 15.129 -2.486 -4.879 1 0 ? 22 A 1
+ATOM 271 N N2 . G Axp A . ? 15.781 -2.873 -3.773 1 0 ? 22 A 1
+ATOM 272 N N3 . G Axp A . ? 15.774 -1.812 -5.817 1 0 ? 22 A 1
+ATOM 273 C C4 . G Axp A . ? 14.973 -1.504 -6.858 1 0 ? 22 A 1

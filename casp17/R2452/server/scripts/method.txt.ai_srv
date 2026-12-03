@@ -1,0 +1,41 @@
+Automated RNAnix pipeline (AlphaFold3/Protenix-derived RNA model) with
+structure-aware selection. Target identified from sequence as a minimal
+HDV-like (delta) self-cleaving ribozyme; the fold is a nested double
+pseudoknot. Secondary structure derived from alignment covariation and an
+independent sequence-based secondary-structure model, and cross-checked
+against the published family descriptor for this molecule.
+rMSA alignment supplied to the pipeline; predictions pooled over MSA-on and
+MSA-off cells. Token-3D C1' templates derived from deposited genomic HDV
+ribozyme structures via a structure-guided element map, under two hypotheses
+for the segment replacing the absent P4 domain; template depositions predate
+the target window.
+Pool of 1030 predictions over two checkpoint fleets. Candidates filtered on
+exact geometric criteria measured with DSSR: Leontis-Westhof cWW classification
+for every helix including the second pseudoknot, the L3 trans-Watson-Crick
+pair, DSSR A-minor motif calls with the expected partner base pairs, and the
+measured catalytic cytosine N3 to 5'-terminal O5' distance. Candidates were
+minimized first and all criteria re-measured on the minimized coordinates.
+The only other Watson-Crick-viable register for the second pseudoknot was tested
+by forcing it through both a 3D template and contact restraints, each with a
+matched positive control that recovered the assigned register; the alternative did
+not form in 300 attempts, so the bundle hedges the presence of the second
+pseudoknot rather than its register.
+Models 1-3 are template-conditioned and satisfy every criterion. They are one
+tertiary structure, agreeing to 1.23-1.36 A C1' RMSD over residues 1-35 and 42-51,
+and they span both template-input hypotheses for the segment replacing the absent
+P4 domain, which converged; they differ chiefly at residues 36-41, the least
+constrained segment, spanning up to 6.8 A. Model 4 uses the same template with the
+two strands of the second pseudoknot left unconstrained, so the model chose whether
+to pair them: it meets every other criterion, including the L3 trans-Watson-Crick
+pair, both A-minor motifs and a 3.22 A catalytic distance, but does not form the
+second pseudoknot, and it lies midway between models 1-3 and model 5 (2.37-2.73 A
+and 2.59 A respectively). Model 5 is template-free: same secondary structure,
+second pseudoknot not formed, coaxial stacks unconstrained, and it does not meet
+the catalytic distance criterion (4.89 A). Models 4 and 5 are graded controls on
+the homology premise rather than competing tertiary models; no alternative complete
+tertiary structure occurred anywhere in the pool of 1030 predictions.
+Postprocessing: OpenMM amber14 minimization with per-rank arbitration on Phenix
+clashscore; per-atom pLDDT restored to the B-factor column; residue 1
+5'-phosphate rebuilt onto the minimized sugar frame for template compliance --
+the minimized chemistry is the 5'-OH cleavage-product state, and the catalytic
+distance above is measured to O5'.

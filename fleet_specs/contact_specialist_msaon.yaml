@@ -1,0 +1,13 @@
+# Contact specialist, one member (release_data/checkpoints/specialists/contact.MODEL_CARD.md): contacts on,
+# templates off, MSA on. Contact pairs come from the input JSON (for example RNet predictions, tools/rnet-inference).
+# model_name names the release file, whose embedded nucleo_config sets the architecture.
+name: contact_specialist_msaon
+description: Nucleo contact specialist, use_contact, templates off, MSA on.
+checkpoints:
+  - id: contactspecialist
+    ckpt_dir: release_data/checkpoints/specialists
+    model_name: contact
+    use_msa: true
+    use_template: false
+    use_contact: true
+    rnaonly: false

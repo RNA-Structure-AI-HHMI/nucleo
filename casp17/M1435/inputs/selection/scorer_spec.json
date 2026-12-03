@@ -1,0 +1,110 @@
+{
+  "target": "M1435",
+  "_doc": "The M1435 biology made quantitative. Authored from brief.md; every RNA clause below was COMPUTED from 4PLX chain A with DSSR (see WORKING_LOG 21:32), not quoted from a paper. Chains: A = METTL16 (562 aa), B = MALAT1 strand a (18 nt), C = MALAT1 strand b (42 nt). Positions are chain-qualified [chain, resid] because every third-strand contact in this target is INTER-chain. Consumed by scripts/score_pool_m1435.py (the stock score_pool.py cannot express chain-qualified inter-chain clauses or protein-RNA interface terms).",
+  "sequences": {
+    "A": "METTL16 562 aa (see fleet_inputs)",
+    "B": "GGAAGGUUUUUCUUUUCC",
+    "C": "GGUUUUGCUUUUUGGCCUUUCUUAAAAAAAAAAAAAGCAAAA"
+  },
+  "diversity_tm": 0.85,
+
+  "_selection_policy": "Per the skill's benchmark verdict, motif-rank selection is ~0 over confidence; the scorer's real jobs here are (a) HARD GATES on the RNA core and the mechanism, and (b) the Claude-GATED semantic diversity hedge across the brief's NAMED fold-uncertainty axes. Confidence does the ranking. For THIS target the confidence channel is chain_pair_iptm (protein<->RNA interface), NOT global pLDDT: the docking is the blind part, and pLDDT over a 622-token complex is dominated by the 562-aa protein, which the MSA already folds well (KA-1 TM 0.83) and which therefore carries no information about the thing being predicted.",
+
+  "clauses": [
+    {
+      "name": "duplex",
+      "type": "pairs",
+      "kind": "gate",
+      "threshold": 16,
+      "positions": [
+        [["B",2],["C",20]], [["B",3],["C",19]], [["B",4],["C",18]], [["B",5],["C",17]], [["B",6],["C",16]],
+        [["B",17],["C",2]], [["B",18],["C",1]],
+        [["C",3],["C",42]], [["C",4],["C",41]], [["C",5],["C",40]], [["C",6],["C",39]], [["C",7],["C",38]],
+        [["C",8],["C",37]], [["C",9],["C",36]], [["C",10],["C",35]], [["C",11],["C",34]], [["C",12],["C",33]],
+        [["C",13],["C",32]]
+      ],
+      "lw": "cWW",
+      "_comment": "18 Watson-Crick/wobble pairs. B2-C20 is a G.U wobble. C7-C38 is the G-C of the central helical-reset doublet. Gate at >=16/18: the RNA core is the highest-confidence structural content in this target (exact pre-cutoff template) and a model that fails it is not a MALAT1 triplex."
+    },
+    {
+      "name": "triples",
+      "type": "multiplet_hoogsteen",
+      "kind": "gate",
+      "threshold": 8,
+      "positions": [
+        [["B",7],["C",32],["C",13]], [["B",8],["C",33],["C",12]], [["B",9],["C",34],["C",11]],
+        [["B",10],["C",35],["C",10]], [["B",11],["C",36],["C",9]],
+        [["B",12],["C",37],["C",8]],
+        [["B",13],["C",39],["C",6]], [["B",14],["C",40],["C",5]], [["B",15],["C",41],["C",4]],
+        [["B",16],["C",42],["C",3]]
+      ],
+      "lw": "cWH",
+      "_comment": "THE defining feature. 9 U.A-U triples + 1 C+.G-C (B12.C37-C8), split 5+4 around the C7-C38 reset doublet which carries NO third base. B16.C42-C3 is the blunt 3' terminal triplet. Gate at >=8/10. Probe evidence: the unconditioned model forms 0/10 in 6/6 samples; with the 4PLX unified-slot pin it forms 8-10/10. This clause is therefore a genuine discriminator, not a formality."
+    },
+    {
+      "name": "a_minor",
+      "type": "a_minor",
+      "kind": "flag",
+      "positions": [["C",30], ["C",31], ["C",26]],
+      "_comment": "THREE, from coordinates - not the two the literature and both external briefs report. C30 -> type II into B5-C17; C31 -> type I into B6-C16; C26 -> type X into B4-C18 (marginal: one H-bond, N6-O2' 3.28 A). FLAG not gate: the third is weak and the two strong ones ride along with the duplex."
+    },
+    {
+      "name": "ribose_zipper",
+      "type": "flag_only",
+      "kind": "flag",
+      "positions": [["C",16], ["C",17], ["C",30], ["C",31]],
+      "_comment": "Found by DSSR on the reference; recorded for completeness. Not scored."
+    },
+
+    {
+      "name": "no_catalytic_pose",
+      "type": "negative_pocket",
+      "kind": "gate",
+      "protein_positions": [184, 185, 186, 187],
+      "_comment": "NEGATIVE GATE. NPPF 184-187 is the m6A catalytic pocket. MALAT1 is NOT a substrate: it lacks the UACAGAGA motif (scanned - absent), it is not methylated in vitro, and m6A would chemically DESTROY the triplex (adenine N6 is required for the Hoogsteen H-bond). So an adenine flipped into the NPPF pocket is mechanistically WRONG and the model must be rejected. This is the one place where a hard gate on a mechanistic hypothesis is justified, because the hypothesis is a FACT about chemistry, not a guess."
+    },
+    {
+      "name": "no_sam",
+      "type": "assert_absent",
+      "kind": "gate",
+      "resnames": ["SAM", "SAH"],
+      "_comment": "No cofactor in the target metadata; the interaction is non-catalytic; the residue arithmetic closes without one."
+    },
+
+    {
+      "name": "rrr_engaged",
+      "type": "protein_rna_contact",
+      "kind": "flag",
+      "protein_positions": [382, 383, 384, 385, 386, 387, 388],
+      "_comment": "The RRR = literally RRKKRER. Derived independently (scripts/derive_ka1_rna_face_spatial.py) by spatial transfer from the four pombe KA-1:RNA observations (9M86/A, 9M86/C, 9U47/A, 9U48/A) onto the AF human frame, and validated BLIND against mutagenesis never used to build it (dRRR -> ~10x weaker binding: PASS; K310A/R541A: correctly excluded; R552A/R557A: correctly excluded; W378A/H380A: FAIL - logged, not explained away). FLAG, not gate. The skill's benchmark verdict is explicit that motif-formation selection is <=0 over confidence, and the register here is a MODEL-tier hypothesis with LOW atom-level confidence. Forcing it would be exactly the 'brief register is wrong more often than right' failure mode. It is recorded so the diversity hedge can span it, and so a human can audit which picks realize it."
+    },
+    {
+      "name": "mtd_contacts_rna",
+      "type": "protein_rna_contact",
+      "kind": "flag",
+      "protein_positions": [[1, 291]],
+      "_comment": "Discriminates hypothesis H1 (MTD is a tethered passenger, p~0.40) from H2 (two-domain closed clamp with the MTD on the single-stranded A-rich loop, p~0.30). Pure FLAG - this is the single biggest genuine unknown and the 5-model bundle must SPAN it, not pick it."
+    },
+    {
+      "name": "reads_triplex_centre",
+      "type": "protein_rna_contact_zone",
+      "kind": "flag",
+      "rna_positions": [["B",12], ["C",37], ["C",8], ["C",7], ["C",38]],
+      "_comment": "The C+.G-C identity element + the helical-reset doublet. The Brown 2016 competitor panel is the argument: Mut3 and Mut4 preserve triple-helicity but change the chemical identity of the triples in the MIDDLE of the bipartite triplex, and BOTH abolish binding - while Mut5-8 (junction WC pairs) compete at 68-90%. Corroborated by the modification paradox: psi and m1-psi THERMALLY STABILIZE the triplex yet weaken binding 99x and >20x (m6A 8x), so the loss cannot be via destabilization - it is direct chemical readout of the major-groove face (psi differs from U exactly at the N1/C5 edge that faces the major groove). FLAG."
+    },
+    {
+      "name": "idr_not_pinned",
+      "type": "flag_only",
+      "kind": "flag",
+      "protein_positions": [[411, 508]],
+      "_comment": "98-aa acidic insert. 6M1U DELETED 411-508 by construct design; AFDB's only contiguous pLDDT<50 stretch is 410-511. Two orthogonal methods, same boundary. Expect no EM density. Recorded so it can be EXCLUDED from any protein-fold RMSD/TM and never scored as if it were resolved."
+    }
+  ],
+
+  "fold_uncertainty_axes": [
+    "MTD<->KA-1 interdomain arrangement (genuinely unknown: AFDB PAE 25.1 of a 31.75 max; AF vs pombe disagree by 55.8 A after MTD superposition)",
+    "Does the MTD contact the RNA at all? (H1 passenger vs H2 closed clamp)",
+    "Register along the triplex axis (centre, per Mut3/Mut4, vs an end)",
+    "Stoichiometry: A1B1C1 (p~0.85) vs A2B1C1"
+  ]
+}

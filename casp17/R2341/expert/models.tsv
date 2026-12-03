@@ -1,0 +1,6 @@
+model	source	checkpoint	msa	template_input	seed	sample	plddt	gpde	picked_by	relax	raw_prediction	relaxed_file
+1	Nucleo	calibrated_20260424/A1_complex_no_tpl	on	none	101	0	71.39	0.628	5-SL basin 87 (n=14), lowest-gPDE member; rank by gPDE	OpenMM (clash 13.0 -> 0.00)	src:85c3d02bf6dc	src:6c4d9396c835
+2	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl_wildcard	off	none	101	0	64.06	0.690	5-SL basin 69 (n=8), lowest-gPDE member; rank by gPDE	OpenMM (clash 18.9 -> 0.17)	src:d5f4aa983da4	src:e97dbf6affa5
+3	Nucleo	calibrated_20260424/A4_rnaonly_tpl	on	9C2K/9E7G/9E7D/9E7E	303	0	60.41	0.813	5-SL basin 39 (n=6), lowest-gPDE member; rank by gPDE	OpenMM (clash 19.4 -> 0.00)	src:f398a96dda31	src:3244c7c866ca
+4	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl_wildcard	on	none	101	1	59.90	1.068	5-SL basin 53 (n=31, most populated), lowest-gPDE member; rank by gPDE	OpenMM (clash 15.2 -> 0.00)	src:d0391c5527e0	src:49e485eb3923
+5	Nucleo (non-fleet checkpoint)	chemmap-v2 ligand-conditioning finetune 5999_ema_0.999 (not released)	off	4-SL contact map (57 pairs)	101	0	67.19	0.686	forced 4-SL hedge: highest pLDDT in the dominant 4-SL basin, 100% contact obedience	OpenMM (clash 0.00 after relax)	src:d3f4c159fa74	src:8e986c26d400

@@ -1,0 +1,61 @@
+target	eval	method	resolution
+23vw	structure_external	ELECTRON MICROSCOPY	2.39
+9cfn	structure_external	X-RAY DIFFRACTION	2.9
+9e74	structure_external	ELECTRON MICROSCOPY	3.0
+9e75	structure_external	ELECTRON MICROSCOPY	3.5
+9e9q	structure_external	X-RAY DIFFRACTION	3.33
+9ebp	structure_external	X-RAY DIFFRACTION	2.7
+9g4j	structure_external	ELECTRON MICROSCOPY	3.74
+9g4p	structure_external	X-RAY DIFFRACTION	2.9
+9g4qmono	structure_external	X-RAY DIFFRACTION	1.99
+9g4r	structure_external	X-RAY DIFFRACTION	2.53
+9hrdmono	structure_external	X-RAY DIFFRACTION	2.5
+9jfo	structure_external	ELECTRON MICROSCOPY	3.25
+9k2z	structure_external	ELECTRON MICROSCOPY	2.78
+9k9g	structure_external	ELECTRON MICROSCOPY	3.38
+9k9j	structure_external	ELECTRON MICROSCOPY	3.46
+9kgg	structure_external	ELECTRON MICROSCOPY	3.12
+9lec	structure_external	ELECTRON MICROSCOPY	2.51
+9lel	structure_external	ELECTRON MICROSCOPY	2.98
+9liq	structure_external	ELECTRON MICROSCOPY	3.04
+9m6cmono	structure_external	X-RAY DIFFRACTION	2.51
+9m6dmono	structure_external	X-RAY DIFFRACTION	2.18
+9na1	structure_external	ELECTRON MICROSCOPY	3.51
+9nam	structure_external	ELECTRON MICROSCOPY	2.87
+9nbh	structure_external	ELECTRON MICROSCOPY	2.52
+9nln	structure_external	X-RAY DIFFRACTION	3.0
+9rvp	structure_external	X-RAY DIFFRACTION	1.9
+9y4j	structure_external	ELECTRON MICROSCOPY	2.81
+argholo	structure_internal	CRYO-EM (assumed)	
+ba23postcatfix	structure_internal	CRYO-EM (assumed)	
+ba23precat	structure_internal	CRYO-EM (assumed)	
+bci4postcat	structure_internal	?	
+bci4precat	structure_internal	?	
+bisprstate2	structure_internal	?	
+cpoidimer	structure_internal	CRYO-EM (assumed)	
+ctetpost1shydrolysis	structure_internal	CRYO-EM (assumed)	
+glyriboswitchdhaholo	structure_internal	CRYO-EM (assumed)	
+glyriboswitchlmoholo	structure_internal	CRYO-EM (assumed)	
+hisholo	structure_internal	CRYO-EM (assumed)	
+ileholo	structure_internal	CRYO-EM (assumed)	
+minittr11dimer	structure_internal	CRYO-EM (assumed)	
+minittr11mut2	structure_internal	CRYO-EM (assumed)	
+minittr2wt	structure_internal	CRYO-EM (assumed)	
+mol105	structure_internal	?	
+mol11bamhidimer	structure_internal	CRYO-EM (assumed)	
+mol13	structure_internal	CRYO-EM (assumed)	
+mol14	structure_internal	CRYO-EM (assumed)	
+mol9	structure_internal	CRYO-EM (assumed)	
+plipostcat	structure_internal	CRYO-EM (assumed)	
+pliprecat	structure_internal	CRYO-EM (assumed)	
+pz72	structure_internal	CRYO-EM (assumed)	
+pz73	structure_internal	CRYO-EM (assumed)	
+r10c03	structure_internal	?	
+samuriholo	structure_internal	CRYO-EM (assumed)	
+smai1precat	structure_internal	?	
+taitintronfixiep	structure_internal	CRYO-EM (assumed)	
+taitintronrna	structure_internal	CRYO-EM (assumed)	
+tc19z	structure_internal	ELECTRON MICROSCOPY	3.1
+tpr1e	structure_internal	CRYO-EM (assumed)	
+trpapo	structure_internal	CRYO-EM (assumed)	
+trpholo	structure_internal	CRYO-EM (assumed)	

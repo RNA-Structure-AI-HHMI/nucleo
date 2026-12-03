@@ -1,0 +1,15 @@
+Automated RNAnix pipeline (AlphaFold3/Protenix-derived RNA model), no human
+curation. Target identified from sequence as a minimal HDV-like (delta)
+self-cleaving ribozyme.
+rMSA alignment supplied to the pipeline; predictions pooled over MSA-on and
+MSA-off cells. Token-3D C1' templates derived from deposited genomic HDV
+ribozyme structures via a structure-guided element map; template depositions
+predate the target window.
+Fleet: the five calibrated_20260424_re0512 checkpoints, each run MSA-on and
+MSA-off, 15 samples x 3 seeds per checkpoint per MSA condition (450 models).
+Frozen selection policy: one model per checkpoint by that checkpoint's own
+confidence channel, then the global top five by pLDDT. No structural or expert
+criterion entered this selection.
+Postprocessing: OpenMM amber14 minimization with per-rank raw-versus-relaxed
+arbitration on Phenix clashscore; per-atom pLDDT restored to the B-factor
+column; residue 1 5'-phosphate rebuilt onto the minimized sugar frame.

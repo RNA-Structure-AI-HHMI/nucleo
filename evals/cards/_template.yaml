@@ -1,0 +1,25 @@
+# Template for a checkpoint card. Copy to cards/<id>.yaml and replace every TODO; `python -m evals card <file>`
+# validates it. The weights are a release file (model + nucleo_config + nucleo_meta, scripts/ckpt_config_flags.py);
+# step and ema must equal its nucleo_meta (preflight checks them).
+id: TODO           # = the file name without .yaml
+kind: checkpoint
+title: TODO
+weights:
+  path: TODO       # release_data/checkpoints/<stem>.pt
+  sha256: TODO     # sha256sum of that file
+step: TODO         # nucleo_meta.step
+ema: TODO          # nucleo_meta.ema: the EMA decay (e.g. 0.999), or null for raw weights
+fleet_spec: null   # no fleet_specs/ file: the member below is the card's own
+fleet_member:
+  id: TODO              # = id
+  ckpt_dir: TODO        # the directory of weights.path
+  model_name: TODO      # <stem> (predict_rna.py loads <ckpt_dir>/<model_name>.pt and applies its embedded config)
+  runner: scripts/predict_with_chemmap.py
+  use_msa: true
+  use_template: true
+  template_gate: eval
+  use_contact: true
+  rnaonly: false
+  extra_args: "--model.contact_map_module.enable true --model.template_embedder.empty_returns_zero true --data.chemical_mapping.enable_1D true --data.chemical_mapping.enable_2D true --data.template.enable_1D true --data.template.enable_2D true --load_strict true"
+inputs: complex
+templates: mmseqs    # or john_tbm where the protocol has loader-format JohnTBM templates for every part

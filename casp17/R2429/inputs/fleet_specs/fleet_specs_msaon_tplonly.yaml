@@ -1,0 +1,21 @@
+name: r2429_msaon_tplonly
+description: >
+  Seed expansion of the two best re0512 cells (A2/A4 template, MSA on) on fresh seeds 404/505/606.
+  Purpose is EXON sampling: the core is already converged (~2.3-2.6 A) and the exon is the
+  unconstrained axis, so extra samples buy coverage there. Same fleet as the frozen baseline
+  (calibrated_20260424_re0512), so these remain BASE-eligible.
+checkpoints:
+- id: A2_complex_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+- id: A4_rnaonly_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: ptm

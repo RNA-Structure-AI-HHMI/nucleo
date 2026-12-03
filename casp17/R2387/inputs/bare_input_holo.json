@@ -1,0 +1,19 @@
+[
+ {
+  "name": "R2387",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGUGCGUUGCUUCCGAUGACGGCACCUUAAAAACAAUAGGAGA",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_NAD",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

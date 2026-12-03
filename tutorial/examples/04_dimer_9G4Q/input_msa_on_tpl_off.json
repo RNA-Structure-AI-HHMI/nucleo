@@ -1,0 +1,14 @@
+[
+  {
+    "name": "9G4Q",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCUUGCAUCCACAUGAUUUGAGAUGGUCACACGUUUUGAGGGCGUGGUAAGG",
+          "count": 2,
+          "unpairedMsaPath": "tutorial/examples/04_dimer_9G4Q/msa_A.a3m"
+        }
+      }
+    ]
+  }
+]

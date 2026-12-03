@@ -1,0 +1,42 @@
+name: r2452_register_probe_arm
+description: 'R2452 P1.1-register probe. Two template maps, run through the calibrated_20260424_re0512
+  template ckpts ONLY -- the members demonstrably obedient to a token-3D template (4 of 5
+  exact_balanced_20260723 members disobey, so they cannot answer an obedience question and are
+  excluded here on purpose). ALT moves P1.1b from 34-35 to 40-41, the only other 2-bp pseudoknot
+  register that is Watson-Crick-viable and uses residues the rest of the secondary structure leaves
+  free; it keeps the catalytic C42 and both A-minor residues pinned, so nothing but the register
+  changes. ABL removes both P1.1 strands and pins everything else, letting the model choose whether
+  to form P1.1 at all. Same spec for both arms; the arm is set by INPUT_TEMPLATES_DIR.'
+checkpoints:
+- id: re0512_A2_complex_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: re0512 A2_complex_tpl msa=True
+- id: re0512_A2_complex_tpl_msaoff
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: re0512 A2_complex_tpl msa=False
+- id: re0512_A4_rnaonly_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: ptm
+  description: re0512 A4_rnaonly_tpl msa=True
+- id: re0512_A4_rnaonly_tpl_msaoff
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: false
+  use_template: true
+  rnaonly: true
+  rank_by: ptm
+  description: re0512 A4_rnaonly_tpl msa=False

@@ -1,0 +1,23 @@
+name: m2435_tpl
+description: >
+  M2435 templated workhorse. COMPLEX cells only -- the rnaonly ckpts DELETE the proteinChain
+  entry and would emit RNA-only structures that then win a pooled pLDDT ranking. Both parent
+  generations (0424 and its re0512 recalibration) are carried for pool diversity; re0512's A2
+  converts templates better (INV-54). Protein MSA is load-bearing (single-sequence misfolds
+  METTL16: MTD TM 0.55, KA-1 0.35). Token-3D template + slot groups come from bare_input.json's
+  `template_cif`, which takes precedence over the harness-injected template_csv_files.
+checkpoints:
+- id: A2_complex_tpl_re0512
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+- id: A2_complex_tpl_0424
+  ckpt_dir: release_data/checkpoints/calibrated_20260424
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt

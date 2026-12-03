@@ -1,0 +1,24 @@
+# Nucleo post-CASP: the release file release_data/checkpoints/nucleo_post_casp.pt (the confidence stage at step 2999,
+# raw head). The eval path loads the file directly and applies its embedded nucleo_config.
+id: nucleo_post_casp
+kind: checkpoint
+title: Nucleo post-CASP
+weights:
+  path: release_data/checkpoints/nucleo_post_casp.pt
+  sha256: 88a1d8ff7ba7e40632434067745e6cd0446fb154c6deaeb09895a99870d57d51
+step: 2999
+ema: null
+fleet_spec: null
+fleet_member:
+  id: nucleo_post_casp
+  ckpt_dir: release_data/checkpoints
+  model_name: nucleo_post_casp
+  runner: scripts/predict_with_chemmap.py
+  use_msa: true
+  use_template: true
+  template_gate: eval
+  use_contact: true
+  rnaonly: false
+  extra_args: "--model.contact_map_module.enable true --model.template_embedder.empty_returns_zero true --data.chemical_mapping.enable_1D true --data.chemical_mapping.enable_2D true --data.template.enable_1D true --data.template.enable_2D true --load_strict true"
+inputs: complex
+templates: mmseqs

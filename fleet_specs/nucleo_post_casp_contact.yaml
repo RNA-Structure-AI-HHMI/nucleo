@@ -1,0 +1,17 @@
+# Nucleo post-CASP with contacts from the input. Same checkpoint, settings and flags as
+# fleet_specs/nucleo_post_casp.yaml; member id latest_contact keeps its rows apart in build_pool / select_picks
+# (selection.CONDITIONED_CELLS: one reserved slot, lowest gPDE). The input carries conditioning.contact_pairs, which
+# the contact map module reads (use_contact).
+name: nucleo_post_casp_contact
+description: Nucleo post-CASP with contact_pairs from the input; same checkpoint and flags as nucleo_post_casp.
+checkpoints:
+  - id: latest_contact
+    ckpt_dir: release_data/checkpoints
+    model_name: nucleo_post_casp
+    runner: scripts/predict_with_chemmap.py
+    use_msa: true
+    use_template: true
+    template_gate: eval
+    use_contact: true
+    rnaonly: false
+    extra_args: "--model.contact_map_module.enable true --model.template_embedder.empty_returns_zero true --data.chemical_mapping.enable_1D true --data.chemical_mapping.enable_2D true --data.template.enable_1D true --data.template.enable_2D true --load_strict true"

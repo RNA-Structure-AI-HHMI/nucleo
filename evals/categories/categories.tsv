@@ -1,0 +1,25 @@
+model	category	metric	n	value	ci_lo	ci_hi	delta_vs_fleet	delta_lo	delta_hi	better	worse
+nucleo_casp_fleet	natural	best5_tm	35	0.6841	0.6187	0.7468					
+nucleo_post_casp	natural	best5_tm	35	0.7240	0.6671	0.7772	0.0399	0.0054	0.0791	19.0000	16.0000
+nucleo_casp_fleet	natural	best5_lddt	35	0.7439	0.7169	0.7712					
+nucleo_post_casp	natural	best5_lddt	35	0.7631	0.7387	0.7873	0.0192	0.0070	0.0321	23.0000	12.0000
+nucleo_casp_fleet	natural	best5_gdtts	35	0.5836	0.5199	0.6435					
+nucleo_post_casp	natural	best5_gdtts	35	0.6180	0.5636	0.6717	0.0344	0.0068	0.0651	22.0000	12.0000
+nucleo_casp_fleet	natural	best5_rmsd	35	8.7858	6.4922	11.2535					
+nucleo_post_casp	natural	best5_rmsd	35	7.8892	5.8024	10.1691	-0.8966	-2.6903	0.4578	17.0000	18.0000
+nucleo_casp_fleet	selected	best5_tm	12	0.4187	0.3805	0.4522					
+nucleo_post_casp	selected	best5_tm	12	0.4851	0.4073	0.5632	0.0664	0.0098	0.1328	8.0000	4.0000
+nucleo_casp_fleet	selected	best5_lddt	12	0.6903	0.6352	0.7422					
+nucleo_post_casp	selected	best5_lddt	12	0.6998	0.6089	0.7789	0.0095	-0.0389	0.0567	5.0000	5.0000
+nucleo_casp_fleet	selected	best5_gdtts	12	0.6577	0.5582	0.7532					
+nucleo_post_casp	selected	best5_gdtts	12	0.7008	0.5699	0.8168	0.0432	-0.0214	0.1093	7.0000	4.0000
+nucleo_casp_fleet	selected	best5_rmsd	12	6.2085	3.6917	9.4638					
+nucleo_post_casp	selected	best5_rmsd	12	6.4005	2.9035	10.7736	0.1921	-1.6590	2.5308	7.0000	5.0000
+nucleo_casp_fleet	designed	best5_tm	13	0.5026	0.4092	0.5997					
+nucleo_post_casp	designed	best5_tm	13	0.4683	0.3647	0.5766	-0.0343	-0.0954	0.0202	5.0000	8.0000
+nucleo_casp_fleet	designed	best5_lddt	13	0.6670	0.6032	0.7337					
+nucleo_post_casp	designed	best5_lddt	13	0.6694	0.6080	0.7326	0.0024	-0.0229	0.0305	6.0000	7.0000
+nucleo_casp_fleet	designed	best5_gdtts	13	0.4845	0.3804	0.5900					
+nucleo_post_casp	designed	best5_gdtts	13	0.4681	0.3565	0.5769	-0.0164	-0.0622	0.0265	4.0000	9.0000
+nucleo_casp_fleet	designed	best5_rmsd	13	8.8089	6.2661	11.5911					
+nucleo_post_casp	designed	best5_rmsd	13	13.6332	7.0295	21.4289	4.8242	-0.6261	11.6113	4.0000	9.0000

@@ -1,0 +1,56 @@
+# Nucleo CASP fleet: five checkpoints, one structure each (release_data/checkpoints/casp_fleet/MODEL_CARD.md).
+#
+# The evaluated protocol (3 seeds x 5 samples per member, 75 structures per target; the top structure of each member
+# by pLDDT, five in all, relaxed):
+#
+#   python fleet_predict.py \
+#     --fleet_spec fleet_specs/nucleo_casp_fleet.yaml \
+#     --input_json <path> \
+#     --seeds 101,102,103 --n_sample 5 \
+#     --top_n 5 --max_per_ckpt 1 --rank_by plddt \
+#     --postprocess openmm
+#
+# PDB-1 reads no templates; the other four read JohnTBM templates (per-chain CSVs from INPUT_TEMPLATES_DIR). PDB-2 and
+# Distilled-1 read only the RNA chains (rnaonly). Every member ranks by pLDDT. model_name names each member's release
+# file, whose embedded nucleo_config sets its architecture and features. The fleet gives no chemical mapping profiles
+# or contacts.
+name: nucleo_casp_fleet
+description: >
+  Nucleo CASP fleet: PDB-1, PDB-2, Distilled-1, Distilled-2, Distilled-3 (Protenix v1.0.0 architecture).
+  Ranker plddt.
+
+checkpoints:
+  - id: Distilled-3
+    ckpt_dir: release_data/checkpoints/casp_fleet
+    model_name: Distilled-3
+    use_msa: true
+    use_template: true
+    rnaonly: false
+
+  - id: Distilled-2
+    ckpt_dir: release_data/checkpoints/casp_fleet
+    model_name: Distilled-2
+    use_msa: true
+    use_template: true
+    rnaonly: false
+
+  - id: Distilled-1
+    ckpt_dir: release_data/checkpoints/casp_fleet
+    model_name: Distilled-1
+    use_msa: true
+    use_template: true
+    rnaonly: true
+
+  - id: PDB-1
+    ckpt_dir: release_data/checkpoints/casp_fleet
+    model_name: PDB-1
+    use_msa: true
+    use_template: false
+    rnaonly: false
+
+  - id: PDB-2
+    ckpt_dir: release_data/checkpoints/casp_fleet
+    model_name: PDB-2
+    use_msa: true
+    use_template: true
+    rnaonly: true

@@ -1,0 +1,13 @@
+[
+ {
+  "name": "MOL14",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGACGCCCGGCGCUGUAGCGCCGGCCGAAAGGCCACGCCCAGGCGUCCUGGCGGGCCAGGGCGGUCGUAAACGACGGGCCCGAAAGGGCCCAGGCCCGCC",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

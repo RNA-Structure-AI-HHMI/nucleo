@@ -1,0 +1,31 @@
+[
+  {
+    "name": "M1377_base_tok",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "APMAEGGGQNHHEVVKFMDVYQRSYCHPIETLVDIFQEYPDEIEYIFKPSCVPLMRCGGCCNDEGLECVPTEESNITMQIMRIKPHQGQHIGEMSFLQHNKCECRPKKDRARQENPCGPCSERRKHLFVQDPQTCKCSCKNTDSRCKARQLELNERTCRCDKPRRGGHHHHSGHHHTGHHHHSGSH",
+          "count": 2
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAGGGAAAAGAGAAGGGUUCGCCCUUUUCUAGCACCGCCCUCGCCAAUGCCCCGGAAUCAGUGAAUGCUUAUACAUCCGGGGUAUUGUUUCUCGCGGUGCUCAACUGAAACUUCGGUUUUAGUUGUUUCCCUCCGUAUCCAAAGGGCCAUGCUUCGGCAUGGUCCUUGGGUUAGCGAGAAACCCUUGGUUGGAAUCAGUGAAUGCUUAUACAUCCAGCCAAGGGGCGAGGGCUAACCCGCACAAGAGGUACUUCGGUAUCUCUUGUGCUGGAUAC",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "../templates/vegf_dimer_CAasC1_2VPF_AB.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0
+      },
+      "template_unified_slot": true
+    }
+  }
+]

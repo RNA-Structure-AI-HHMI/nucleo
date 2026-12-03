@@ -1,0 +1,22 @@
+RNAnix, an AlphaFold3-architecture RNA structure predictor, run as a frozen
+automated policy.
+Target treated as a 22-nt human BCL2 5'-UTR RNA G-quadruplex. Three pre-cutoff
+solution-NMR structures of the same construct series (released 2022-11;
+86.4-90.9 percent sequence identity; none carrying the target sequence) were
+supplied as 3D templates. All three fold with tract 2 = G9-G10-G11, whereas the
+11A substitution present in both targets forces tract 2 = G8-G9-G10, so
+templates were threaded by tetrad role rather than by residue index. Only the
+twelve core guanines were transferred; loop coordinates were excluded because
+the deposited ensembles show 3 to 6.7 Angstrom per-residue RMSF there.
+Pool: a ten-cell calibrated checkpoint fleet with the alignment enabled and
+disabled, three seeds, fifteen samples per seed.
+Selection: the frozen fleet policy, one model per checkpoint ranked by global
+pLDDT, taken directly from the fleet's own ranking output without further
+filtering. No structural, stereochemical or steric criterion was applied.
+Postprocessing: OpenMM amber14 minimisation, with the relaxation depth chosen
+per model as the least minimisation that clears steric clashes while preserving
+the tetrad hydrogen-bond network. Per-atom pLDDT is carried in the B-factor
+column and the 5'-phosphate of residue 1 was rebuilt onto the minimised sugar.
+No ions are modelled: two potassium ions are structurally obligate for this
+fold, but all three deposited structures of this construct series contain zero
+heteroatoms.

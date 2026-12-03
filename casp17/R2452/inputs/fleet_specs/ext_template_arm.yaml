@@ -1,0 +1,78 @@
+name: r2452_ext_template_arm
+description: 'R2452 hedge arm: the same template ckpts fed the EXT structure-guided map (R2452 36-39 additionally
+  mapped onto HDV 40-43, the P4-flanking positions; C1''(43)-C1''(62) is only 12.3-12.9 A across 5 crystal
+  forms so deleting P4 closes a small gap). The core map leaves 36-40 unmapped. Selection decides between
+  the two hypotheses.'
+checkpoints:
+- id: re0512_A2_complex_tpl_msaon_ext
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: re0512 A2_complex_tpl msa=True, EXT template map
+- id: re0512_A2_complex_tpl_msaoff_ext
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: re0512 A2_complex_tpl msa=False, EXT template map
+- id: re0512_A4_rnaonly_tpl_msaon_ext
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: ptm
+  description: re0512 A4_rnaonly_tpl msa=True, EXT template map
+- id: re0512_A4_rnaonly_tpl_msaoff_ext
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: false
+  use_template: true
+  rnaonly: true
+  rank_by: ptm
+  description: re0512 A4_rnaonly_tpl msa=False, EXT template map
+- id: distill_c5_msaon_tpl_ext
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: distill_c5_confidence_ema_s3499
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: distill_c5 msa=True, EXT template map
+- id: crop768_m4_msaon_tpl_ext
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: crop768_m4_confidence_ema_s6499
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: crop768_m4 msa=True, EXT template map
+- id: shape_m2_msaon_tpl_ext
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: shape_m2_confidence_ema_s999
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: shape_m2 msa=True, EXT template map
+- id: scgrid_complex_msaon_tpl_ext
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_complex_confidence_ema_s4999
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: scgrid_complex msa=True, EXT template map
+- id: scgrid_rna_msaon_tpl_ext
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_rna_confidence_ema_s6999
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: scgrid_rna msa=True, EXT template map

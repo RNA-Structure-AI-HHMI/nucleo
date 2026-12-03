@@ -1,0 +1,19 @@
+[
+  {
+    "name": "R2365",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCGGCAGUAGCCAACACGAGUACUGCUUCGGCAGUGGAACCAACGUAGUAUGCCGCCC",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GTP",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

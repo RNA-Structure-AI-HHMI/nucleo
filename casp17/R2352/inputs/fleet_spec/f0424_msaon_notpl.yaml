@@ -1,0 +1,65 @@
+# diverse-generation: calibrated_20260424 MSA-ON, all ckpts template-OFF (unbiased native sampling)
+# 5-checkpoint fleet from docs/20260421_confidence_calibrate/calibrated_fleet_top5.md
+# (calibrated_20260424 — 2026-04-23). Cover the 2x2 grid of
+# {complex / rnaonly} x {3D templates on / off} plus one rnaonly+notpl wildcard.
+#
+# Paths point to the bundled `release_data/checkpoints/calibrated_20260424/` directory
+# (resolves identically inside the docker container, where the same tarball is
+# unpacked at /app/release_data/checkpoints/calibrated_20260424/). The `description`
+# field on each entry is unused at runtime — it preserves the original training
+# checkpoint path for provenance / reproducibility.
+#
+# Usage:
+#   python tutorial/scripts/fleet_predict.py --fleet_spec tutorial/fleet_specs/calibrated_20260424.yaml ...
+#
+# Authoring a custom spec: see tutorial/fleet_specs/README.md for the schema.
+name: calibrated_20260424
+description: >
+  5-checkpoint pooled fleet from calibrated_fleet_top5.md (2026-04-23).
+  Pool ranker recommended: plddt (descending). Cap: max 1 sample per ckpt in top-5.
+
+checkpoints:
+  # 1. complex + 3DT off  (predicts all chain types; no template pathway)
+  - id: A1_complex_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A1_complex_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    description: training checkpoint path not included
+
+  # 2. complex + 3DT on   (predicts all chain types; template_csv_files accepted)
+  - id: A2_complex_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    description: training checkpoint path not included
+
+  # 3. rnaonly + 3DT off  (strongest single category — mean LDDT 0.537)
+  - id: A3_rnaonly_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    description: training checkpoint path not included
+
+  # 4. rnaonly + 3DT on   (kept for 2x2 coverage; weakest individual gains)
+  - id: A4_rnaonly_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A4_rnaonly_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    description: training checkpoint path not included
+
+  # 5. rnaonly + 3DT off (wildcard)  — same category as #3, different parent step
+  - id: A3_rnaonly_no_tpl_wildcard
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl_wildcard
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    description: training checkpoint path not included

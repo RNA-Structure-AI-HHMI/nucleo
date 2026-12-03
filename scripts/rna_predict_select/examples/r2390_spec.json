@@ -1,0 +1,20 @@
+{
+  "target": "r2390",
+  "sequence": "GGUGGGUUCUUCCUCGCCACGGUAAAAACAAGGA",
+  "_note": "Worked example for CASP17 target R2390. NAD+-II / mini-NAD+-II riboswitch (34 nt). The H-type pseudoknot is the class-defining tertiary feature; it is a weighted RANK clause (not a hard gate), as the schema's authoring guidance demotes hypothesis gates to soft terms. No clause is a hard gate. Composite = 2*pk + 1*triplex.",
+  "ligand": {"resname": "NMN", "ring_atoms": ["N1","C2","C3","C4","C5","C6"], "amide_atoms": ["C7","O7","N7"]},
+  "diversity_tm": 0.85,
+  "clauses": [
+    {"name": "pk",      "type": "pairs",         "kind": "rank", "weight": 2.0,
+     "positions": [[7,34],[8,33],[9,32],[10,31],[11,30]],
+     "_comment": "H-type pseudoknot sequestering the 3' RBS (AAGGA 30-34). Conserved+covarying => orthogonal to template mimicry."},
+    {"name": "triplex", "type": "a_minor",       "kind": "rank", "weight": 1.0,
+     "positions": [24,25,26,27,28],
+     "_comment": "A-rich minor-groove triplex (AAAAA tract)."},
+    {"name": "p1",      "type": "pairs",         "kind": "flag",
+     "positions": [[1,18],[2,17],[3,16],[4,15],[5,14],[6,13]],
+     "_comment": "5' P1 scaffold helix (soft validity)."},
+    {"name": "nad",     "type": "ligand_pocket", "kind": "flag",
+     "_comment": "Nicotinamide moiety H-bonded/stacked in the conserved pocket. Holo only; bonus, never gates (only complex ckpts emit the ligand)."}
+  ]
+}

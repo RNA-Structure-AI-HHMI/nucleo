@@ -1,0 +1,15 @@
+{
+  "target": "R2351",
+  "n_total_residues": 389,
+  "n_residues_with_full_templates": 389,
+  "n_templates_requested": 5,
+  "n_templates_arena_ok": 5,
+  "rna_chains": [
+    {
+      "fleet_letter": "A",
+      "phys_letter": "A",
+      "length": 389
+    }
+  ],
+  "arena_mode": 5
+}

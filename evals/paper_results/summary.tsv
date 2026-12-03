@@ -1,0 +1,216 @@
+analysis	model	group	quantity	n	n_targets	value	lo	hi	better	worse	interval
+accuracy	nucleo_casp_fleet	natural	mean best-of-5 tm	35	35	0.68408857	0.61870279	0.74675793			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	natural	mean best-of-5 tm	35	35	0.72403429	0.66705286	0.77722664			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	natural	paired difference best-of-5 tm	35	35	0.03994571	0.00544514	0.07910921	19	16	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	natural	mean best-of-5 lddt	35	35	0.74391429	0.71691429	0.77120000			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	natural	mean best-of-5 lddt	35	35	0.76311429	0.73874214	0.78734357			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	natural	paired difference best-of-5 lddt	35	35	0.01920000	0.00699929	0.03211429	23	12	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	natural	mean best-of-5 gdtts	35	35	0.58362857	0.51988429	0.64354357			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	natural	mean best-of-5 gdtts	35	35	0.61802857	0.56359786	0.67171429			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	natural	paired difference best-of-5 gdtts	35	35	0.03440000	0.00679929	0.06514286	22	12	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	natural	mean best-of-5 rmsd	35	35	8.78582286	6.49221814	11.25352079			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	natural	mean best-of-5 rmsd	35	35	7.88918857	5.80239043	10.16911100			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	natural	paired difference best-of-5 rmsd	35	35	-0.89663429	-2.69032107	0.45784050	17	18	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	synthetic	mean best-of-5 tm	25	25	0.46234000	0.40951470	0.51952030			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	synthetic	mean best-of-5 tm	25	25	0.47638800	0.41055970	0.54404850			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	synthetic	paired difference best-of-5 tm	25	25	0.01404800	-0.03204710	0.06144530	13	12	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	synthetic	mean best-of-5 lddt	25	25	0.67820000	0.63503700	0.72180100			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	synthetic	mean best-of-5 lddt	25	25	0.68400000	0.63087800	0.73568100			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	synthetic	paired difference best-of-5 lddt	25	25	0.00580000	-0.02088100	0.03292100	11	12	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	synthetic	mean best-of-5 gdtts	25	25	0.56760000	0.48755700	0.64684000			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	synthetic	mean best-of-5 gdtts	25	25	0.57980000	0.48587900	0.67260200			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	synthetic	paired difference best-of-5 gdtts	25	25	0.01220000	-0.02768000	0.05436200	11	13	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	synthetic	mean best-of-5 rmsd	25	25	7.56070800	5.62370010	9.70197490			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	synthetic	mean best-of-5 rmsd	25	25	10.16150000	6.10708100	14.96005470			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	synthetic	paired difference best-of-5 rmsd	25	25	2.60079200	-0.47569640	6.40104400	11	14	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	all	mean best-of-5 tm	60	60	0.59169333	0.54026254	0.64457683			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	all	mean best-of-5 tm	60	60	0.62084833	0.56780750	0.67288100			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	all	paired difference best-of-5 tm	60	60	0.02915500	0.00106129	0.05983358	32	28	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	all	mean best-of-5 lddt	60	60	0.71653333	0.69109875	0.74180000			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	all	mean best-of-5 lddt	60	60	0.73015000	0.70211625	0.75720000			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	all	paired difference best-of-5 lddt	60	60	0.01361667	0.00031667	0.02703333	34	24	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	all	mean best-of-5 gdtts	60	60	0.57695000	0.52709625	0.62595125			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	all	mean best-of-5 gdtts	60	60	0.60210000	0.55099750	0.65231750			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	all	paired difference best-of-5 gdtts	60	60	0.02515000	0.00158292	0.05035000	33	25	target bootstrap, 10000, seed 0
+accuracy	nucleo_casp_fleet	all	mean best-of-5 rmsd	60	60	8.27535833	6.72131396	9.98080283			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp	all	mean best-of-5 rmsd	60	60	8.83598500	6.71861171	11.25386487			target bootstrap, 10000, seed 0
+accuracy	nucleo_post_casp - nucleo_casp_fleet	all	paired difference best-of-5 rmsd	60	60	0.56062667	-1.12539742	2.45925746	28	32	target bootstrap, 10000, seed 0
+confidence	PDB-2	all	pLDDT vs lDDT (residue, raw), Pearson			0.56130524					
+confidence	nucleo_casp_fleet	all	pLDDT vs lDDT (residue, raw), Pearson			0.46287883					
+confidence	nucleo_post_casp	all	pLDDT vs lDDT (residue, raw), Pearson			0.49498325					
+confidence	PDB-2	all	Spearman pLDDT vs lDDT (structure)	900	60	0.60375318	0.42441774	0.73787370			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	Spearman pTM vs TM	900	60	0.77667405	0.63562652	0.86212448			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	Spearman ptm_rna vs TM	900	60	0.80254381	0.67336468	0.87481549			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	Spearman pLDDT vs lDDT (residue, raw)	67425	60	0.60292291	0.53143236	0.65895940			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_casp_fleet	all	Spearman pLDDT vs lDDT (structure)	4500	60	0.51577539	0.37142306	0.63002152			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_casp_fleet	all	Spearman pTM vs TM	4500	60	0.49848570	0.40877865	0.56042311			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_casp_fleet	all	Spearman pLDDT vs lDDT (residue, raw)	67425	60	0.47706638	0.41364873	0.52253713			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_post_casp	all	Spearman pLDDT vs lDDT (structure)	900	60	0.44853554	0.22750303	0.62456751			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_post_casp	all	Spearman pTM vs TM	900	60	0.54652259	0.31616983	0.70642209			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_post_casp	all	Spearman ptm_rna vs TM	900	60	0.81105385	0.68783565	0.87931154			target bootstrap (rows of a target together), 10000, seed 0
+confidence	nucleo_post_casp	all	Spearman pLDDT vs lDDT (residue, raw)	67485	60	0.49826360	0.41618316	0.55816593			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	mean pLDDT - lDDT x100 (residues, raw)			-5.17136952					
+confidence	nucleo_casp_fleet	all	mean pLDDT - lDDT x100 (residues, raw)			-3.60140615					
+confidence	nucleo_post_casp	all	mean pLDDT - lDDT x100 (residues, raw)			5.83807913					
+confidence	PDB-1	all	Spearman pLDDT vs lDDT (structure) (confidence_fig)	900	60	0.59195056	0.41301661	0.72941854			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-1	all	Spearman pTM vs TM (confidence_fig)	900	60	0.69173439	0.53080040	0.78914501			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	Spearman pLDDT vs lDDT (structure) (confidence_fig)	900	60	0.60375144	0.42441774	0.73787342			target bootstrap (rows of a target together), 10000, seed 0
+confidence	PDB-2	all	Spearman pTM vs TM (confidence_fig)	900	60	0.77667522	0.63562652	0.86212808			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-3	all	Spearman pLDDT vs lDDT (structure) (confidence_fig)	900	60	0.49690063	0.30478014	0.64374195			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-3	all	Spearman pTM vs TM (confidence_fig)	900	60	0.59358638	0.43147012	0.71310877			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-1	all	Spearman pLDDT vs lDDT (structure) (confidence_fig)	900	60	0.42455814	0.17718062	0.62732318			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-1	all	Spearman pTM vs TM (confidence_fig)	900	60	0.83432283	0.73196594	0.88827569			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-2	all	Spearman pLDDT vs lDDT (structure) (confidence_fig)	900	60	0.44400204	0.25386037	0.59696427			target bootstrap (rows of a target together), 10000, seed 0
+confidence	Distilled-2	all	Spearman pTM vs TM (confidence_fig)	900	60	0.43006182	0.19394638	0.61954805			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	Spearman RNA pTM vs TM (structure)	900	60	0.62266371	0.41363678	0.76170081			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	Spearman pTM (all chains) vs TM (structure)	900	60	0.69173439	0.53080040	0.78914501			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	Spearman pLDDT vs TM (structure)	900	60	0.45404268	0.25030255	0.61384249			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	Spearman pLDDT vs lDDT (structure)	900	60	0.59195056	0.41301661	0.72941854			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	mean RNA pTM - TM (structure)	900	60	-0.04737497	-0.08588427	-0.00727156			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1	all	mean pLDDT/100 - lDDT (structure)	900	60	0.02209754	-0.00516914	0.04975399			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	Spearman RNA pTM vs TM (structure)	900	60	0.80254381	0.67336468	0.87481549			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	Spearman pTM (all chains) vs TM (structure)	900	60	0.77667522	0.63562652	0.86212808			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	Spearman pLDDT vs TM (structure)	900	60	0.43272596	0.21247892	0.60746107			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	Spearman pLDDT vs lDDT (structure)	900	60	0.60375144	0.42441774	0.73787342			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	mean RNA pTM - TM (structure)	900	60	-0.00419015	-0.03433000	0.02879262			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	mean pLDDT/100 - lDDT (structure)	900	60	-0.05725640	-0.08973461	-0.02398064			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	Spearman RNA pTM vs TM (structure)	900	60	0.80075474	0.69503026	0.85988800			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	Spearman pTM (all chains) vs TM (structure)	900	60	0.83432283	0.73196594	0.88827569			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	Spearman pLDDT vs TM (structure)	900	60	0.22420381	-0.04153890	0.46093100			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	Spearman pLDDT vs lDDT (structure)	900	60	0.42455814	0.17718062	0.62732318			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	mean RNA pTM - TM (structure)	900	60	0.10506019	0.07472863	0.13778086			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-1	all	mean pLDDT/100 - lDDT (structure)	900	60	-0.00563345	-0.04074351	0.03208089			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	Spearman RNA pTM vs TM (structure)	900	60	0.46052023	0.23119100	0.62428609			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	Spearman pTM (all chains) vs TM (structure)	900	60	0.43006182	0.19394638	0.61954805			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	Spearman pLDDT vs TM (structure)	900	60	0.17788297	-0.08066578	0.40955495			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	Spearman pLDDT vs lDDT (structure)	900	60	0.44400204	0.25386037	0.59696427			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	mean RNA pTM - TM (structure)	900	60	-0.28133296	-0.32581200	-0.23490149			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-2	all	mean pLDDT/100 - lDDT (structure)	900	60	0.03434503	0.00069139	0.06929552			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	Spearman RNA pTM vs TM (structure)	900	60	0.53059344	0.30754027	0.68157624			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	Spearman pTM (all chains) vs TM (structure)	900	60	0.59358638	0.43147012	0.71310877			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	Spearman pLDDT vs TM (structure)	900	60	0.32174272	0.07660864	0.51540820			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	Spearman pLDDT vs lDDT (structure)	900	60	0.49690063	0.30478014	0.64374195			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	mean RNA pTM - TM (structure)	900	60	-0.05317817	-0.09608619	-0.00772542			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	Distilled-3	all	mean pLDDT/100 - lDDT (structure)	900	60	-0.02292887	-0.05590076	0.01074584			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	Spearman RNA pTM vs TM (structure)	4500	60	0.54494645	0.41209519	0.63009886			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	Spearman pTM (all chains) vs TM (structure)	4500	60	0.49848570	0.40877865	0.56042311			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	Spearman pLDDT vs TM (structure)	4500	60	0.31702774	0.13083978	0.47278232			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	Spearman pLDDT vs lDDT (structure)	4500	60	0.51577539	0.37142306	0.63002152			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	mean RNA pTM - TM (structure)	4500	60	-0.05620321	-0.08702286	-0.02312010			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	mean pLDDT/100 - lDDT (structure)	4500	60	-0.00587523	-0.03155874	0.02016100			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	Spearman pLDDT vs lDDT (residue, relaxed)	67425	60	0.59846692	0.51982578	0.66073491			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-2	all	mean pLDDT/100 - lDDT (residue, relaxed)	67425	60	-0.08896510	-0.11962270	-0.05665344			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	Spearman pLDDT vs lDDT (residue, relaxed)	67425	60	0.47255686	0.40733772	0.52021721			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	mean pLDDT/100 - lDDT (residue, relaxed)	67425	60	-0.06797289	-0.08776339	-0.04353622			target bootstrap (rows of a target together), 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference rho ptm_rna-tmr (joint bootstrap)			-0.17988010	-0.35617097	-0.04430906			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference rho ptm_rna-tmr (joint bootstrap)			-0.17809103	-0.34385732	-0.03851545			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.16214348	0.06442163	0.26499286			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.09207027	0.00943816	0.18007341			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.00178907	-0.09937122	0.09498739			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.34202358	0.18085753	0.53574453			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.27195037	0.12230284	0.45612922			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.34023451	0.17208632	0.53266363			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference rho ptm_rna-tmr (joint bootstrap)			0.27016129	0.12781526	0.44546952			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference rho ptm_rna-tmr (joint bootstrap)			-0.07007322	-0.16858566	0.02986174			joint target bootstrap, 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	pooled fleet minus mean of members rho ptm_rna-tmr			-0.09846873	-0.14442199	-0.04743731			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference rho ptm-tmr (joint bootstrap)			-0.08494083	-0.22031605	0.03133369			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference rho ptm-tmr (joint bootstrap)			-0.14258843	-0.26952000	-0.04069187			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference rho ptm-tmr (joint bootstrap)			0.26167257	0.11691238	0.41295418			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference rho ptm-tmr (joint bootstrap)			0.09814801	0.01051135	0.18459124			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference rho ptm-tmr (joint bootstrap)			-0.05764761	-0.18403891	0.05221926			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference rho ptm-tmr (joint bootstrap)			0.34661340	0.14061399	0.57022551			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference rho ptm-tmr (joint bootstrap)			0.18308884	0.04946349	0.32382703			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference rho ptm-tmr (joint bootstrap)			0.40426100	0.19977484	0.62591079			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference rho ptm-tmr (joint bootstrap)			0.24073645	0.11081626	0.38212128			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference rho ptm-tmr (joint bootstrap)			-0.16352456	-0.30271375	-0.02260040			joint target bootstrap, 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	pooled fleet minus mean of members rho ptm-tmr			-0.16679043	-0.22578492	-0.10078453			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference rho plddt-tmr (joint bootstrap)			0.02131672	-0.19476750	0.24673150			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference rho plddt-tmr (joint bootstrap)			0.22983887	0.01885059	0.44703988			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference rho plddt-tmr (joint bootstrap)			0.27615971	0.07104891	0.47227978			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference rho plddt-tmr (joint bootstrap)			0.13229996	-0.03143677	0.30304883			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference rho plddt-tmr (joint bootstrap)			0.20852216	-0.03485527	0.44943860			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference rho plddt-tmr (joint bootstrap)			0.25484299	0.00865854	0.49700385			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference rho plddt-tmr (joint bootstrap)			0.11098324	-0.11270103	0.34116831			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference rho plddt-tmr (joint bootstrap)			0.04632083	-0.19618599	0.26775253			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference rho plddt-tmr (joint bootstrap)			-0.09753892	-0.31471344	0.10938230			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference rho plddt-tmr (joint bootstrap)			-0.14385975	-0.30071787	0.01865497			joint target bootstrap, 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	pooled fleet minus mean of members rho plddt-tmr			-0.00509189	-0.02514982	0.02240494			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference rho plddt-lddt (joint bootstrap)			-0.01180088	-0.20429592	0.18966461			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference rho plddt-lddt (joint bootstrap)			0.16739241	-0.02402812	0.36466404			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference rho plddt-lddt (joint bootstrap)			0.14794852	-0.01586960	0.31693025			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference rho plddt-lddt (joint bootstrap)			0.09504993	-0.03481294	0.23188658			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference rho plddt-lddt (joint bootstrap)			0.17919329	-0.04161354	0.40443967			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference rho plddt-lddt (joint bootstrap)			0.15974940	-0.04286910	0.36715198			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference rho plddt-lddt (joint bootstrap)			0.10685081	-0.07981452	0.29078972			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference rho plddt-lddt (joint bootstrap)			-0.01944389	-0.23737318	0.18620304			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference rho plddt-lddt (joint bootstrap)			-0.07234249	-0.24869082	0.09848000			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference rho plddt-lddt (joint bootstrap)			-0.05289859	-0.19066023	0.09574252			joint target bootstrap, 10000, seed 0
+fleet_calibration	nucleo_casp_fleet	all	pooled fleet minus mean of members rho plddt-lddt			0.00354283	-0.01569475	0.03278027			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference bias ptm_rna-tmr (joint bootstrap)			-0.04318482	-0.08756864	-0.00155199			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference bias ptm_rna-tmr (joint bootstrap)			-0.15243516	-0.19022754	-0.11801623			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.23395799	0.20886016	0.25981931			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.00580320	-0.01861182	0.02853727			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference bias ptm_rna-tmr (joint bootstrap)			-0.10925034	-0.13873158	-0.08039834			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.27714281	0.23443625	0.31950863			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.04898802	0.00464051	0.09477550			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.38639315	0.34801550	0.42513862			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference bias ptm_rna-tmr (joint bootstrap)			0.15823836	0.12172281	0.19549661			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference bias ptm_rna-tmr (joint bootstrap)			-0.22815479	-0.24917166	-0.20716078			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - PDB-2	all	member difference bias plddt-lddt (joint bootstrap)			0.07935394	0.04212045	0.11528078			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-1	all	member difference bias plddt-lddt (joint bootstrap)			0.02773099	-0.00304189	0.05558410			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-2	all	member difference bias plddt-lddt (joint bootstrap)			-0.01224748	-0.04097130	0.01530958			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-1 - Distilled-3	all	member difference bias plddt-lddt (joint bootstrap)			0.04502641	0.01406444	0.07282093			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-1	all	member difference bias plddt-lddt (joint bootstrap)			-0.05162295	-0.08759006	-0.01572886			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-2	all	member difference bias plddt-lddt (joint bootstrap)			-0.09160143	-0.13002218	-0.05169607			joint target bootstrap, 10000, seed 0
+fleet_calibration	PDB-2 - Distilled-3	all	member difference bias plddt-lddt (joint bootstrap)			-0.03432753	-0.07421203	0.00740312			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-2	all	member difference bias plddt-lddt (joint bootstrap)			-0.03997848	-0.06671180	-0.01146565			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-1 - Distilled-3	all	member difference bias plddt-lddt (joint bootstrap)			0.01729542	-0.01510545	0.04846290			joint target bootstrap, 10000, seed 0
+fleet_calibration	Distilled-2 - Distilled-3	all	member difference bias plddt-lddt (joint bootstrap)			0.05727389	0.03564395	0.07631780			joint target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	all	paired difference best-of-5 tm	60	60	0.01202667	-0.00774363	0.03524004	32	28	target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	natural	paired difference best-of-5 tm	35	35	0.02281714	-0.00139171	0.05276957			target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	synthetic	paired difference best-of-5 tm	25	25	-0.00308000	-0.03340830	0.03250470			target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	all	paired difference best-of-5 lddt	60	60	0.00500000	-0.00393333	0.01421708	37	22	target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	natural	paired difference best-of-5 lddt	35	35	0.00602857	-0.00128571	0.01354357			target bootstrap, 10000, seed 0
+agentic	claude_low - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.00356000	-0.01508100	0.02296000			target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	all	paired difference best-of-5 tm	60	60	0.01831667	-0.00463679	0.04479188	30	30	target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	natural	paired difference best-of-5 tm	35	35	0.02007714	-0.00809443	0.05510000			target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	synthetic	paired difference best-of-5 tm	25	25	0.01585200	-0.01960850	0.05653220			target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	all	paired difference best-of-5 lddt	60	60	0.00683333	-0.00401708	0.01811667	33	23	target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	natural	paired difference best-of-5 lddt	35	35	0.00322857	-0.00620000	0.01185714			target bootstrap, 10000, seed 0
+agentic	claude_medium - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.01188000	-0.01140000	0.03508000			target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	all	paired difference best-of-5 tm	60	60	0.01744667	-0.00544675	0.04419171	31	28	target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	natural	paired difference best-of-5 tm	35	35	0.02159143	-0.00674321	0.05769464			target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	synthetic	paired difference best-of-5 tm	25	25	0.01164400	-0.02317660	0.05142840			target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	all	paired difference best-of-5 lddt	60	60	0.00678333	-0.00271708	0.01661667	33	27	target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	natural	paired difference best-of-5 lddt	35	35	0.00477143	-0.00274286	0.01254286			target bootstrap, 10000, seed 0
+agentic	claude_high - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.00960000	-0.01096100	0.03020000			target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	all	paired difference best-of-5 tm	60	60	0.02589333	0.00389462	0.05188837	32	28	target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	natural	paired difference best-of-5 tm	35	35	0.03273714	0.00646000	0.06722600			target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	synthetic	paired difference best-of-5 tm	25	25	0.01631200	-0.01810020	0.05634030			target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	all	paired difference best-of-5 lddt	60	60	0.01045000	0.00078333	0.02096667	36	22	target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	natural	paired difference best-of-5 lddt	35	35	0.00608571	-0.00200000	0.01431429			target bootstrap, 10000, seed 0
+agentic	claude_xhigh - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.01656000	-0.00356000	0.03816000			target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	all	paired difference best-of-5 tm	60	60	0.00826833	-0.01144525	0.03193642	27	27	target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	natural	paired difference best-of-5 tm	35	35	0.01067143	-0.01456586	0.04302986			target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	synthetic	paired difference best-of-5 tm	25	25	0.00490400	-0.02426830	0.03837760			target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	all	paired difference best-of-5 lddt	60	60	0.00363333	-0.00341667	0.01095042	32	18	target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	natural	paired difference best-of-5 lddt	35	35	0.00228571	-0.00368571	0.00808571			target bootstrap, 10000, seed 0
+agentic	codex_low - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.00552000	-0.00972100	0.02064000			target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	all	paired difference best-of-5 tm	60	60	0.01968500	-0.00155858	0.04372517	28	29	target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	natural	paired difference best-of-5 tm	35	35	0.02040857	-0.00438021	0.05118114			target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	synthetic	paired difference best-of-5 tm	25	25	0.01867200	-0.01638810	0.05816130			target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	all	paired difference best-of-5 lddt	60	60	0.01035000	0.00008292	0.02146667	36	18	target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	natural	paired difference best-of-5 lddt	35	35	0.00508571	-0.00325786	0.01328571			target bootstrap, 10000, seed 0
+agentic	codex_medium - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.01772000	-0.00396100	0.04112100			target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	all	paired difference best-of-5 tm	60	60	0.01909167	-0.00179350	0.04342104	31	24	target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	natural	paired difference best-of-5 tm	35	35	0.01629429	-0.00944579	0.04890050			target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	synthetic	paired difference best-of-5 tm	25	25	0.02300800	-0.00960000	0.06074410			target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	all	paired difference best-of-5 lddt	60	60	0.01120000	0.00131667	0.02180000	41	15	target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	natural	paired difference best-of-5 lddt	35	35	0.00665714	0.00028500	0.01334286			target bootstrap, 10000, seed 0
+agentic	codex_high - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.01756000	-0.00476000	0.04048000			target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	all	paired difference best-of-5 tm	60	60	0.02636500	0.00517267	0.05088717	35	23	target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	natural	paired difference best-of-5 tm	35	35	0.02892857	0.00465129	0.05950621			target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	synthetic	paired difference best-of-5 tm	25	25	0.02277600	-0.01233320	0.06402220			target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	all	paired difference best-of-5 lddt	60	60	0.01186667	0.00146625	0.02341708	38	15	target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	natural	paired difference best-of-5 lddt	35	35	0.00862857	0.00145714	0.01602929			target bootstrap, 10000, seed 0
+agentic	codex_xhigh - fleet	synthetic	paired difference best-of-5 lddt	25	25	0.01640000	-0.00648100	0.04132100			target bootstrap, 10000, seed 0

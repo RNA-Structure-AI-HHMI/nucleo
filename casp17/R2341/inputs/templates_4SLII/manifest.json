@@ -1,0 +1,66 @@
+{
+  "target": "R2341",
+  "chain_letter": "A",
+  "query_len": 186,
+  "n_templates": 4,
+  "csv": "R2341_5fresh/A.templates.csv",
+  "templates": [
+    {
+      "slot": 1,
+      "pdb_id": "9C2K",
+      "pdb_chain": "R",
+      "template_len": 72,
+      "similarity_norm": 0.14583333333333334,
+      "n_filled_positions": 35,
+      "r2341_filled_runs": [
+        [
+          113,
+          147
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "pdb_id": "9E7G",
+      "pdb_chain": "R",
+      "template_len": 72,
+      "similarity_norm": 0.1597222222222222,
+      "n_filled_positions": 45,
+      "r2341_filled_runs": [
+        [
+          32,
+          76
+        ]
+      ]
+    },
+    {
+      "slot": 3,
+      "pdb_id": "9E7D",
+      "pdb_chain": "R",
+      "template_len": 72,
+      "similarity_norm": 0.1597222222222222,
+      "n_filled_positions": 32,
+      "r2341_filled_runs": [
+        [
+          113,
+          144
+        ]
+      ]
+    },
+    {
+      "slot": 4,
+      "pdb_id": "9E7E",
+      "pdb_chain": "R",
+      "template_len": 72,
+      "similarity_norm": 0.14583333333333334,
+      "n_filled_positions": 35,
+      "r2341_filled_runs": [
+        [
+          113,
+          147
+        ]
+      ]
+    }
+  ],
+  "source_note": "5 BL3-6 Fab co-crystals of HIV-1 RRE SL-IIB variants. All 5 are in v341 train_pdb_ids.txt; provided as a manual override of the 8UO6 single-template default."
+}

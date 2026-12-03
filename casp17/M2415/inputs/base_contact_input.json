@@ -1,0 +1,121 @@
+[
+ {
+  "name": "M2415",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGAUACUUACCUGGCAGGGGAGAUACCAUGAUCACGAAGGUGGUUUUCCCAGGGCGAGGCUUAUCCAUUGCACUCCGGAUGUGCUGACCCCUGCGAUUUCCCCAAAUGUGGGAAACUCGACUGCAUAAUUUGUGGUAGUGGGGGACUGCGUUCGCGCUUUCCCCUG",
+     "count": 1
+    }
+   },
+   {
+    "rnaSequence": {
+     "sequence": "AGAGUAAGUC",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMTQFLPPNLLALFAPRDPIPYLPPLEKLPHEKHHNQPYCGIAPYIREFEDPRDAPPPTRAETREERMERKRREKIERRQQEVETELKMWDPHNDPNAQGDAFKTLFVARVNYDTTESKLRREFEVYGPIKRIHMVYSKRSGKPRGYAFIEYEHERDMHSAYKHADGKKIDGRRVLVDVERGRTVKGWRPRRLGGGLGGTRRGGADVNIRHSGRDDT",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GHMAVPETRPNHTIYINNLNEKIKKDELKKSLYAIFSQFGQILDILVSRSLKMRGQAFVIFKEVSSATNALRSMQGFPFYDKPMRIQYAKTDSDIIAKMKGTFVERDRKREKR",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMPKFYCDYCDTYLTHDSPSVRKTHCSGRKHKENVKDYYQKWMEEQAQSLIDKTTAAFQQGK",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMKLVRFLMKLSHETVTIELKNGTQVHGTITGVDVSMNTHLKAVKMTLKNREPVQLETLSIRGNNIRYFILPDSLPLDTLLVDV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MTPEELQKREEEEFNTGPLSVLTQSVKNNTQVLINCRNNKKLLGRVKAFDRHCNMVLENVKEMWTEVPKSGKGKKKSKPVNKDRYISKMFLRGDSVIVVLRNPLIAGK",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMTVGKSSKMLQHIDYRMRCILQDGRIFIGTFKAFDKHMNLILCDCDEFRKIKPKNSKQAEREEKRVLGLVLLRGENLVSMTVEGPPPKDTGIARV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSIGVPIKVLHEAEGHIVTCETNTGEVYRGKLIEAEDNMNCQMSNITVTYRDGRVAQLEQVYIRGSKIRFLILPDMLKNAPMLKSMKNKNQGSGAGRGKAAILKAQVAARGRGRGMGRGNIFQKRR",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMAYRGQGQKVQKVMVQPINLIFRYLQNRSRIQVWLYEQVNMRIEGCIIGFDEYMNLVLDDAEEIHSKTKSRKQLGRIMLKGDNITLLQSVSN",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSLPLNPKPFLNGLTGKPVMVKLKWGMEYKGYLVSVDGYMNMQLANTEEYIDGALSGHLGEVLIRCNNVLYIRGV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSKAHPPELKKFMDKKLSLKLNGGRHVQGILRGFDPFMNLVIDECVEMATSGQQNNIGMVVIRGNSIIMLEALERV",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CN(C1CC(C)(C)NC(C)(C)C1)c1ncc(nn1)-c1ccc(cc1O)-n1nccn1",
+     "count": 1
+    }
+   }
+  ],
+  "conditioning": {
+   "contact_pairs": [
+    {
+     "chain_i": "B",
+     "res_i": 3,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "O1",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 10,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "C12",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "C12",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "N2",
+     "weight": 1.0
+    }
+   ]
+  }
+ }
+]

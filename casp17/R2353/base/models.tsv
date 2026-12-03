@@ -1,0 +1,6 @@
+model	casp_file	source	confidence	picked_by	raw_prediction	shipped_file
+1	R2353TS488_1	Nucleo calibrated_20260424 A1_complex_no_tpl; MSA on, no template; seed 202 sample 1	pLDDT 91.60, gPDE 0.402	fleet top 5 by pLDDT, max 1 per checkpoint (rank 1); OpenMM kept (clashscore 22.82 -> 0.00)	src:af219b9afc6e	src:fa4888b2a9fa
+2	R2353TS488_2	Nucleo calibrated_20260424 A2_complex_tpl; MSA on, JohnTBM templates (4 slots); seed 303 sample 1	pLDDT 86.59, gPDE 0.406	rank 2, max 1 per checkpoint; OpenMM kept (17.53 -> 0.00)	src:db24eb539f5c	src:de11102bc782
+3	R2353TS488_3	Nucleo calibrated_20260424 A3_rnaonly_no_tpl_wildcard; MSA on, no template; seed 101 sample 0	pLDDT 86.43, gPDE 0.408	rank 3, max 1 per checkpoint; OpenMM kept (19.42 -> 0.00)	src:c26f8029fb69	src:af64ef0d3958
+4	R2353TS488_4	Nucleo calibrated_20260424 A4_rnaonly_tpl; MSA on, JohnTBM templates (4 slots); seed 202 sample 3	pLDDT 83.25, gPDE 0.353	rank 4, max 1 per checkpoint; OpenMM kept (20.76 -> 0.00)	src:2ff2563cfd94	src:ff630853dfa2
+5	R2353TS488_5	Nucleo calibrated_20260424 A3_rnaonly_no_tpl; MSA on, no template; seed 202 sample 1	pLDDT 77.40, gPDE 0.393	rank 5, max 1 per checkpoint; OpenMM kept (19.82 -> 0.00)	src:9d804ee24265	src:e1e7a8c70eeb

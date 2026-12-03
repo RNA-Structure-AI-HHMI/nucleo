@@ -1,0 +1,3 @@
+model	name	kind	members	weights	templates	structures	calibration
+nucleo_post_casp	Nucleo post-CASP	checkpoint		nucleo_post_casp.pt	MMseqs2	seeds 101-115 x 5 samples = 75 per target; the shipped five are the five with the highest pLDDT	seeds 101-103 x 5 samples = 15 per target
+nucleo_casp_fleet	Nucleo CASP fleet	fleet	PDB-1,PDB-2,Distilled-1,Distilled-2,Distilled-3	casp_fleet/PDB-1.pt,casp_fleet/PDB-2.pt,casp_fleet/Distilled-1.pt,casp_fleet/Distilled-2.pt,casp_fleet/Distilled-3.pt	JohnTBM	5 members x seeds 101-103 x 5 samples = 75 per target; the shipped five are each member's structure with the highest pLDDT	all 75 per target; per member, its 15

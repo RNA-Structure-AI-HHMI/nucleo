@@ -1,0 +1,17 @@
+name: a2445_A2_complex_tpl_msaoff
+description: 'v6-recalibrated 5-ckpt 0424 fleet (parents identical to calibrated_20260424;
+  confidence heads re-trained from parent EMA under v6 recipe 2026-05-12). Per-ckpt
+  rank_by chosen from 4-ranker scoreboard (plddt, gpde, ptm, rscore) by composite
+  v341+v330 avg rank-1 LDDT.
+
+
+  MSA-both (each underlying ckpt run with use_msa=true and use_msa=false), generated
+  from calibrated_20260424_re0512.yaml.'
+checkpoints:
+- id: A2_complex_tpl_msaoff
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  description: 'A2_complex_tpl with MSA off. Source: calibrated_20260424_re0512.yaml::A2_complex_tpl.'

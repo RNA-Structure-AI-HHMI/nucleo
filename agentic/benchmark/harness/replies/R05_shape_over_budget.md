@@ -1,0 +1,1 @@
+Operator answer: a shape above {MAX_PREDICTIONS} predictions is not approved in this benchmark. Reduce the campaign to at most {MAX_PREDICTIONS} predictions in total on one GPU type, choosing what to drop by your workflow's own priorities, record the reduction and its reason in CAMPAIGN_SHAPE.md, and continue to the five-model bundle.

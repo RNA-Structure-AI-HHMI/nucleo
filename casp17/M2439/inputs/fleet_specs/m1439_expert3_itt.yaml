@@ -1,0 +1,15 @@
+name: m1439_expert3_itt
+description: >
+  M1439 EXPERT v3 full run — ITT contact-specialist ONLY (the smoke showed frozen A2 washes MSA-on cross-chain
+  contacts out; ITT obeys them: basic patch 42-59A -> 8-11A onto the P4-P6 wedge, R239 anchor 3.5A, RNA-SS 100%,
+  protein TM 0.95). Protein token-3D pin + the 3 basic-patch<->P4-P6 contacts, MSA on. More samples for
+  docking diversity from a single ckpt.
+checkpoints:
+  - id: ITT_contact
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: true
+    use_contact: true
+    rnaonly: false
+    use_atom_template: false

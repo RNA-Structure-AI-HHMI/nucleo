@@ -1,0 +1,6 @@
+model	source	content	mean_B	picked_by	relax	local_file
+1	DASLAB automated BASE server (assumed Nucleo; checkpoint and run not traced)	RNA only, chain 0, 5866 atoms	68.46	not recorded	not recorded	src:13edace97a48
+2	DASLAB automated BASE server (assumed Nucleo; not traced)	RNA only, chain 0, 5866 atoms	65.16	not recorded	not recorded	src:5324f3815c02
+3	DASLAB automated BASE server (assumed Nucleo; not traced)	full A2R1, chains A, B, 0, 8850 atoms	60.09	not recorded	not recorded	src:201f100acc2b
+4	DASLAB automated BASE server (assumed Nucleo; not traced)	RNA only, chain 0, 5866 atoms	58.83	not recorded	not recorded	src:78ddeae1344c
+5	DASLAB automated BASE server (assumed Nucleo; not traced)	full A2R1, chains A, B, 0, 8850 atoms	44.43	not recorded	not recorded	src:0e52e4726b27

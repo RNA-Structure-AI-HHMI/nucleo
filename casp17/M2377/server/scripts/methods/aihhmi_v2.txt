@@ -1,0 +1,10 @@
+RNAnix (AF3/Protenix-based) prediction for the VEGF165 dimer + bivalent pegaptanib-display RNA
+origami (A2R1, C2). Generation: ITT checkpoint, VEGF RBD pinned by a 2VPF atom-template and the
+HBD by a 1VGH token-template; the aptamer-HBD interface sampled under multiple register hypotheses.
+The two submitted conformers (v1, v2) are two distinct RNA-scaffold ARM ARRANGEMENTS resolved in our
+prediction pool. Within each conformer the 5 models were ranked by an affinity-aware basic-patch
+salt-bridge/burial score (validated on FGF2-heparin and U1A-RNA), among threading-free, C2-symmetric,
+RBD-faithful, HBD-patch-engaged models. OpenMM amber14 minimization + 5-prime-PO3/pLDDT restore +
+post-relax topology guard.
+Conformer v2 = DEVIATED arm arrangement: the RNA scaffold flexed from the bare PXT (the alternative
+conformational state), aptamer arms wound inward.

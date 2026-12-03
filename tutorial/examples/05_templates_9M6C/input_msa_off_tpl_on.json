@@ -1,0 +1,32 @@
+[
+  {
+    "name": "9M6C",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGCACGUGUAUUACCCUAGUGGUCGACGUGCC",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GTP",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_XAN",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_csv_files": {
+        "A": "tutorial/examples/05_templates_9M6C/mmseqs_A.templates.csv.gz"
+      },
+      "template_max_slots": 4,
+      "template_gate": "eval"
+    }
+  }
+]

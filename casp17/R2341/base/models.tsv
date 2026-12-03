@@ -1,0 +1,6 @@
+model	source	checkpoint	msa	template_input	seed	sample	plddt	gpde	picked_by	relax	raw_prediction	relaxed_file
+1	Nucleo	calibrated_20260424/A1_complex_no_tpl	on	none	101	0	71.39	0.628	pLDDT rank 1 of MSA-on pool, 1 per checkpoint	OpenMM (clash 13.02 -> 0.00)	src:85c3d02bf6dc	src:6c6201631e53
+2	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl_wildcard	on	none	202	1	61.31	0.934	pLDDT rank 2 of MSA-on pool, 1 per checkpoint	OpenMM (clash 20.38 -> 0.17)	src:9fa523f0468d	src:6b161efc7160
+3	Nucleo	calibrated_20260424/A4_rnaonly_tpl	on	8UO6	202	4	58.70	1.629	pLDDT rank 3 of MSA-on pool, 1 per checkpoint	OpenMM (clash 13.85 -> 0.00)	src:9e266b9e212f	src:971f9f362c15
+4	Nucleo	calibrated_20260424/A2_complex_tpl	on	8UO6	202	4	55.47	2.210	pLDDT rank 4 of MSA-on pool, 1 per checkpoint	OpenMM (clash 10.52 -> 0.00)	src:8cc7778a9c7c	src:94f85ce62c69
+5	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl	on	none	303	1	54.31	1.119	pLDDT rank 5 of MSA-on pool, 1 per checkpoint	OpenMM (clash 14.69 -> 0.00)	src:93fa8581f6dd	src:d6b4f21d1259

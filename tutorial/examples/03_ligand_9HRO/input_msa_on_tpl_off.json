@@ -1,0 +1,20 @@
+[
+  {
+    "name": "9HRO",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGUGUUUCGGAAAGCUUCGGCUUCUACCGAGCACC",
+          "count": 1,
+          "unpairedMsaPath": "tutorial/examples/03_ligand_9HRO/msa_A.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TOY",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "M1435",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MALSKSMHARNRYKDKPPDFAYLASKYPDFKQHVQINLNGRVSLNFKDPEAVRALTCTLLREDFGLSIDIPLERLIPTVPLRLNYIHWVEDLIGHQDSDKSTLRRGIDIGTGASCIYPLLGATLNGWYFLATEVDDMCFNYAKKNVEQNNLSDLIKVVKVPQKTLLMDALKEESEIIYDFCMCNPPFFANQLEAKGVNSRNPRRPPPSSVNTGGITEIMAEGGELEFVKRIIHDSLQLKKRLRWYSCMLGKKCSLAPLKEELRIQGVPKVTYTEFCQGRTMRWALAWSFYDDVTVPSPPSKRRKLEKPRKPITFVVLASVMKELSLKASPLRSETAEGIVVVTTWIEKILTDLKVQHKRVPCGKEEVSLFLTAIENSWIHLRRKKRERVRQLREVPRAPEDVIQALEEKKPTPKESGNSQELARGPQERTPCGPALREGEAAAVEGPCPSQESLSQEENPEPTEDERSEEKGGVEVLESCQGSSNGAQDQEASEQFGSPVAERGKRLPGVAGQYLFKCLINVKKEVDDALVEMHWVEGQNRDLMNQLCTYIRNQIFRLVAVN",
+          "count": 1,
+          "unpairedMsaPath": "msa/M1435_A_protein.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGGUUUUUCUUUUCC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGUUUUGCUUUUUGGCCUUUCUUAAAAAAAAAAAAAGCAAAA",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "templates/M1435_v2_template.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "template_slot_groups": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                1,
+                291
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                310,
+                562
+              ]
+            ]
+          ]
+        ]
+      ],
+      "contact_pairs": [
+        {
+          "chain_i": "A",
+          "res_i": 382,
+          "chain_j": "C",
+          "res_j": 37,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 383,
+          "chain_j": "C",
+          "res_j": 8,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 301,
+          "chain_j": "B",
+          "res_j": 12,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 303,
+          "chain_j": "C",
+          "res_j": 7,
+          "weight": 1.0
+        }
+      ]
+    }
+  }
+]

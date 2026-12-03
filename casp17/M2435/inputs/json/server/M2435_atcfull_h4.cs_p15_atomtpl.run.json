@@ -1,0 +1,478 @@
+[
+  {
+    "name": "M2435_atcfull_h4",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MALSKSMHARNRYKDKPPDFAYLASKYPDFKQHVQINLNGRVSLNFKDPEAVRALTCTLLREDFGLSIDIPLERLIPTVPLRLNYIHWVEDLIGHQDSDKSTLRRGIDIGTGASCIYPLLGATLNGWYFLATEVDDMCFNYAKKNVEQNNLSDLIKVVKVPQKTLLMDALKEESEIIYDFCMCNPPFFANQLEAKGVNSRNPRRPPPSSVNTGGITEIMAEGGELEFVKRIIHDSLQLKKRLRWYSCMLGKKCSLAPLKEELRIQGVPKVTYTEFCQGRTMRWALAWSFYDDVTVPSPPSKRRKLEKPRKPITFVVLASVMKELSLKASPLRSETAEGIVVVTTWIEKILTDLKVQHKRVPCGKEEVSLFLTAIENSWIHLRRKKRERVRQLREVPRAPEDVIQALEEKKPTPKESGNSQELARGPQERTPCGPALREGEAAAVEGPCPSQESLSQEENPEPTEDERSEEKGGVEVLESCQGSSNGAQDQEASEQFGSPVAERGKRLPGVAGQYLFKCLINVKKEVDDALVEMHWVEGQNRDLMNQLCTYIRNQIFRLVAVN",
+          "count": 1,
+          "unpairedMsaPath": "../../msa/M1435_A_protein.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGGUUUUUCUUUUCC",
+          "count": 1,
+          "unpairedMsaPath": "../../msa/B.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGUUUUGCUUUUUGGCCUUUCUUAAAAAAAAAAAAAGCAAAA",
+          "count": 1,
+          "unpairedMsaPath": "../../msa/C.a3m"
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "../../templates/M2435_token3d.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "template_slot_groups": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                5,
+                301
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                310,
+                381
+              ],
+              [
+                513,
+                562
+              ]
+            ]
+          ]
+        ]
+      ],
+      "atom_template_cif": "../../templates/atomtpl_full.cif",
+      "atom_template_mappings": [
+        {
+          "template_chain": "B",
+          "template_res": 1,
+          "query_chain": "B",
+          "query_res": 1
+        },
+        {
+          "template_chain": "B",
+          "template_res": 2,
+          "query_chain": "B",
+          "query_res": 2
+        },
+        {
+          "template_chain": "B",
+          "template_res": 3,
+          "query_chain": "B",
+          "query_res": 3
+        },
+        {
+          "template_chain": "B",
+          "template_res": 4,
+          "query_chain": "B",
+          "query_res": 4
+        },
+        {
+          "template_chain": "B",
+          "template_res": 5,
+          "query_chain": "B",
+          "query_res": 5
+        },
+        {
+          "template_chain": "B",
+          "template_res": 6,
+          "query_chain": "B",
+          "query_res": 6
+        },
+        {
+          "template_chain": "B",
+          "template_res": 7,
+          "query_chain": "B",
+          "query_res": 7
+        },
+        {
+          "template_chain": "B",
+          "template_res": 8,
+          "query_chain": "B",
+          "query_res": 8
+        },
+        {
+          "template_chain": "B",
+          "template_res": 9,
+          "query_chain": "B",
+          "query_res": 9
+        },
+        {
+          "template_chain": "B",
+          "template_res": 10,
+          "query_chain": "B",
+          "query_res": 10
+        },
+        {
+          "template_chain": "B",
+          "template_res": 11,
+          "query_chain": "B",
+          "query_res": 11
+        },
+        {
+          "template_chain": "B",
+          "template_res": 12,
+          "query_chain": "B",
+          "query_res": 12
+        },
+        {
+          "template_chain": "B",
+          "template_res": 13,
+          "query_chain": "B",
+          "query_res": 13
+        },
+        {
+          "template_chain": "B",
+          "template_res": 14,
+          "query_chain": "B",
+          "query_res": 14
+        },
+        {
+          "template_chain": "B",
+          "template_res": 15,
+          "query_chain": "B",
+          "query_res": 15
+        },
+        {
+          "template_chain": "B",
+          "template_res": 16,
+          "query_chain": "B",
+          "query_res": 16
+        },
+        {
+          "template_chain": "B",
+          "template_res": 17,
+          "query_chain": "B",
+          "query_res": 17
+        },
+        {
+          "template_chain": "B",
+          "template_res": 18,
+          "query_chain": "B",
+          "query_res": 18
+        },
+        {
+          "template_chain": "C",
+          "template_res": 1,
+          "query_chain": "C",
+          "query_res": 1
+        },
+        {
+          "template_chain": "C",
+          "template_res": 2,
+          "query_chain": "C",
+          "query_res": 2
+        },
+        {
+          "template_chain": "C",
+          "template_res": 3,
+          "query_chain": "C",
+          "query_res": 3
+        },
+        {
+          "template_chain": "C",
+          "template_res": 4,
+          "query_chain": "C",
+          "query_res": 4
+        },
+        {
+          "template_chain": "C",
+          "template_res": 5,
+          "query_chain": "C",
+          "query_res": 5
+        },
+        {
+          "template_chain": "C",
+          "template_res": 6,
+          "query_chain": "C",
+          "query_res": 6
+        },
+        {
+          "template_chain": "C",
+          "template_res": 7,
+          "query_chain": "C",
+          "query_res": 7
+        },
+        {
+          "template_chain": "C",
+          "template_res": 8,
+          "query_chain": "C",
+          "query_res": 8
+        },
+        {
+          "template_chain": "C",
+          "template_res": 9,
+          "query_chain": "C",
+          "query_res": 9
+        },
+        {
+          "template_chain": "C",
+          "template_res": 10,
+          "query_chain": "C",
+          "query_res": 10
+        },
+        {
+          "template_chain": "C",
+          "template_res": 11,
+          "query_chain": "C",
+          "query_res": 11
+        },
+        {
+          "template_chain": "C",
+          "template_res": 12,
+          "query_chain": "C",
+          "query_res": 12
+        },
+        {
+          "template_chain": "C",
+          "template_res": 13,
+          "query_chain": "C",
+          "query_res": 13
+        },
+        {
+          "template_chain": "C",
+          "template_res": 14,
+          "query_chain": "C",
+          "query_res": 14
+        },
+        {
+          "template_chain": "C",
+          "template_res": 15,
+          "query_chain": "C",
+          "query_res": 15
+        },
+        {
+          "template_chain": "C",
+          "template_res": 16,
+          "query_chain": "C",
+          "query_res": 16
+        },
+        {
+          "template_chain": "C",
+          "template_res": 17,
+          "query_chain": "C",
+          "query_res": 17
+        },
+        {
+          "template_chain": "C",
+          "template_res": 18,
+          "query_chain": "C",
+          "query_res": 18
+        },
+        {
+          "template_chain": "C",
+          "template_res": 19,
+          "query_chain": "C",
+          "query_res": 19
+        },
+        {
+          "template_chain": "C",
+          "template_res": 20,
+          "query_chain": "C",
+          "query_res": 20
+        },
+        {
+          "template_chain": "C",
+          "template_res": 21,
+          "query_chain": "C",
+          "query_res": 21
+        },
+        {
+          "template_chain": "C",
+          "template_res": 22,
+          "query_chain": "C",
+          "query_res": 22
+        },
+        {
+          "template_chain": "C",
+          "template_res": 23,
+          "query_chain": "C",
+          "query_res": 23
+        },
+        {
+          "template_chain": "C",
+          "template_res": 24,
+          "query_chain": "C",
+          "query_res": 24
+        },
+        {
+          "template_chain": "C",
+          "template_res": 25,
+          "query_chain": "C",
+          "query_res": 25
+        },
+        {
+          "template_chain": "C",
+          "template_res": 26,
+          "query_chain": "C",
+          "query_res": 26
+        },
+        {
+          "template_chain": "C",
+          "template_res": 27,
+          "query_chain": "C",
+          "query_res": 27
+        },
+        {
+          "template_chain": "C",
+          "template_res": 28,
+          "query_chain": "C",
+          "query_res": 28
+        },
+        {
+          "template_chain": "C",
+          "template_res": 29,
+          "query_chain": "C",
+          "query_res": 29
+        },
+        {
+          "template_chain": "C",
+          "template_res": 30,
+          "query_chain": "C",
+          "query_res": 30
+        },
+        {
+          "template_chain": "C",
+          "template_res": 31,
+          "query_chain": "C",
+          "query_res": 31
+        },
+        {
+          "template_chain": "C",
+          "template_res": 32,
+          "query_chain": "C",
+          "query_res": 32
+        },
+        {
+          "template_chain": "C",
+          "template_res": 33,
+          "query_chain": "C",
+          "query_res": 33
+        },
+        {
+          "template_chain": "C",
+          "template_res": 34,
+          "query_chain": "C",
+          "query_res": 34
+        },
+        {
+          "template_chain": "C",
+          "template_res": 35,
+          "query_chain": "C",
+          "query_res": 35
+        },
+        {
+          "template_chain": "C",
+          "template_res": 36,
+          "query_chain": "C",
+          "query_res": 36
+        },
+        {
+          "template_chain": "C",
+          "template_res": 37,
+          "query_chain": "C",
+          "query_res": 37
+        },
+        {
+          "template_chain": "C",
+          "template_res": 38,
+          "query_chain": "C",
+          "query_res": 38
+        },
+        {
+          "template_chain": "C",
+          "template_res": 39,
+          "query_chain": "C",
+          "query_res": 39
+        },
+        {
+          "template_chain": "C",
+          "template_res": 40,
+          "query_chain": "C",
+          "query_res": 40
+        },
+        {
+          "template_chain": "C",
+          "template_res": 41,
+          "query_chain": "C",
+          "query_res": 41
+        },
+        {
+          "template_chain": "C",
+          "template_res": 42,
+          "query_chain": "C",
+          "query_res": 42
+        }
+      ],
+      "contact_pairs": [
+        {
+          "chain_i": "A",
+          "res_i": 382,
+          "chain_j": "B",
+          "res_j": 7,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 383,
+          "chain_j": "B",
+          "res_j": 9,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 385,
+          "chain_j": "B",
+          "res_j": 12,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 386,
+          "chain_j": "B",
+          "res_j": 13,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 383,
+          "chain_j": "C",
+          "res_j": 35,
+          "weight": 1.0
+        }
+      ],
+      "template_csv_files": {
+        "B": "<M2435 campaign>/fleet_inputs/M2435_atcfull_h4/B.templates.csv",
+        "C": "<M2435 campaign>/fleet_inputs/M2435_atcfull_h4/C.templates.csv"
+      },
+      "template_max_slots": 4
+    }
+  }
+]

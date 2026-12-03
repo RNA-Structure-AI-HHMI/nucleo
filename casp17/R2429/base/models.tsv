@@ -1,0 +1,6 @@
+model	casp_file	source	checkpoint	msa	template	pool_cell	seed	sample	plddt	ptm	core_c1_rmsd_9kgg_A	how_picked	relax	local_file
+1	R2429TS488_1	Nucleo prediction	calibrated_20260424_re0512/A2_complex_tpl	on	t0 (9KGG)	R2429_9kgg_msa_expand/A2_complex_tpl_msaon	606	0	73.20	0.7081	2.49	pLDDT rank 1 among eligible re0512 cells, max 3 per checkpoint	OpenMM amber14 unrestrained, then pLDDT B-factors + 5'-phosphate rebuild	src:4a76e277df4d
+2	R2429TS488_2	Nucleo prediction	calibrated_20260424_re0512/A2_complex_tpl	on	t0 (9KGG)	R2429_9kgg_msa_expand/A2_complex_tpl_msaon	606	12	73.16	0.7061	2.75	pLDDT rank 2	same	src:567280f1e277
+3	R2429TS488_3	Nucleo prediction	calibrated_20260424_re0512/A2_complex_tpl	on	t0 (9KGG)	R2429_9kgg_msa_expand/A2_complex_tpl_msaon	606	11	73.09	0.7061	2.77	pLDDT rank 3 (third and last A2 slot under the cap)	same	src:767ae32094ff
+4	R2429TS488_4	Nucleo prediction	calibrated_20260424_re0512/A1_complex_no_tpl	on	none	R2429_9kgg_msa_msaon/A1_complex_no_tpl_msaon	303	0	65.95	0.5723	3.50	next pLDDT after the A2 cap; cell admitted by the median core RMSD < 5 A gate	same	src:4b95ccc4445e
+5	R2429TS488_5	Nucleo prediction	calibrated_20260424_re0512/A1_complex_no_tpl	on	none	R2429_9kgg_msa_msaon/A1_complex_no_tpl_msaon	303	1	65.90	0.5722	3.42	next pLDDT	same	src:19f10d677c87

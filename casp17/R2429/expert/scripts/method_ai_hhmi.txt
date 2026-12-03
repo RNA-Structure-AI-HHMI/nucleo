@@ -1,0 +1,79 @@
+RNAnix diffusion fleet, expert-curated selection, second expert round.
+R2429 is a permuted intron-exon precursor of the bacteriophage T4 td
+group IA2 intron. 260 of 345 nt map at 100.0% identity onto PDB 9KGG
+(cryo-EM linear td intron) in two sequence-reversed blocks, construct
+22-188 = 9KGG 101-267 and construct 230-322 = 9KGG 3-95. The
+correspondence is written out residue by residue rather than by an
+aligner, because a permutation is a translocation that a collinear
+alignment cannot represent. Splice sites are 188|189 (3') and 229|230
+(5'), confirmed against GenBank M12742.1. 9KGG was released after the
+training-set horizon and is absent from the training manifest; it is
+used only as an inference-time template.
+
+Four token-3D template variants were sampled, differing only over
+construct 227-240, with rMSA conditioning on (depth 4962) and three
+seeds each. Construct 227-229 were mapped onto 9KGG 1-3, extending the
+template over the P1 5' strand. Construct 230-236 were deliberately
+left unmapped: the construct has one extra nucleotide there, so its
+8-nt loop admits no 1:1 correspondence to the 7-nt loop of the
+reference, and those seven rows are the worst-obeyed template rows in
+the molecule, with median per-residue deviations of 4.2-7.0 A against a
+molecule-wide 1.61 A. Blanking them is also what allows the guanosine
+site to be occupied; it is otherwise vacant in every sampled model.
+
+Four of the five models place the intron 3'-terminal guanosine,
+construct G188, in the P7 guanosine-binding site, forming the Saenger
+06-VI cis-Hoogsteen-Watson pair with G43 and the G43/C118/G188
+multiplet observed in the reference. Model 1 is one of them. This is
+the expected occupancy of a precursor to which no exogenous guanosine
+has been added: of the group I structures surveyed here, every one
+solved without a competing guanosine species docks its own terminal
+guanosine in the site, and the two that do not (Azoarcus pre-tRNA
+Pre-1S) are the two that contain an exogenous GMP. Occupancy was scored
+as the RMSD of the terminal guanosine base after superposition on the
+P7 pair alone; deposited docked structures give 0.53-1.31 A by this
+measure and deposited undocked ones 7.9-8.2 A. The four occupied models
+give 0.93, 1.23, 1.92 and 2.74 A, two of them within the deposited
+docked range.
+
+Model 2 is a deliberate alternative at the base of P1. Where the other
+four pair G226 with U241 - the outermost pair of the exon-IGS helix -
+model 2 instead leaves G226 unpaired to U241 and engages U241 with G264 and
+U265, reproducing the arrangement 9KGG shows at the equivalent position
+(its U14 with G37 and U38). The two are mutually exclusive because they
+compete for the Watson-Crick face of U241; across 1435 sampled
+predictions they never co-occur. We regard the exon-paired form as
+correct for a precursor, since the state-matched apo pre-first-step
+structure 7XD3 pairs the corresponding residue to the exon, but the
+alternative is represented here rather than asserted away. In model 2
+the four H-bonds of that module measure 3.80, 2.82, 3.21 and 3.05 A
+against 3.09, 2.75, 2.85 and 3.15 A in the reference.
+
+Selection required, on the submitted coordinates: the P1 stem
+227:240, 228:239 and the 229.238 wobble as canonical cis-Watson-Crick
+pairs, with 226:241 additionally in four of the five; the designed
+homology arm 13-21 x 323-331 at 9/9; core C1' RMSD to 9KGG below 3.5 A,
+achieved 1.83-3.15 A; and pairwise diversity over the unconstrained
+region 189-226, measured as pairwise C1' RMSD in the core frame,
+minimum achieved 12.3 A and maximum 45.8 A.
+
+The 38-nt circularised segment 189-226 carries no template and no
+covariation and is not converged. The P1 loop is not reproduced at any
+register in any model. Four of the five models retain the 226:241 pair:
+construct 226-229 are the last four exon nucleotides, so 226:241 is the
+outermost pair of the exon-IGS helix, and in the state-matched apo
+precursor 7XD3 the corresponding position is likewise exon-paired. The
+alternative arrangement, in which the 9KGG interactions of the
+corresponding intron residue are reproduced instead, is observed only
+in the excised intron, where no exon is present to compete for that
+face; model 2 carries it.
+
+Coordinates were energy-minimised with OpenMM amber14 at either 100 or
+2000 iterations, the variant chosen per model subject to OpenStructure
+stereochemistry, Phenix clashscore and preservation of the selected
+feature, then per-atom confidence was restored to the B-factor column
+and the 5' phosphate rebuilt by internal geometry. All five models
+return 0 bad bonds, 0 bad angles and 0 clashes under OpenStructure
+stereochecks, with Phenix clashscores of 0.00 to 0.45.
+
+These coordinates differ from those submitted for DASLAB_AI_HHMI_SRV.

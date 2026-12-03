@@ -1,0 +1,61 @@
+target	paper_name	cell	group	origin	basis	input_form	deposit
+23vw	Cas12m3 crRNA (23VW)	eval_external	natural	natural	natural_organism	complex	
+9cfn	tlaRNA xrRNA (9CFN)	eval_external	natural	natural	natural_viral	complex	
+9e74	raiA RNA, *Nocardioides* (9E74)	eval_external	natural	natural	natural_organism	complex	
+9e75	raiA RNA, *M. pumilum* (9E75)	eval_external	natural	natural	natural_organism	complex	
+9e9q	SARS-CoV-2 SL5 (9E9Q)	eval_external	natural	natural	natural_viral	complex	
+9ebp	yjdF riboswitch (9EBP)	eval_external	natural	natural	natural_organism	complex	
+9g4j	*O. iheyensis* intron D1-3 (9G4J)	eval_external	natural	natural	natural_organism	complex	
+9g4p	skipping-rope motif (9G4P)	eval_external	natural	natural	natural_organism	complex	
+9g4qmono	salivarius-1 motif (9G4Q)	eval_external	natural	natural	natural_organism	monomer	9G4Q
+9g4r	DUF2693-FD motif (9G4R)	eval_external	natural	natural	natural_organism	complex	
+9hrdmono	GTP aptamer class V (9HRD)	eval_external	synthetic	selected	in_vitro_selected	monomer	9HRD
+9jfo	LaTranC guide RNA (9JFO)	eval_external	natural	natural	natural_organism	complex	
+9k2z	IscB omega RNA (9K2Z)	eval_external	natural	natural	natural_organism	complex	
+9k9g	*Anabaena* pre-tRNA-Leu (9K9G)	eval_external	natural	natural	natural_organism	complex	
+9k9j	*Anabaena* group I intron (9K9J)	eval_external	natural	natural	natural_organism	complex	
+9kgg	T4 td intron (9KGG)	eval_external	natural	natural	natural_viral	complex	
+9lec	GOLLD RNA (9LEC)	eval_external	natural	natural	natural_organism	complex	
+9lel	GOLLD RNA with tRNA-Ser (9LEL)	eval_external	natural	natural	natural_organism	complex	
+9liq	IscB omega RNA, shortened (9LIQ)	eval_external	natural	natural	natural_organism	complex	
+9m6cmono	xanthine aptamer (9M6C)	eval_external	synthetic	selected	in_vitro_selected	monomer	9M6C
+9m6dmono	xanthine aptamer, long P1 (9M6D)	eval_external	synthetic	selected	in_vitro_selected	monomer	9M6D
+9na1	RNA scaffold (9NA1)	eval_external	synthetic	designed	designed	complex	
+9nam	RNA scaffold with Mango (9NAM)	eval_external	synthetic	designed	designed	complex	
+9nbh	RNA scaffold with 8-oxoG riboswitch (9NBH)	eval_external	synthetic	designed	hybrid	complex	
+9nln	CVB3 IRES domain V (9NLN)	eval_external	natural	natural	natural_viral	complex	
+9rvp	TMEV frameshift pseudoknot (9RVP)	eval_external	natural	natural	natural_viral	complex	
+9y4j	MDA5 dsRNA (9Y4J)	eval_external	natural	natural	arbitrary_model	complex	
+argholo	Arg aptamer	eval_internal	synthetic	selected	in_vitro_selected	complex	
+ba23postcatfix	*B. anthracis* intron, post-catalytic	eval_internal	natural	natural	natural_organism	complex	
+ba23precat	*B. anthracis* intron, pre-catalytic	eval_internal	natural	natural	natural_organism	complex	
+bci4postcat	*B. cereus* intron, post-catalytic	eval_internal	natural	natural	natural_organism	complex	
+bci4precat	*B. cereus* intron, pre-catalytic	eval_internal	natural	natural	natural_organism	complex	
+bisprstate2	BISPR Alu domain	eval_internal	natural	natural	natural_organism	complex	
+cpoidimer	*O. iheyensis* intron dimer	eval_internal	natural	natural	hybrid	complex	
+ctetpost1shydrolysis	*C. tetani* intron, after hydrolysis	eval_internal	natural	natural	natural_organism	complex	
+glyriboswitchdhaholo	*D. hafniense* glycine riboswitch	eval_internal	natural	natural	natural_organism	complex	
+glyriboswitchlmoholo	*L. monocytogenes* glycine riboswitch	eval_internal	natural	natural	natural_organism	complex	
+hisholo	His aptamer	eval_internal	synthetic	selected	in_vitro_selected	complex	
+ileholo	Ile aptamer	eval_internal	synthetic	selected	in_vitro_selected	complex	
+minittr11dimer	miniTTR-11 dimer	eval_internal	synthetic	designed	designed	complex	
+minittr11mut2	miniTTR-11 mutant	eval_internal	synthetic	designed	designed	complex	
+minittr2wt	miniTTR-2	eval_internal	synthetic	designed	designed	complex	
+mol105	gRNAde tRNA-Sec redesign	eval_internal	synthetic	designed	designed	complex	
+mol11bamhidimer	MPNN-RFdiff design (11AG)	eval_internal	synthetic	designed	designed	complex	
+mol13	Struct2SeQ design (11EH)	eval_internal	synthetic	designed	designed	complex	
+mol14	MPNN-fixbb design (10ZU)	eval_internal	synthetic	designed	designed	complex	
+mol9	gRNAde design (10ZT)	eval_internal	synthetic	designed	designed	complex	
+plipostcat	*P. littoralis* intron, post-catalytic	eval_internal	natural	natural	natural_organism	complex	
+pliprecat	*P. littoralis* intron, pre-catalytic	eval_internal	natural	natural	natural_organism	complex	
+pz72	Eterna player design 1	eval_internal	synthetic	designed	designed	complex	
+pz73	Eterna player design 2	eval_internal	synthetic	designed	designed	complex	
+r10c03	R10C03 ribozyme	eval_internal	synthetic	selected	in_vitro_selected	complex	
+samuriholo	SAMURI ribozyme	eval_internal	synthetic	selected	in_vitro_selected	complex	
+smai1precat	*S. marcescens* intron, pre-catalytic	eval_internal	natural	natural	natural_organism	complex	
+taitintronfixiep	*T. italicus* intron, from RNP	eval_internal	natural	natural	natural_organism	complex	
+taitintronrna	*T. italicus* intron, RNA alone	eval_internal	natural	natural	natural_organism	complex	
+tc19z	tC19Z polymerase ribozyme (37SO)	eval_internal	synthetic	selected	in_vitro_selected	complex	
+tpr1e	TPR1e ribozyme	eval_internal	synthetic	selected	in_vitro_selected	complex	
+trpapo	Trp aptamer, apo	eval_internal	synthetic	selected	in_vitro_selected	complex	
+trpholo	Trp aptamer, holo	eval_internal	synthetic	selected	in_vitro_selected	complex	

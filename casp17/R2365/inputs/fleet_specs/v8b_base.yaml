@@ -1,0 +1,12 @@
+name: v8b_base
+description: base ITT_contact ckpt + atom-template (anchor pair) + engulfment contacts.
+checkpoints:
+  - id: v8b_base
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: true
+    use_atom_template: true
+    description: base + template + engulf contacts

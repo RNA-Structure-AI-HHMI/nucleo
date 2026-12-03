@@ -1,0 +1,13 @@
+[
+ {
+  "name": "MOL9",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "UGCCACGGGGAGCGAUAGCUCCGGGUGAAAACCCUGGGGGCCGUGGCUAGGCUGGAGGCCCCCGGCAGAAAUGCCGUACACGAAAGUGUACCCUCCAGCC",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

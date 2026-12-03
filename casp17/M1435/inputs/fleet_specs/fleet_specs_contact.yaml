@@ -1,0 +1,16 @@
+name: m1435_contactspec
+description: >
+  M1435 docking-hedge arm. ONLY the contact-trained specialist honours cross-chain contacts --
+  M1439 (N=30) measured frozen A2 at 0/3 contacts satisfied with anchor->target 40-69 A, vs
+  the contact-specialist at 97% satisfied / 3.3 A. use_template:true so it still consumes the
+  4PLX RNA pin; use_msa:true so the 6571-seq protein MSA still folds the protein.
+checkpoints:
+- id: contactspec
+  ckpt_dir: release_data/checkpoints
+  model_name: RNAnix-contactspecialist-base_MSA_3DT_atomT_contact_fromscratch_p@0.15_step@7999_ema_0.999
+  use_msa: true
+  use_template: true
+  use_contact: true
+  rnaonly: false
+  use_atom_template: false
+  rank_by: plddt

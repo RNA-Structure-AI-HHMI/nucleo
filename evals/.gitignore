@@ -1,0 +1,7 @@
+# Python bytecode
+__pycache__/
+*.pyc
+# re-include code the repo root's .gitignore hides (its `lib/` pattern): the harness library
+!lib/
+# run dirs (the default runs root when NUCLEO_EVALS_ROOT is unset)
+runs/

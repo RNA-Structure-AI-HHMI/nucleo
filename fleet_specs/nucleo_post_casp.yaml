@@ -1,0 +1,20 @@
+# Nucleo post-CASP, one member (release_data/checkpoints/nucleo_post_casp.MODEL_CARD.md): MSA and MMseqs2 templates
+# through the identity gate (template_gate eval), contacts accepted. The settings it was evaluated with.
+# Evaluated protocol: --seeds 101,...,115 --n_sample 5 --max_per_ckpt 5 --top_n 5 --rank_by plddt --postprocess openmm
+# (the evaluation scores the relaxed structures), complex input with single-atom ions and crystallisation additives
+# dropped. The evals (card nucleo_post_casp) run it through runner/inference_rna.py, whose triangle attention defaults
+# to triattention (this spec's runner: cuequivariance), so the coordinates are not bit-identical.
+# The runner scripts/predict_with_chemmap.py also saves the chemical mapping head's 1D / 2D profiles (*_chemmap.npz).
+name: nucleo_post_casp
+description: "Nucleo post-CASP, MSA + gated MMseqs2 templates, contacts accepted."
+checkpoints:
+  - id: nucleo_post_casp
+    ckpt_dir: release_data/checkpoints
+    model_name: nucleo_post_casp
+    runner: scripts/predict_with_chemmap.py
+    use_msa: true
+    use_template: true
+    template_gate: eval
+    use_contact: true
+    rnaonly: false
+    extra_args: "--model.contact_map_module.enable true --model.template_embedder.empty_returns_zero true --data.chemical_mapping.enable_1D true --data.chemical_mapping.enable_2D true --data.template.enable_1D true --data.template.enable_2D true --load_strict true"

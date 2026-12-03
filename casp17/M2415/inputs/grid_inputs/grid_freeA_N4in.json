@@ -1,0 +1,212 @@
+[
+ {
+  "name": "M2415",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGAUACUUACCUGGCAGGGGAGAUACCAUGAUCACGAAGGUGGUUUUCCCAGGGCGAGGCUUAUCCAUUGCACUCCGGAUGUGCUGACCCCUGCGAUUUCCCCAAAUGUGGGAAACUCGACUGCAUAAUUUGUGGUAGUGGGGGACUGCGUUCGCGCUUUCCCCUG",
+     "count": 1
+    }
+   },
+   {
+    "rnaSequence": {
+     "sequence": "AGAGUAAGUC",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMTQFLPPNLLALFAPRDPIPYLPPLEKLPHEKHHNQPYCGIAPYIREFEDPRDAPPPTRAETREERMERKRREKIERRQQEVETELKMWDPHNDPNAQGDAFKTLFVARVNYDTTESKLRREFEVYGPIKRIHMVYSKRSGKPRGYAFIEYEHERDMHSAYKHADGKKIDGRRVLVDVERGRTVKGWRPRRLGGGLGGTRRGGADVNIRHSGRDDT",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GHMAVPETRPNHTIYINNLNEKIKKDELKKSLYAIFSQFGQILDILVSRSLKMRGQAFVIFKEVSSATNALRSMQGFPFYDKPMRIQYAKTDSDIIAKMKGTFVERDRKREKR",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMPKFYCDYCDTYLTHDSPSVRKTHCSGRKHKENVKDYYQKWMEEQAQSLIDKTTAAFQQGK",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMKLVRFLMKLSHETVTIELKNGTQVHGTITGVDVSMNTHLKAVKMTLKNREPVQLETLSIRGNNIRYFILPDSLPLDTLLVDV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MTPEELQKREEEEFNTGPLSVLTQSVKNNTQVLINCRNNKKLLGRVKAFDRHCNMVLENVKEMWTEVPKSGKGKKKSKPVNKDRYISKMFLRGDSVIVVLRNPLIAGK",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMTVGKSSKMLQHIDYRMRCILQDGRIFIGTFKAFDKHMNLILCDCDEFRKIKPKNSKQAEREEKRVLGLVLLRGENLVSMTVEGPPPKDTGIARV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSIGVPIKVLHEAEGHIVTCETNTGEVYRGKLIEAEDNMNCQMSNITVTYRDGRVAQLEQVYIRGSKIRFLILPDMLKNAPMLKSMKNKNQGSGAGRGKAAILKAQVAARGRGRGMGRGNIFQKRR",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSMAYRGQGQKVQKVMVQPINLIFRYLQNRSRIQVWLYEQVNMRIEGCIIGFDEYMNLVLDDAEEIHSKTKSRKQLGRIMLKGDNITLLQSVSN",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSLPLNPKPFLNGLTGKPVMVKLKWGMEYKGYLVSVDGYMNMQLANTEEYIDGALSGHLGEVLIRCNNVLYIRGV",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "MSKAHPPELKKFMDKKLSLKLNGGRHVQGILRGFDPFMNLVIDECVEMATSGQQNNIGMVVIRGNSIIMLEALERV",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CN(C1CC(C)(C)NC(C)(C)C1)c1ncc(nn1)-c1ccc(cc1O)-n1nccn1",
+     "count": 1
+    }
+   },
+   {
+    "ion": {
+     "ion": "ZN",
+     "count": 1
+    }
+   }
+  ],
+  "conditioning": {
+   "atom_template_cif": "../templates/pocket_V3_pip_phen.cif",
+   "atom_template_mappings": [
+    {
+     "template_chain": "A",
+     "template_res": 9,
+     "query_chain": "A",
+     "query_res": 9
+    },
+    {
+     "template_chain": "A",
+     "template_res": 10,
+     "query_chain": "A",
+     "query_res": 10
+    },
+    {
+     "template_chain": "A",
+     "template_res": 11,
+     "query_chain": "A",
+     "query_res": 11
+    },
+    {
+     "template_chain": "A",
+     "template_res": 12,
+     "query_chain": "A",
+     "query_res": 12
+    },
+    {
+     "template_chain": "B",
+     "template_res": 2,
+     "query_chain": "B",
+     "query_res": 2
+    },
+    {
+     "template_chain": "B",
+     "template_res": 4,
+     "query_chain": "B",
+     "query_res": 4
+    },
+    {
+     "template_chain": "B",
+     "template_res": 5,
+     "query_chain": "B",
+     "query_res": 5
+    },
+    {
+     "template_chain": "B",
+     "template_res": 6,
+     "query_chain": "B",
+     "query_res": 6
+    },
+    {
+     "template_chain": "M",
+     "template_res": 1,
+     "query_chain": "M",
+     "query_res": 1
+    }
+   ],
+   "contact_pairs": [
+    {
+     "chain_i": "A",
+     "res_i": 10,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "C12",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "C12",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "N2",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "M",
+     "res_j": 1,
+     "atom_j": "N4",
+     "weight": 0.5
+    }
+   ],
+   "template_cif": "../templates/scaffold_6QX9_c1.cif",
+   "template_chain_mapping": {
+    "A": "A",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H",
+    "I": "I",
+    "J": "J",
+    "K": "K",
+    "L": "L"
+   },
+   "template_residue_offset": {
+    "A": 0,
+    "C": 0,
+    "D": 0,
+    "E": 0,
+    "F": 0,
+    "G": 0,
+    "H": 0,
+    "I": 0,
+    "J": 0,
+    "K": 0,
+    "L": 0
+   },
+   "template_unified_slot": true
+  }
+ }
+]

@@ -1,0 +1,126 @@
+# 5-checkpoint v6-recalibrated 0424 fleet — built 2026-05-12
+#
+# Parent ckpts are the same 5 used in calibrated_20260424.yaml (deployed v5).
+# Confidence heads have been re-trained from parent EMA under the v6 recipe
+# (genuine trunk freeze via s/z/s_inputs.detach() + requires_grad=False on
+#  non-confidence params; alpha_confidence=1.0; lr=5e-4; cosine_annealing
+#  warmup 200, min_lr_ratio 0.1; max_steps 10000) — see
+# docs/Nucleo_model_training/fleet_pdb_only_20260427/lsf/calibration_v6_0424/.
+#
+# Motivation (per docs/20260511_fleet_cross_ckpt_plddt_scale.md): the deployed v5 calibration was a near-no-op
+# on the confidence head (0.12-0.47% rel head movement vs parent EMA), due to
+# trunk gradient leak + Adam-eps throttle from alpha_confidence=1e-4. The deployed
+# 0424 fleet's competitive benchmark performance was an accident of joint-training
+# inheritance preserving coherent cross-ckpt pLDDT scale, not real calibration.
+#
+# Phase D gates (passed 2026-05-12 evening):
+#   - Head-diff: rel head movement 2.21% (A1) - 8.08% (A3); trunk Δ = 0.0000%.
+#     (vs v5 0.12-0.47% no-op; matches 0508 v6 magnitudes 2.84-7.07%.)
+#   - Cross-ckpt pLDDT scale: all 5 in 66.5-71.1 band (spread 4.60), tighter than
+#     parent EMA step 0 (spread 4.99); far below fracture threshold (≥20).
+#
+# Per-pick step selection: best composite (v341_pool + v330_pool avg rank-1 LDDT)
+# over the full 0-9999 step trajectory under the per-ranker arg-max. Scoreboard:
+# scripts/fleet_calibrate/calib_v6_pooled_correlations.py.
+#
+# **EMA-ONLY** — production fleet inference loads <model_name>.pt directly;
+# the staged ckpts ARE the EMA weights copied from <step>_ema_0.999.pt.
+#
+# Phase E benchmark (in flight, started 2026-05-12 evening): a 12-target evaluation set
+# then v341 (31 targets) at 5 ckpts × 2 MSA × 3 seeds × 5 samples, scored with
+# post-fix CASP best-of-5 LDDT pipeline. Ship gate: must win or tie all 3
+# benchmarks vs deployed 0424 AND keep cross-ckpt gap ≤ current 0424's.
+#
+# Recommended invocation:
+#
+#   python fleet_predict.py \
+#     --fleet_spec fleet_specs/calibrated_20260424_re0512.yaml \
+#     --input_json <path> \
+#     --top_n 5 --max_per_ckpt 1 --rank_by plddt
+#
+name: calibrated_20260424_re0512
+description: >
+  v6-recalibrated 5-ckpt 0424 fleet (parents identical to calibrated_20260424;
+  confidence heads re-trained from parent EMA under v6 recipe 2026-05-12).
+  Per-ckpt rank_by chosen from 4-ranker scoreboard (plddt, gpde, ptm, rscore)
+  by composite v341+v330 avg rank-1 LDDT.
+
+checkpoints:
+  # 1. A1 — complex + 3DT off.
+  #    Parent: base_v1_complex_MSA_3DT@false step 16749 EMA.
+  #    v6 calib step 1499 EMA. Composite rank-1 LDDT 0.5447 under plddt
+  #    (Δ +0.005 vs step-0 EMA). Marginal — parent ema's plddt was already
+  #    adequately calibrated. Head movement 2.21% rel.
+  - id: A1_complex_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A1_complex_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    rank_by: plddt
+    description: >
+      A1 base_v1_complex_MSA_3DT@false step 16749 + calib_v6 EMA step 1499
+      (plddt-best on composite v341+v330 scoreboard).
+
+  # 2. A2 — complex + 3DT on.
+  #    Parent: base_v1_complex_MSA_3DT@true step 17999 EMA.
+  #    v6 calib step 2499 EMA. Composite rank-1 LDDT 0.5692 under plddt
+  #    (Δ +0.009 vs step-0). Big v6 win on ptm: r1_ptm 0.4864 → 0.5341
+  #    (+0.048, parent had broken ptm head). Head movement 3.97% rel.
+  - id: A2_complex_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: false
+    rank_by: plddt
+    description: >
+      A2 base_v1_complex_MSA_3DT@true step 17999 + calib_v6 EMA step 2499
+      (plddt-best on composite scoreboard; v6 also massively repaired ptm head).
+
+  # 3. A3 — rnaonly + 3DT off.
+  #    Parent: base_v1_rnaonly_MSA_3DT@false step 12999 EMA.
+  #    v6 calib step 9499 EMA. Composite rank-1 LDDT 0.5853 under ptm
+  #    (Δ +0.007). Head movement 8.08% rel (largest of the fleet — most
+  #    aggressive v6 re-fit).
+  - id: A3_rnaonly_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A3_rnaonly_no_tpl
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    rank_by: ptm
+    description: >
+      A3 base_v1_rnaonly_MSA_3DT@false step 12999 + calib_v6 EMA step 9499
+      (ptm-best on composite scoreboard).
+
+  # 4. A3w — rnaonly + 3DT off (wildcard).
+  #    Parent: base_v1_rnaonly_MSA_3DT@false (later run) step 18499 EMA.
+  #    v6 calib step 6499 EMA. Composite rank-1 LDDT 0.5853 under rscore
+  #    (Δ +0.020). Head movement 6.87% rel.
+  - id: A3_rnaonly_no_tpl_wildcard
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A3_rnaonly_no_tpl_wildcard
+    use_msa: true
+    use_template: false
+    rnaonly: true
+    rank_by: rscore
+    description: >
+      A3_wildcard base_v1_rnaonly_MSA_3DT@false step 18499 + calib_v6 EMA
+      step 6499 (rscore-best on composite scoreboard).
+
+  # 5. A4 — rnaonly + 3DT on.
+  #    Parent: base_v1_rnaonly_MSA_3DT@true step 18499 EMA.
+  #    v6 calib step 5999 EMA. Composite rank-1 LDDT 0.5998 under ptm
+  #    (Δ +0.024 — second-largest gain in fleet). Parent had broken ptm head:
+  #    r1_ptm 0.5200 → 0.5723 (+0.052). Head movement 6.52% rel.
+  - id: A4_rnaonly_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A4_rnaonly_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: true
+    rank_by: ptm
+    description: >
+      A4 base_v1_rnaonly_MSA_3DT@true step 18499 + calib_v6 EMA step 5999
+      (ptm-best on composite scoreboard; v6 also massively repaired ptm head).

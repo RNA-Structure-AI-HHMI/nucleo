@@ -1,0 +1,21 @@
+[
+  {
+    "name": "9OBM",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGUAGCACUAAAGUGCUUAUAGUGCAGGUAGUGUUUAGUUAUCUACUGCAUUAUGAGCACUUAAAGUACUGCC",
+          "count": 1,
+          "unpairedMsaPath": "tutorial/examples/01_monomer_9OBM/msa_A.a3m"
+        }
+      }
+    ],
+    "conditioning": {
+      "template_csv_files": {
+        "A": "tutorial/examples/01_monomer_9OBM/mmseqs_A.templates.csv.gz"
+      },
+      "template_max_slots": 4,
+      "template_gate": "eval"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+# Nucleo post-CASP with curated template CSVs. Same checkpoint, settings and flags as fleet_specs/nucleo_post_casp.yaml,
+# with template_gate none, so per-chain CSVs built from verified structure files
+# (scripts/templates/build_template_csv.py; no identity columns) reach the model. Feed only curated slots built from
+# structures: JohnTBM CSVs are outside this checkpoint's evaluated protocol.
+name: nucleo_post_casp_curtpl
+description: Nucleo post-CASP with curated template CSVs (template_gate none); same checkpoint and flags as nucleo_post_casp.
+checkpoints:
+  - id: nucleo_post_casp_curtpl
+    ckpt_dir: release_data/checkpoints
+    model_name: nucleo_post_casp
+    runner: scripts/predict_with_chemmap.py
+    use_msa: true
+    use_template: true
+    template_gate: none
+    use_contact: true
+    rnaonly: false
+    extra_args: "--model.contact_map_module.enable true --model.template_embedder.empty_returns_zero true --data.chemical_mapping.enable_1D true --data.chemical_mapping.enable_2D true --data.template.enable_1D true --data.template.enable_2D true --load_strict true"

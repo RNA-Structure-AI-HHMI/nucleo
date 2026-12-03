@@ -1,0 +1,26 @@
+[
+  {
+    "name": "9M6C",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGCACGUGUAUUACCCUAGUGGUCGACGUGCC",
+          "count": 1,
+          "unpairedMsaPath": "tutorial/examples/05_templates_9M6C/msa_A.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GTP",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_XAN",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

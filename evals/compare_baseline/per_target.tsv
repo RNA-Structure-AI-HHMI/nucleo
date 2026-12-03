@@ -1,0 +1,7 @@
+model	target	n_structures	best5_tm	best5_lddt	best5_gdtts	best5_rmsd	top1_tm	best5_tm_raw	mean_plddt	n_relax_fallback
+nucleo_post_casp	mol13	75	0.2630	0.5630	0.2790	17.6514	0.2494	0.2630	73.6019	0
+nucleo_post_casp	mol14	75	0.4377	0.6210	0.4650	5.7713	0.4041	0.4372	89.2047	2
+nucleo_post_casp	mol9	75	0.4579	0.7450	0.5080	5.2426	0.4579	0.4576	66.9924	1
+nucleo_casp_fleet	mol13	75	0.2833	0.5620	0.2920	15.7813	0.2698	0.2859	56.3607	0
+nucleo_casp_fleet	mol14	75	0.3259	0.5360	0.3400	12.6076	0.2670	0.3250	55.7572	0
+nucleo_casp_fleet	mol9	75	0.3760	0.6170	0.3930	11.7476	0.3492	0.3760	56.7175	0

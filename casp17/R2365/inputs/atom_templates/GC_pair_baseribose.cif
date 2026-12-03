@@ -1,0 +1,118 @@
+data_GC_pair_cWW
+_entry.id 'GC_pair_cWW'
+
+_cell.entry_id 'GC_pair_cWW'
+_cell.length_a 1
+_cell.length_b 1
+_cell.length_c 1
+_cell.angle_alpha 90
+_cell.angle_beta 90
+_cell.angle_gamma 90
+
+_symmetry.entry_id 'GC_pair_cWW'
+_symmetry.space_group_name_H-M ''
+
+loop_
+_entity.id
+_entity.type
+B polymer
+A polymer
+
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code
+B polyribonucleotide B ?
+A polyribonucleotide A ?
+
+
+
+loop_
+_chem_comp.id
+_chem_comp.type
+C .
+G .
+
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+Bxp B
+Axp A
+
+
+
+
+loop_
+_atom_type.symbol
+H
+C
+N
+O
+
+
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_formal_charge
+_atom_site.auth_seq_id
+_atom_site.auth_asym_id
+_atom_site.pdbx_PDB_model_num
+ATOM 1 O "O5'" . G Bxp B . ? -3.702 -1.138 0.631 1 99.99 ? 7 B 1
+ATOM 2 C "C5'" . G Bxp B . ? -3.439 -2.484 0.257 1 99.99 ? 7 B 1
+ATOM 3 C "C4'" . G Bxp B . ? -1.947 -2.704 0.352 1 99.99 ? 7 B 1
+ATOM 4 O "O4'" . G Bxp B . ? -1.296 -1.89 -0.628 1 99.99 ? 7 B 1
+ATOM 5 C "C3'" . G Bxp B . ? -1.278 -2.311 1.649 1 99.99 ? 7 B 1
+ATOM 6 O "O3'" . G Bxp B . ? -1.505 -3.323 2.619 1 99.99 ? 7 B 1
+ATOM 7 C "C2'" . G Bxp B . ? 0.165 -2.126 1.225 1 99.99 ? 7 B 1
+ATOM 8 O "O2'" . G Bxp B . ? 0.761 -3.405 1.11 1 99.99 ? 7 B 1
+ATOM 9 C "C1'" . G Bxp B . ? -0.04 -1.473 -0.122 1 99.99 ? 7 B 1
+ATOM 10 N N9 . G Bxp B . ? 0 0 0 1 99.99 ? 7 B 1
+ATOM 11 C C4 . G Bxp B . ? 1.118 0.791 -0 1 99.99 ? 7 B 1
+ATOM 12 N N3 . G Bxp B . ? 2.404 0.341 0 1 99.99 ? 7 B 1
+ATOM 13 N N1 . G Bxp B . ? 2.897 2.658 -0 1 99.99 ? 7 B 1
+ATOM 14 C C6 . G Bxp B . ? 1.567 3.191 -0 1 99.99 ? 7 B 1
+ATOM 15 O O6 . G Bxp B . ? 1.397 4.404 -0 1 99.99 ? 7 B 1
+ATOM 16 C C8 . G Bxp B . ? -1.089 0.842 0 1 99.99 ? 7 B 1
+ATOM 17 C C5 . G Bxp B . ? 0.625 2.097 -0 1 99.99 ? 7 B 1
+ATOM 18 C C2 . G Bxp B . ? 3.259 1.333 0 1 99.99 ? 7 B 1
+ATOM 19 N N7 . G Bxp B . ? -0.751 2.12 -0 1 99.99 ? 7 B 1
+ATOM 20 N N2 . G Bxp B . ? 4.596 1.063 0 1 99.99 ? 7 B 1
+ATOM 21 H H1 . G Bxp B . ? 3.613 3.375 0 1 99.99 ? 7 B 1
+ATOM 22 H H8 . G Bxp B . ? -2.102 0.464 0 1 99.99 ? 7 B 1
+ATOM 23 H 1H2 . G Bxp B . ? 4.873 0.098 0 1 99.99 ? 7 B 1
+ATOM 24 H 2H2 . G Bxp B . ? 5.295 1.782 0 1 99.99 ? 7 B 1
+ATOM 25 O "O5'" . C Axp A . ? 9.713 8.271 -0.646 1 99.99 ? 2 A 1
+ATOM 26 C "C5'" . C Axp A . ? 10.819 7.675 0.027 1 99.99 ? 2 A 1
+ATOM 27 C "C4'" . C Axp A . ? 10.559 6.184 0.096 1 99.99 ? 2 A 1
+ATOM 28 O "O4'" . C Axp A . ? 9.39 5.89 0.877 1 99.99 ? 2 A 1
+ATOM 29 C "C3'" . C Axp A . ? 10.268 5.505 -1.22 1 99.99 ? 2 A 1
+ATOM 30 O "O3'" . C Axp A . ? 11.513 5.26 -1.88 1 99.99 ? 2 A 1
+ATOM 31 C "C2'" . C Axp A . ? 9.531 4.239 -0.793 1 99.99 ? 2 A 1
+ATOM 32 O "O2'" . C Axp A . ? 10.375 3.245 -0.264 1 99.99 ? 2 A 1
+ATOM 33 C "C1'" . C Axp A . ? 8.68 4.787 0.307 1 99.99 ? 2 A 1
+ATOM 34 N N1 . C Axp A . ? 7.287 5.242 -0.053 1 99.99 ? 2 A 1
+ATOM 35 C C2 . C Axp A . ? 6.269 4.253 0.035 1 99.99 ? 2 A 1
+ATOM 36 O O2 . C Axp A . ? 6.591 3.096 0.227 1 99.99 ? 2 A 1
+ATOM 37 N N3 . C Axp A . ? 4.975 4.707 -0.11 1 99.99 ? 2 A 1
+ATOM 38 C C4 . C Axp A . ? 4.746 5.987 -0.315 1 99.99 ? 2 A 1
+ATOM 39 N N4 . C Axp A . ? 3.447 6.363 -0.448 1 99.99 ? 2 A 1
+ATOM 40 C C6 . C Axp A . ? 7.049 6.56 -0.264 1 99.99 ? 2 A 1
+ATOM 41 C C5 . C Axp A . ? 5.769 6.998 -0.405 1 99.99 ? 2 A 1
+ATOM 42 H H6 . C Axp A . ? 7.913 7.215 -0.311 1 99.99 ? 2 A 1
+ATOM 43 H H5 . C Axp A . ? 5.543 8.043 -0.575 1 99.99 ? 2 A 1
+ATOM 44 H 1H4 . C Axp A . ? 3.183 7.318 -0.606 1 99.99 ? 2 A 1
+ATOM 45 H 2H4 . C Axp A . ? 2.743 5.647 -0.383 1 99.99 ? 2 A 1

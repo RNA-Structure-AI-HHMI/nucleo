@@ -1,0 +1,20 @@
+name: m2439_gen2_cb_itt
+description: >
+  M2439 gen2 arm `cb_cspec` -- the ATOM-TEMPLATE MEASUREMENT cell.
+  Conditioning is the iter04 CRIT-B `critB_t3d_at` recipe verbatim: the 206-row core+bulge
+  token-3D pin (runs [(25,101),(151,156),(166,288)]) + the 1P8K protein pin in one combined CIF,
+  the 6-residue / 130-atom atom template over 83,84,152,153,179,180, and the single A312-B261
+  contact at w 0.8. The ONLY thing that differs between this spec and
+  specs/m2439_gen2_cb_itt.yaml is `model_name`.
+  Checkpoint: the ITT ckpt -- the MATCHED CONTROL for cb_cspec, not a production arm. The iter04
+  16/200 CRIT-B number was measured with a 1-sequence protein MSA; this arm adds the 7,812-seq
+  protein MSA, so it re-measures the ITT baseline on the identical input dir.
+checkpoints:
+  - id: CB_ITT
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: true
+    use_contact: true
+    rnaonly: false
+    use_atom_template: true

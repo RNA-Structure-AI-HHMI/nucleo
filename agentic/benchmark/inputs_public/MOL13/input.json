@@ -1,0 +1,13 @@
+[
+ {
+  "name": "MOL13",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "CCCUCUCUACACCUAUCGGUGUACCCAUAAGGGUCGCCCCAGAGAGGGCCCACUCACCGGGGCCACAUGUUUGUGCCGCCCCAAAGGGCGGAGUGAGUGG",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

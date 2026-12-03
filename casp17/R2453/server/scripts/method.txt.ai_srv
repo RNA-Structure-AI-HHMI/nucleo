@@ -1,0 +1,29 @@
+RNAnix, an AlphaFold3-architecture RNA structure predictor, with register-
+threaded homolog conditioning, an atom-level template arm, and structure-aware
+selection.
+Target treated as a 22-nt human BCL2 5'-UTR RNA G-quadruplex. Three pre-cutoff
+solution-NMR structures of the same construct series (released 2022-11;
+86.4-90.9 percent sequence identity; none carrying the target sequence) were
+used as conditioning. All three fold with tract 2 = G9-G10-G11, whereas the 11A
+substitution present in both targets forces tract 2 = G8-G9-G10, so templates
+were threaded by tetrad role rather than by residue index. Only the twelve core
+guanines were transferred; loop coordinates were excluded because the deposited
+ensembles show 3 to 6.7 Angstrom per-residue RMSF there and the published
+restraint set leaves those glycosidic torsions unrestrained.
+Pool: a ten-cell calibrated fleet with the alignment enabled and disabled, a
+twenty-cell diversity fleet, and an atom-level-template arm on a conditioning
+specialist checkpoint with the alignment disabled, using three independent
+structure determinations as three template slots. Three thousand and ninety
+predictions in total, each minimised at two relaxation depths so that selection
+operates on the coordinates that are submitted.
+Selection: a physical-admissibility gate first, requiring three complete
+G-tetrads with the full twenty-four-bond cyclic Hoogsteen network, no inverted
+ribose stereocentre at any of the four centres, and a measured steric clash
+score below two. Survivors were then ranked by confidence within each fleet,
+one model per checkpoint and at most three per fleet.
+For the target carrying a four-guanine tract at positions 13 to 16 the tract-3
+register is not determined by the available data, so the five models span three
+registers: the majority register in the leading slots and one model each for the
+alternative clean register and for a bulged register in which one guanine is
+everted.
+Postprocessing and ion treatment as for the baseline submission.

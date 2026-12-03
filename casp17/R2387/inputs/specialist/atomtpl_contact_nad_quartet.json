@@ -1,0 +1,231 @@
+[
+ {
+  "name": "R2387",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGUGCGUUGCUUCCGAUGACGGCACCUUAAAAACAAUAGGAGA",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_NAD",
+     "count": 1
+    }
+   }
+  ],
+  "conditioning": {
+   "atom_template_cif": "../atom_templates/nad_pocket_quartet_8hba.cif",
+   "atom_template_mappings": [
+    {
+     "template_chain": "A",
+     "template_res": 5,
+     "query_chain": "A",
+     "query_res": 5
+    },
+    {
+     "template_chain": "A",
+     "template_res": 6,
+     "query_chain": "A",
+     "query_res": 6
+    },
+    {
+     "template_chain": "A",
+     "template_res": 7,
+     "query_chain": "A",
+     "query_res": 7
+    },
+    {
+     "template_chain": "A",
+     "template_res": 20,
+     "query_chain": "A",
+     "query_res": 20
+    },
+    {
+     "template_chain": "A",
+     "template_res": 21,
+     "query_chain": "A",
+     "query_res": 21
+    },
+    {
+     "template_chain": "A",
+     "template_res": 22,
+     "query_chain": "A",
+     "query_res": 22
+    },
+    {
+     "template_chain": "A",
+     "template_res": 33,
+     "query_chain": "A",
+     "query_res": 33
+    },
+    {
+     "template_chain": "A",
+     "template_res": 34,
+     "query_chain": "A",
+     "query_res": 34
+    },
+    {
+     "template_chain": "A",
+     "template_res": 35,
+     "query_chain": "A",
+     "query_res": 35
+    },
+    {
+     "template_chain": "A",
+     "template_res": 8,
+     "query_chain": "A",
+     "query_res": 8
+    },
+    {
+     "template_chain": "A",
+     "template_res": 15,
+     "query_chain": "A",
+     "query_res": 15
+    },
+    {
+     "template_chain": "A",
+     "template_res": 19,
+     "query_chain": "A",
+     "query_res": 19
+    },
+    {
+     "template_chain": "A",
+     "template_res": 38,
+     "query_chain": "A",
+     "query_res": 38
+    },
+    {
+     "template_chain": "B",
+     "template_res": 1,
+     "query_chain": "B",
+     "query_res": 1
+    }
+   ],
+   "contact_pairs": [
+    {
+     "chain_i": "A",
+     "res_i": 5,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "C4N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 6,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "C4N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 7,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "C2N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 20,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "N1N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 21,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "N7N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 22,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "N7N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 33,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "O7N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 34,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "N7N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 35,
+     "chain_j": "B",
+     "res_j": 1,
+     "atom_j": "C2N",
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 11,
+     "chain_j": "A",
+     "res_j": 42,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 12,
+     "chain_j": "A",
+     "res_j": 41,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 13,
+     "chain_j": "A",
+     "res_j": 40,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 14,
+     "chain_j": "A",
+     "res_j": 39,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 8,
+     "chain_j": "A",
+     "res_j": 38,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 8,
+     "chain_j": "A",
+     "res_j": 15,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "A",
+     "res_i": 15,
+     "chain_j": "A",
+     "res_j": 19,
+     "weight": 1.0
+    }
+   ]
+  }
+ }
+]

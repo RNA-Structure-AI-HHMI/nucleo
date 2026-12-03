@@ -1,0 +1,36 @@
+[
+  {
+    "name": "R2365",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCGGCAGUAGCCAACACGAGUACUGCUUCGGCAGUGGAACCAACGUAGUAUGCCGCCC",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_GTP",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "atom_template_cif": "../atom_templates/CG_pair_baseribose.cif",
+      "atom_template_mappings": [
+        {
+          "template_chain": "A",
+          "template_res": 2,
+          "query_chain": "A",
+          "query_res": 19
+        },
+        {
+          "template_chain": "B",
+          "template_res": 7,
+          "query_chain": "B",
+          "query_res": 1
+        }
+      ]
+    }
+  }
+]

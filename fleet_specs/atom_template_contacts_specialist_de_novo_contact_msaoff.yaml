@@ -1,0 +1,14 @@
+# Atom template and contacts specialist, de novo contact arm
+# (release_data/checkpoints/specialists/atom_template_contacts.MODEL_CARD.md): contacts on, MSA off, no templates.
+# Contact pairs come from the input JSON (RNet predictions, tools/rnet-inference). model_name names the release file,
+# whose embedded nucleo_config sets the architecture.
+name: atom_template_contacts_specialist_de_novo_contact_msaoff
+description: Atom template and contacts specialist, use_contact, MSA off.
+checkpoints:
+  - id: itt_contact
+    ckpt_dir: release_data/checkpoints/specialists
+    model_name: atom_template_contacts
+    use_msa: false
+    use_template: false
+    use_contact: true
+    rnaonly: false

@@ -1,0 +1,19 @@
+[
+ {
+  "name": "R2390",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGUGGGUUCUUCCUCGCCACGGUAAAAACAAGGA",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_NMN",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

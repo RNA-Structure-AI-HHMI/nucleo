@@ -1,0 +1,18 @@
+name: m1439_critB_atomtpl
+description: >
+  CRIT-B atom-template cell. Same ITT checkpoint the iter04 pool already uses --
+  RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999 -- which comes from
+  the v341 3cond p=0.95 run, the FIRST Nucleo training run whose atom-template channel measurably fires
+  (docs/CASP/07_infrastructure.md). Verified present in the checkpoint: input_embedder.
+  atom_template_mlp/mask_embed/out_proj and diffusion_module.atom_attention_encoder.
+  atom_template_* with T=3 -- matching configs_base.max_atom_templates=3, so no silent fresh-init.
+  The only change vs m1439_expert3_itt.yaml is use_atom_template: true.
+checkpoints:
+  - id: ITT_contact_atomT
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: true
+    use_contact: true
+    rnaonly: false
+    use_atom_template: true

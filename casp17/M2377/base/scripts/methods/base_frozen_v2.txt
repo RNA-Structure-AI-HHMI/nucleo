@@ -1,0 +1,6 @@
+DASLAB RNAnix frozen-policy baseline: the top 10 models by pLDDT among structurally-valid
+predictions (no backbone chain breaks, C2-symmetric assembly) from the FROZEN A2_complex_tpl
+checkpoint (calibrated_20260424; experimental VEGF RBD dimer 2VPF as a protein 3D template;
+single sequence, no MSA, no RNA template, no interface contacts), split across the two submission
+slots with NO conformer-specific selection. OpenMM amber14-all unrestrained minimization; max 2 per seed.
+This slot = pLDDT ranks 6-10 of the frozen top-10.

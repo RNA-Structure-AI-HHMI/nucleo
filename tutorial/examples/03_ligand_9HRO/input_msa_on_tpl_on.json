@@ -1,0 +1,27 @@
+[
+  {
+    "name": "9HRO",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGUGUUUCGGAAAGCUUCGGCUUCUACCGAGCACC",
+          "count": 1,
+          "unpairedMsaPath": "tutorial/examples/03_ligand_9HRO/msa_A.a3m"
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TOY",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_csv_files": {
+        "A": "tutorial/examples/03_ligand_9HRO/mmseqs_A.templates.csv.gz"
+      },
+      "template_max_slots": 4,
+      "template_gate": "eval"
+    }
+  }
+]

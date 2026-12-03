@@ -1,0 +1,52 @@
+[
+  {
+    "name": "M1439",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "AGAUAUUGUUGAGUUUAUUUGAGGAGGUUUAUACACAGAUGAACCACAAUGCGGUGACGUAUUGUUAAAAAUCCUGCUUAAUGCUGGAAAAUCCCCAAUCUUAGGAUUUGCAUACGACUUAUUCUUUAUAAUAGUAUUAUUAAUAGGCGUGAAAAUUGCAAUGACACGGGGAAAAUCAGCAGGGGUGAGAAGUUUACAUACUUCAGAAGCCUCUCAGAGACUACAUGCAGGAGAUCUUAUGUCGACAUAAGAUCAUGAUAUAGUCCGAUCAAUAAAGAAAUUUAUUGCGUAUAGUAAGAGGAUUUAAUAUUUAUAUUAAAUCUGUAACUAUCAACAUAAAUGCUCUGUAAAUAAUGCAACUUUAAACAGAUU",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MTRGKSAGVRSLHTSEASQRLHAGDLTYAYLVGLFEGDGYFSITKKGKYLTYELGIELSIKDVQLIYKIKKILGIGIVSFRKRNEIEMVALRIRDKNHLKSFILPIFEKYPMFSNKQYDYLRFRNALLSGIISLEDLPDYTRSDEPLNSIESIINTSYFSAWLVGFIEAEGCFSVYKLNKDDDYLIASFDIAQRDGDILISAIRKYLSFTTKVYLDKTNCSKLKVTSVRSVENIIKFLQNAPVKLLGNKKLQYLLWLKQLRKISRYSEKIKIPSNYK",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "templates/scaffold_prot_c1.cif",
+      "template_chain_mapping": {
+        "B": "B"
+      },
+      "template_residue_offset": {
+        "B": 0
+      },
+      "template_unified_slot": false,
+      "contact_pairs": [
+        {
+          "chain_i": "A",
+          "res_i": 86,
+          "chain_j": "B",
+          "res_j": 261,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 87,
+          "chain_j": "B",
+          "res_j": 258,
+          "weight": 0.6
+        },
+        {
+          "chain_i": "A",
+          "res_i": 178,
+          "chain_j": "B",
+          "res_j": 265,
+          "weight": 0.6
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,92 @@
+# Nucleo environment (nucleo): GPUs of compute capability below 10 (A100, H100, H200, L4).
+#
+# Install: mamba env create -f environment.yml
+# Activate: mamba activate nucleo
+# Requires a driver for CUDA 12.8. On Blackwell GPUs use environment-bw.yml (nucleo_bw).
+#
+# Outside this env (install separately when needed):
+#   x3dna-dssr (licensed binary; optional): secondary-structure annotation (docs/install.md)
+#   OpenStructure: its own env nucleo_ost (benchmark/env/nucleo_ost.yml)
+#   Phenix (clashscore)
+
+name: nucleo
+channels:
+  - pytorch
+  - nvidia
+  - bioconda
+  - conda-forge
+
+dependencies:
+  # Base
+  - python=3.11
+  - pip
+
+  # Bioconda tools (no pip alternative)
+  # NOTE: TWO DIFFERENT VERSION STRINGS, BOTH CORRECT. The bioconda PACKAGE is
+  # 20241201; the BINARY it installs self-reports "Version 20241108".
+  # benchmark/scoring/tools.py asserts the BINARY string at import
+  # (USALIGN_VERSION = "20241108"). Do not "fix" either one to match the other:
+  # changing the pin here silently changes the scorer, and changing the assert
+  # there makes it stop guarding.
+  - usalign=20241201
+  # MMseqs2: the template search (scripts/templates/mmseqs_templates.py) and clustering scripts.
+  - mmseqs2=18.8cc5c
+
+  # All other dependencies via pip
+  - pip:
+    # PyTorch with CUDA 12.8
+    - torch==2.7.1
+    - torchvision==0.22.1
+    - torchaudio==2.7.1
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - nvidia-ml-py
+
+    # Equivariant operations
+    - cuequivariance==0.9.1
+    - cuequivariance-torch==0.9.1
+    - cuequivariance-ops-cu12==0.9.1
+    - cuequivariance-ops-torch-cu12==0.9.1
+
+    # Tensor operations
+    - einops==0.8.1
+    - opt-einsum==3.4.0
+
+    # Core dependencies
+    - scipy==1.16.1
+    - ml_collections==1.1.0
+    - tqdm==4.67.1
+    - pandas==2.3.1
+    - PyYAML==6.0.2
+    - matplotlib==3.10.5
+    - rdkit==2025.9.3
+    - biopython==1.85
+    - biotite==1.4.0
+    - gemmi==0.6.7
+    - pdbeccdutils==1.0.0
+    - scikit-learn==1.7.1
+    - deepspeed==0.17.5
+    - pydantic>=2.0.0
+    - triton==3.3.1
+    - optree==0.17.0
+    - protobuf==6.31.1
+    - wandb==0.21.1
+    - numpy==1.26.4
+
+    # OpenMM (relaxation; runner/postprocess.py, runner/_postprocess_openmm_worker.py).
+    # Pip wheel keeps numpy 1.x intact; the conda-forge build pulls numpy 2.x as a
+    # transitive dep that shadows pip's numpy 1.26.4: avoid that path.
+    - OpenMM==8.5.1
+
+    # Additional utilities
+    - python-dotenv
+    - h5py
+    - pytest==8.3.5
+
+    # Data formats
+    - pyarrow==22.0.0
+
+    # PDB parsing (for templates)
+    - cpdb-protein==0.2.1
+
+    # RibonanzaNet-SS (scripts/conditioning/rnet_pk.py -> tools/rnet-inference/src/rnet_2d.py) imports arnie
+    - arnie==0.2.7

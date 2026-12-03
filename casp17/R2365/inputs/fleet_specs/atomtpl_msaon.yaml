@@ -1,0 +1,20 @@
+# Atom-template steering pool for R2365 (MSA-on). Single ckpt: the atom template and contacts specialist,
+# which is trained to follow ATOM-level template inputs (conditioning.atom_template_cif +
+# atom_template_mappings). The atom template supplies exact coordinates for the GTP guanine
+# base + the target cytosine in an ideal cWW WC pair, a stronger/more specific geometric
+# prior than contact conditioning. use_template:false (no token-CSV pathway); contacts off
+# to isolate the template effect.
+name: atomtpl_msaon
+description: >
+  ITT_contact with atom-level GTP.C template conditioning (MSA on) for the R2365 pocket pool.
+
+checkpoints:
+  - id: ITT_contact
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: false
+    use_atom_template: true
+    description: ITT specialist, atom-template conditioning

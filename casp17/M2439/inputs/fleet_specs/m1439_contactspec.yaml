@@ -1,0 +1,13 @@
+name: m1439_contactspec
+description: >
+  M1439 test of the NEW contact-specialist ckpt (RNAnix-contactspecialist-...p@0.15_step@7999) vs ITT.
+  Same recipe as v3/v4: protein token-3D pin + 3 cross-chain basic-patch<->P4-P6 contacts, MSA-on.
+checkpoints:
+  - id: contactspec
+    ckpt_dir: release_data/checkpoints
+    model_name: RNAnix-contactspecialist-base_MSA_3DT_atomT_contact_fromscratch_p@0.15_step@7999_ema_0.999
+    use_msa: true
+    use_template: true
+    use_contact: true
+    rnaonly: false
+    use_atom_template: false

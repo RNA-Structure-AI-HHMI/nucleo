@@ -1,0 +1,79 @@
+[
+  {
+    "name": "M1439",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "AGAUAUUGUUGAGUUUAUUUGAGGAGGUUUAUACACAGAUGAACCACAAUGCGGUGACGUAUUGUUAAAAAUCCUGCUUAAUGCUGGAAAAUCCCCAAUCUUAGGAUUUGCAUACGACUUAUUCUUUAUAAUAGUAUUAUUAAUAGGCGUGAAAAUUGCAAUGACACGGGGAAAAUCAGCAGGGGUGAGAAGUUUACAUACUUCAGAAGCCUCUCAGAGACUACAUGCAGGAGAUCUUAUGUCGACAUAAGAUCAUGAUAUAGUCCGAUCAAUAAAGAAAUUUAUUGCGUAUAGUAAGAGGAUUUAAUAUUUAUAUUAAAUCUGUAACUAUCAACAUAAAUGCUCUGUAAAUAAUGCAACUUUAAACAGAUU",
+          "count": 1
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "MTRGKSAGVRSLHTSEASQRLHAGDLTYAYLVGLFEGDGYFSITKKGKYLTYELGIELSIKDVQLIYKIKKILGIGIVSFRKRNEIEMVALRIRDKNHLKSFILPIFEKYPMFSNKQYDYLRFRNALLSGIISLEDLPDYTRSDEPLNSIESIINTSYFSAWLVGFIEAEGCFSVYKLNKDDDYLIASFDIAQRDGDILISAIRKYLSFTTKVYLDKTNCSKLKVTSVRSVENIIKFLQNAPVKLLGNKKLQYLLWLKQLRKISRYSEKIKIPSNYK",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "templates/critB_core_bulge_prot_c1.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0
+      },
+      "template_unified_slot": false,
+      "contact_pairs": [
+        {
+          "chain_i": "A",
+          "res_i": 132,
+          "chain_j": "B",
+          "res_j": 261,
+          "weight": 0.8
+        }
+      ],
+      "atom_template_cif": "templates/critB_atom_tight.cif",
+      "atom_template_mappings": [
+        {
+          "template_chain": "A",
+          "template_res": 83,
+          "query_chain": "A",
+          "query_res": 83
+        },
+        {
+          "template_chain": "A",
+          "template_res": 84,
+          "query_chain": "A",
+          "query_res": 84
+        },
+        {
+          "template_chain": "A",
+          "template_res": 152,
+          "query_chain": "A",
+          "query_res": 152
+        },
+        {
+          "template_chain": "A",
+          "template_res": 153,
+          "query_chain": "A",
+          "query_res": 153
+        },
+        {
+          "template_chain": "A",
+          "template_res": 179,
+          "query_chain": "A",
+          "query_res": 179
+        },
+        {
+          "template_chain": "A",
+          "template_res": 180,
+          "query_chain": "A",
+          "query_res": 180
+        }
+      ]
+    }
+  }
+]

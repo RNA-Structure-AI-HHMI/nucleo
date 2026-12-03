@@ -1,0 +1,19 @@
+[
+ {
+  "name": "9NA1",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGGCCACUGUUUCACUGUUGCGCUACAUCUGGCUUCGGCCAGGCCACACGAAAGUGUGGAGUGACCAGUGGCCCCACCCUGAAGGUAAACUUGUAGCGC",
+     "count": 1
+    }
+   },
+   {
+    "rnaSequence": {
+     "sequence": "GGGCCACUGUUUCACUGUUGCGCUACAUCUGGCUUCGGCCAGGCCACACGAAAGUGUGGAGUGACCAGUGGCCCCACCCUGAAGGUAAACUUGUAGCGC",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+# Atom template and contacts specialist, template-forward arm
+# (release_data/checkpoints/specialists/atom_template_contacts.MODEL_CARD.md): 3D templates of a close molecule, MSA on,
+# no atom templates, no contacts. The Agentic Folding workflow runs it only when the agent feeds such a template.
+# model_name names the release file, whose embedded nucleo_config sets the architecture.
+name: atom_template_contacts_specialist_template_forward
+description: Atom template and contacts specialist, use_template (3D templates), MSA on.
+checkpoints:
+  - id: ITT_3dtoken   # the selector's template-arm cell (selection.py TPLARM_CELLS, ranked by pLDDT)
+    ckpt_dir: release_data/checkpoints/specialists
+    model_name: atom_template_contacts
+    use_msa: true
+    use_template: true
+    use_contact: false
+    rnaonly: false

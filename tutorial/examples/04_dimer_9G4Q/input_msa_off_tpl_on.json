@@ -1,0 +1,21 @@
+[
+  {
+    "name": "9G4Q",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "CCUUGCAUCCACAUGAUUUGAGAUGGUCACACGUUUUGAGGGCGUGGUAAGG",
+          "count": 2
+        }
+      }
+    ],
+    "conditioning": {
+      "template_csv_files": {
+        "A": "tutorial/examples/04_dimer_9G4Q/mmseqs_A.templates.csv.gz",
+        "B": "tutorial/examples/04_dimer_9G4Q/mmseqs_B.templates.csv.gz"
+      },
+      "template_max_slots": 4,
+      "template_gate": "eval"
+    }
+  }
+]

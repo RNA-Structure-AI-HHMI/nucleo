@@ -1,0 +1,368 @@
+[
+ {
+  "name": "R2365_v8_C46_r02",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGGCGGCAGUAGCCAACACGAGUACUGCUUCGGCAGUGGAACCAACGUAGUAUGCCGCCC",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_GTP",
+     "count": 1
+    }
+   }
+  ],
+  "conditioning": {
+   "atom_template_cif": "../atom_templates/GC_pair_baseribose.cif",
+   "atom_template_mappings": [
+    {
+     "template_chain": "A",
+     "template_res": 2,
+     "query_chain": "A",
+     "query_res": 46
+    },
+    {
+     "template_chain": "B",
+     "template_res": 7,
+     "query_chain": "B",
+     "query_res": 1
+    }
+   ],
+   "contact_pairs": [
+    {
+     "chain_i": "A",
+     "res_i": 1,
+     "chain_j": "A",
+     "res_j": 60
+    },
+    {
+     "chain_i": "A",
+     "res_i": 2,
+     "chain_j": "A",
+     "res_j": 59
+    },
+    {
+     "chain_i": "A",
+     "res_i": 3,
+     "chain_j": "A",
+     "res_j": 58
+    },
+    {
+     "chain_i": "A",
+     "res_i": 4,
+     "chain_j": "A",
+     "res_j": 57
+    },
+    {
+     "chain_i": "A",
+     "res_i": 5,
+     "chain_j": "A",
+     "res_j": 56
+    },
+    {
+     "chain_i": "A",
+     "res_i": 6,
+     "chain_j": "A",
+     "res_j": 55
+    },
+    {
+     "chain_i": "A",
+     "res_i": 7,
+     "chain_j": "A",
+     "res_j": 54
+    },
+    {
+     "chain_i": "A",
+     "res_i": 25,
+     "chain_j": "A",
+     "res_j": 36
+    },
+    {
+     "chain_i": "A",
+     "res_i": 26,
+     "chain_j": "A",
+     "res_j": 35
+    },
+    {
+     "chain_i": "A",
+     "res_i": 27,
+     "chain_j": "A",
+     "res_j": 34
+    },
+    {
+     "chain_i": "A",
+     "res_i": 28,
+     "chain_j": "A",
+     "res_j": 33
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 10,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 10,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 10,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 15,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 15,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 15,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 19,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 19,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 19,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 24,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 24,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 24,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 38,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 38,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 38,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 39,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 39,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 39,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 41,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 41,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 41,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 48,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 48,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 48,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 50,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 50,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 50,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 51,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 51,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 51,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "N9",
+     "chain_j": "A",
+     "res_j": 52,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C4",
+     "chain_j": "A",
+     "res_j": 52,
+     "weight": 1.0
+    },
+    {
+     "chain_i": "B",
+     "res_i": 1,
+     "atom_i": "C5",
+     "chain_j": "A",
+     "res_j": 52,
+     "weight": 1.0
+    }
+   ]
+  }
+ }
+]

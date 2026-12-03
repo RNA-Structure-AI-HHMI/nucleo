@@ -1,0 +1,1215 @@
+[
+  {
+    "name": "M1377_epitope_d",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "APMAEGGGQNHHEVVKFMDVYQRSYCHPIETLVDIFQEYPDEIEYIFKPSCVPLMRCGGCCNDEGLECVPTEESNITMQIMRIKPHQGQHIGEMSFLQHNKCECRPKKDRARQENPCGPCSERRKHLFVQDPQTCKCSCKNTDSRCKARQLELNERTCRCDKPRRGGHHHHSGHHHTGHHHHSGSH",
+          "count": 2
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAGGGAAAAGAGAAGGGUUCGCCCUUUUCUAGCACCGCCCUCGCCAAUGCCCCGGAAUCAGUGAAUGCUUAUACAUCCGGGGUAUUGUUUCUCGCGGUGCUCAACUGAAACUUCGGUUUUAGUUGUUUCCCUCCGUAUCCAAAGGGCCAUGCUUCGGCAUGGUCCUUGGGUUAGCGAGAAACCCUUGGUUGGAAUCAGUGAAUGCUUAUACAUCCAGCCAAGGGGCGAGGGCUAACCCGCACAAGAGGUACUUCGGUAUCUCUUGUGCUGGAUAC",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "atom_template_cif": "templates/vegf_dimer_2VPF_AB.cif",
+      "atom_template_mappings": [
+        {
+          "template_chain": "A",
+          "template_res": 13,
+          "query_chain": "A",
+          "query_res": 13
+        },
+        {
+          "template_chain": "A",
+          "template_res": 14,
+          "query_chain": "A",
+          "query_res": 14
+        },
+        {
+          "template_chain": "A",
+          "template_res": 15,
+          "query_chain": "A",
+          "query_res": 15
+        },
+        {
+          "template_chain": "A",
+          "template_res": 16,
+          "query_chain": "A",
+          "query_res": 16
+        },
+        {
+          "template_chain": "A",
+          "template_res": 17,
+          "query_chain": "A",
+          "query_res": 17
+        },
+        {
+          "template_chain": "A",
+          "template_res": 18,
+          "query_chain": "A",
+          "query_res": 18
+        },
+        {
+          "template_chain": "A",
+          "template_res": 19,
+          "query_chain": "A",
+          "query_res": 19
+        },
+        {
+          "template_chain": "A",
+          "template_res": 20,
+          "query_chain": "A",
+          "query_res": 20
+        },
+        {
+          "template_chain": "A",
+          "template_res": 21,
+          "query_chain": "A",
+          "query_res": 21
+        },
+        {
+          "template_chain": "A",
+          "template_res": 22,
+          "query_chain": "A",
+          "query_res": 22
+        },
+        {
+          "template_chain": "A",
+          "template_res": 23,
+          "query_chain": "A",
+          "query_res": 23
+        },
+        {
+          "template_chain": "A",
+          "template_res": 24,
+          "query_chain": "A",
+          "query_res": 24
+        },
+        {
+          "template_chain": "A",
+          "template_res": 25,
+          "query_chain": "A",
+          "query_res": 25
+        },
+        {
+          "template_chain": "A",
+          "template_res": 26,
+          "query_chain": "A",
+          "query_res": 26
+        },
+        {
+          "template_chain": "A",
+          "template_res": 27,
+          "query_chain": "A",
+          "query_res": 27
+        },
+        {
+          "template_chain": "A",
+          "template_res": 28,
+          "query_chain": "A",
+          "query_res": 28
+        },
+        {
+          "template_chain": "A",
+          "template_res": 29,
+          "query_chain": "A",
+          "query_res": 29
+        },
+        {
+          "template_chain": "A",
+          "template_res": 30,
+          "query_chain": "A",
+          "query_res": 30
+        },
+        {
+          "template_chain": "A",
+          "template_res": 31,
+          "query_chain": "A",
+          "query_res": 31
+        },
+        {
+          "template_chain": "A",
+          "template_res": 32,
+          "query_chain": "A",
+          "query_res": 32
+        },
+        {
+          "template_chain": "A",
+          "template_res": 33,
+          "query_chain": "A",
+          "query_res": 33
+        },
+        {
+          "template_chain": "A",
+          "template_res": 34,
+          "query_chain": "A",
+          "query_res": 34
+        },
+        {
+          "template_chain": "A",
+          "template_res": 35,
+          "query_chain": "A",
+          "query_res": 35
+        },
+        {
+          "template_chain": "A",
+          "template_res": 36,
+          "query_chain": "A",
+          "query_res": 36
+        },
+        {
+          "template_chain": "A",
+          "template_res": 37,
+          "query_chain": "A",
+          "query_res": 37
+        },
+        {
+          "template_chain": "A",
+          "template_res": 38,
+          "query_chain": "A",
+          "query_res": 38
+        },
+        {
+          "template_chain": "A",
+          "template_res": 39,
+          "query_chain": "A",
+          "query_res": 39
+        },
+        {
+          "template_chain": "A",
+          "template_res": 40,
+          "query_chain": "A",
+          "query_res": 40
+        },
+        {
+          "template_chain": "A",
+          "template_res": 41,
+          "query_chain": "A",
+          "query_res": 41
+        },
+        {
+          "template_chain": "A",
+          "template_res": 42,
+          "query_chain": "A",
+          "query_res": 42
+        },
+        {
+          "template_chain": "A",
+          "template_res": 43,
+          "query_chain": "A",
+          "query_res": 43
+        },
+        {
+          "template_chain": "A",
+          "template_res": 44,
+          "query_chain": "A",
+          "query_res": 44
+        },
+        {
+          "template_chain": "A",
+          "template_res": 45,
+          "query_chain": "A",
+          "query_res": 45
+        },
+        {
+          "template_chain": "A",
+          "template_res": 46,
+          "query_chain": "A",
+          "query_res": 46
+        },
+        {
+          "template_chain": "A",
+          "template_res": 47,
+          "query_chain": "A",
+          "query_res": 47
+        },
+        {
+          "template_chain": "A",
+          "template_res": 48,
+          "query_chain": "A",
+          "query_res": 48
+        },
+        {
+          "template_chain": "A",
+          "template_res": 49,
+          "query_chain": "A",
+          "query_res": 49
+        },
+        {
+          "template_chain": "A",
+          "template_res": 50,
+          "query_chain": "A",
+          "query_res": 50
+        },
+        {
+          "template_chain": "A",
+          "template_res": 51,
+          "query_chain": "A",
+          "query_res": 51
+        },
+        {
+          "template_chain": "A",
+          "template_res": 52,
+          "query_chain": "A",
+          "query_res": 52
+        },
+        {
+          "template_chain": "A",
+          "template_res": 53,
+          "query_chain": "A",
+          "query_res": 53
+        },
+        {
+          "template_chain": "A",
+          "template_res": 54,
+          "query_chain": "A",
+          "query_res": 54
+        },
+        {
+          "template_chain": "A",
+          "template_res": 55,
+          "query_chain": "A",
+          "query_res": 55
+        },
+        {
+          "template_chain": "A",
+          "template_res": 56,
+          "query_chain": "A",
+          "query_res": 56
+        },
+        {
+          "template_chain": "A",
+          "template_res": 57,
+          "query_chain": "A",
+          "query_res": 57
+        },
+        {
+          "template_chain": "A",
+          "template_res": 58,
+          "query_chain": "A",
+          "query_res": 58
+        },
+        {
+          "template_chain": "A",
+          "template_res": 59,
+          "query_chain": "A",
+          "query_res": 59
+        },
+        {
+          "template_chain": "A",
+          "template_res": 60,
+          "query_chain": "A",
+          "query_res": 60
+        },
+        {
+          "template_chain": "A",
+          "template_res": 61,
+          "query_chain": "A",
+          "query_res": 61
+        },
+        {
+          "template_chain": "A",
+          "template_res": 62,
+          "query_chain": "A",
+          "query_res": 62
+        },
+        {
+          "template_chain": "A",
+          "template_res": 63,
+          "query_chain": "A",
+          "query_res": 63
+        },
+        {
+          "template_chain": "A",
+          "template_res": 64,
+          "query_chain": "A",
+          "query_res": 64
+        },
+        {
+          "template_chain": "A",
+          "template_res": 65,
+          "query_chain": "A",
+          "query_res": 65
+        },
+        {
+          "template_chain": "A",
+          "template_res": 66,
+          "query_chain": "A",
+          "query_res": 66
+        },
+        {
+          "template_chain": "A",
+          "template_res": 67,
+          "query_chain": "A",
+          "query_res": 67
+        },
+        {
+          "template_chain": "A",
+          "template_res": 68,
+          "query_chain": "A",
+          "query_res": 68
+        },
+        {
+          "template_chain": "A",
+          "template_res": 69,
+          "query_chain": "A",
+          "query_res": 69
+        },
+        {
+          "template_chain": "A",
+          "template_res": 70,
+          "query_chain": "A",
+          "query_res": 70
+        },
+        {
+          "template_chain": "A",
+          "template_res": 71,
+          "query_chain": "A",
+          "query_res": 71
+        },
+        {
+          "template_chain": "A",
+          "template_res": 72,
+          "query_chain": "A",
+          "query_res": 72
+        },
+        {
+          "template_chain": "A",
+          "template_res": 73,
+          "query_chain": "A",
+          "query_res": 73
+        },
+        {
+          "template_chain": "A",
+          "template_res": 74,
+          "query_chain": "A",
+          "query_res": 74
+        },
+        {
+          "template_chain": "A",
+          "template_res": 75,
+          "query_chain": "A",
+          "query_res": 75
+        },
+        {
+          "template_chain": "A",
+          "template_res": 76,
+          "query_chain": "A",
+          "query_res": 76
+        },
+        {
+          "template_chain": "A",
+          "template_res": 77,
+          "query_chain": "A",
+          "query_res": 77
+        },
+        {
+          "template_chain": "A",
+          "template_res": 78,
+          "query_chain": "A",
+          "query_res": 78
+        },
+        {
+          "template_chain": "A",
+          "template_res": 79,
+          "query_chain": "A",
+          "query_res": 79
+        },
+        {
+          "template_chain": "A",
+          "template_res": 80,
+          "query_chain": "A",
+          "query_res": 80
+        },
+        {
+          "template_chain": "A",
+          "template_res": 81,
+          "query_chain": "A",
+          "query_res": 81
+        },
+        {
+          "template_chain": "A",
+          "template_res": 82,
+          "query_chain": "A",
+          "query_res": 82
+        },
+        {
+          "template_chain": "A",
+          "template_res": 83,
+          "query_chain": "A",
+          "query_res": 83
+        },
+        {
+          "template_chain": "A",
+          "template_res": 84,
+          "query_chain": "A",
+          "query_res": 84
+        },
+        {
+          "template_chain": "A",
+          "template_res": 85,
+          "query_chain": "A",
+          "query_res": 85
+        },
+        {
+          "template_chain": "A",
+          "template_res": 86,
+          "query_chain": "A",
+          "query_res": 86
+        },
+        {
+          "template_chain": "A",
+          "template_res": 87,
+          "query_chain": "A",
+          "query_res": 87
+        },
+        {
+          "template_chain": "A",
+          "template_res": 88,
+          "query_chain": "A",
+          "query_res": 88
+        },
+        {
+          "template_chain": "A",
+          "template_res": 89,
+          "query_chain": "A",
+          "query_res": 89
+        },
+        {
+          "template_chain": "A",
+          "template_res": 90,
+          "query_chain": "A",
+          "query_res": 90
+        },
+        {
+          "template_chain": "A",
+          "template_res": 91,
+          "query_chain": "A",
+          "query_res": 91
+        },
+        {
+          "template_chain": "A",
+          "template_res": 92,
+          "query_chain": "A",
+          "query_res": 92
+        },
+        {
+          "template_chain": "A",
+          "template_res": 93,
+          "query_chain": "A",
+          "query_res": 93
+        },
+        {
+          "template_chain": "A",
+          "template_res": 94,
+          "query_chain": "A",
+          "query_res": 94
+        },
+        {
+          "template_chain": "A",
+          "template_res": 95,
+          "query_chain": "A",
+          "query_res": 95
+        },
+        {
+          "template_chain": "A",
+          "template_res": 96,
+          "query_chain": "A",
+          "query_res": 96
+        },
+        {
+          "template_chain": "A",
+          "template_res": 97,
+          "query_chain": "A",
+          "query_res": 97
+        },
+        {
+          "template_chain": "A",
+          "template_res": 98,
+          "query_chain": "A",
+          "query_res": 98
+        },
+        {
+          "template_chain": "A",
+          "template_res": 99,
+          "query_chain": "A",
+          "query_res": 99
+        },
+        {
+          "template_chain": "A",
+          "template_res": 100,
+          "query_chain": "A",
+          "query_res": 100
+        },
+        {
+          "template_chain": "A",
+          "template_res": 101,
+          "query_chain": "A",
+          "query_res": 101
+        },
+        {
+          "template_chain": "A",
+          "template_res": 102,
+          "query_chain": "A",
+          "query_res": 102
+        },
+        {
+          "template_chain": "A",
+          "template_res": 103,
+          "query_chain": "A",
+          "query_res": 103
+        },
+        {
+          "template_chain": "A",
+          "template_res": 104,
+          "query_chain": "A",
+          "query_res": 104
+        },
+        {
+          "template_chain": "A",
+          "template_res": 105,
+          "query_chain": "A",
+          "query_res": 105
+        },
+        {
+          "template_chain": "A",
+          "template_res": 106,
+          "query_chain": "A",
+          "query_res": 106
+        },
+        {
+          "template_chain": "A",
+          "template_res": 107,
+          "query_chain": "A",
+          "query_res": 107
+        },
+        {
+          "template_chain": "A",
+          "template_res": 108,
+          "query_chain": "A",
+          "query_res": 108
+        },
+        {
+          "template_chain": "B",
+          "template_res": 13,
+          "query_chain": "B",
+          "query_res": 13
+        },
+        {
+          "template_chain": "B",
+          "template_res": 14,
+          "query_chain": "B",
+          "query_res": 14
+        },
+        {
+          "template_chain": "B",
+          "template_res": 15,
+          "query_chain": "B",
+          "query_res": 15
+        },
+        {
+          "template_chain": "B",
+          "template_res": 16,
+          "query_chain": "B",
+          "query_res": 16
+        },
+        {
+          "template_chain": "B",
+          "template_res": 17,
+          "query_chain": "B",
+          "query_res": 17
+        },
+        {
+          "template_chain": "B",
+          "template_res": 18,
+          "query_chain": "B",
+          "query_res": 18
+        },
+        {
+          "template_chain": "B",
+          "template_res": 19,
+          "query_chain": "B",
+          "query_res": 19
+        },
+        {
+          "template_chain": "B",
+          "template_res": 20,
+          "query_chain": "B",
+          "query_res": 20
+        },
+        {
+          "template_chain": "B",
+          "template_res": 21,
+          "query_chain": "B",
+          "query_res": 21
+        },
+        {
+          "template_chain": "B",
+          "template_res": 22,
+          "query_chain": "B",
+          "query_res": 22
+        },
+        {
+          "template_chain": "B",
+          "template_res": 23,
+          "query_chain": "B",
+          "query_res": 23
+        },
+        {
+          "template_chain": "B",
+          "template_res": 24,
+          "query_chain": "B",
+          "query_res": 24
+        },
+        {
+          "template_chain": "B",
+          "template_res": 25,
+          "query_chain": "B",
+          "query_res": 25
+        },
+        {
+          "template_chain": "B",
+          "template_res": 26,
+          "query_chain": "B",
+          "query_res": 26
+        },
+        {
+          "template_chain": "B",
+          "template_res": 27,
+          "query_chain": "B",
+          "query_res": 27
+        },
+        {
+          "template_chain": "B",
+          "template_res": 28,
+          "query_chain": "B",
+          "query_res": 28
+        },
+        {
+          "template_chain": "B",
+          "template_res": 29,
+          "query_chain": "B",
+          "query_res": 29
+        },
+        {
+          "template_chain": "B",
+          "template_res": 30,
+          "query_chain": "B",
+          "query_res": 30
+        },
+        {
+          "template_chain": "B",
+          "template_res": 31,
+          "query_chain": "B",
+          "query_res": 31
+        },
+        {
+          "template_chain": "B",
+          "template_res": 32,
+          "query_chain": "B",
+          "query_res": 32
+        },
+        {
+          "template_chain": "B",
+          "template_res": 33,
+          "query_chain": "B",
+          "query_res": 33
+        },
+        {
+          "template_chain": "B",
+          "template_res": 34,
+          "query_chain": "B",
+          "query_res": 34
+        },
+        {
+          "template_chain": "B",
+          "template_res": 35,
+          "query_chain": "B",
+          "query_res": 35
+        },
+        {
+          "template_chain": "B",
+          "template_res": 36,
+          "query_chain": "B",
+          "query_res": 36
+        },
+        {
+          "template_chain": "B",
+          "template_res": 37,
+          "query_chain": "B",
+          "query_res": 37
+        },
+        {
+          "template_chain": "B",
+          "template_res": 38,
+          "query_chain": "B",
+          "query_res": 38
+        },
+        {
+          "template_chain": "B",
+          "template_res": 39,
+          "query_chain": "B",
+          "query_res": 39
+        },
+        {
+          "template_chain": "B",
+          "template_res": 40,
+          "query_chain": "B",
+          "query_res": 40
+        },
+        {
+          "template_chain": "B",
+          "template_res": 41,
+          "query_chain": "B",
+          "query_res": 41
+        },
+        {
+          "template_chain": "B",
+          "template_res": 42,
+          "query_chain": "B",
+          "query_res": 42
+        },
+        {
+          "template_chain": "B",
+          "template_res": 43,
+          "query_chain": "B",
+          "query_res": 43
+        },
+        {
+          "template_chain": "B",
+          "template_res": 44,
+          "query_chain": "B",
+          "query_res": 44
+        },
+        {
+          "template_chain": "B",
+          "template_res": 45,
+          "query_chain": "B",
+          "query_res": 45
+        },
+        {
+          "template_chain": "B",
+          "template_res": 46,
+          "query_chain": "B",
+          "query_res": 46
+        },
+        {
+          "template_chain": "B",
+          "template_res": 47,
+          "query_chain": "B",
+          "query_res": 47
+        },
+        {
+          "template_chain": "B",
+          "template_res": 48,
+          "query_chain": "B",
+          "query_res": 48
+        },
+        {
+          "template_chain": "B",
+          "template_res": 49,
+          "query_chain": "B",
+          "query_res": 49
+        },
+        {
+          "template_chain": "B",
+          "template_res": 50,
+          "query_chain": "B",
+          "query_res": 50
+        },
+        {
+          "template_chain": "B",
+          "template_res": 51,
+          "query_chain": "B",
+          "query_res": 51
+        },
+        {
+          "template_chain": "B",
+          "template_res": 52,
+          "query_chain": "B",
+          "query_res": 52
+        },
+        {
+          "template_chain": "B",
+          "template_res": 53,
+          "query_chain": "B",
+          "query_res": 53
+        },
+        {
+          "template_chain": "B",
+          "template_res": 54,
+          "query_chain": "B",
+          "query_res": 54
+        },
+        {
+          "template_chain": "B",
+          "template_res": 55,
+          "query_chain": "B",
+          "query_res": 55
+        },
+        {
+          "template_chain": "B",
+          "template_res": 56,
+          "query_chain": "B",
+          "query_res": 56
+        },
+        {
+          "template_chain": "B",
+          "template_res": 57,
+          "query_chain": "B",
+          "query_res": 57
+        },
+        {
+          "template_chain": "B",
+          "template_res": 58,
+          "query_chain": "B",
+          "query_res": 58
+        },
+        {
+          "template_chain": "B",
+          "template_res": 59,
+          "query_chain": "B",
+          "query_res": 59
+        },
+        {
+          "template_chain": "B",
+          "template_res": 60,
+          "query_chain": "B",
+          "query_res": 60
+        },
+        {
+          "template_chain": "B",
+          "template_res": 61,
+          "query_chain": "B",
+          "query_res": 61
+        },
+        {
+          "template_chain": "B",
+          "template_res": 62,
+          "query_chain": "B",
+          "query_res": 62
+        },
+        {
+          "template_chain": "B",
+          "template_res": 63,
+          "query_chain": "B",
+          "query_res": 63
+        },
+        {
+          "template_chain": "B",
+          "template_res": 64,
+          "query_chain": "B",
+          "query_res": 64
+        },
+        {
+          "template_chain": "B",
+          "template_res": 65,
+          "query_chain": "B",
+          "query_res": 65
+        },
+        {
+          "template_chain": "B",
+          "template_res": 66,
+          "query_chain": "B",
+          "query_res": 66
+        },
+        {
+          "template_chain": "B",
+          "template_res": 67,
+          "query_chain": "B",
+          "query_res": 67
+        },
+        {
+          "template_chain": "B",
+          "template_res": 68,
+          "query_chain": "B",
+          "query_res": 68
+        },
+        {
+          "template_chain": "B",
+          "template_res": 69,
+          "query_chain": "B",
+          "query_res": 69
+        },
+        {
+          "template_chain": "B",
+          "template_res": 70,
+          "query_chain": "B",
+          "query_res": 70
+        },
+        {
+          "template_chain": "B",
+          "template_res": 71,
+          "query_chain": "B",
+          "query_res": 71
+        },
+        {
+          "template_chain": "B",
+          "template_res": 72,
+          "query_chain": "B",
+          "query_res": 72
+        },
+        {
+          "template_chain": "B",
+          "template_res": 73,
+          "query_chain": "B",
+          "query_res": 73
+        },
+        {
+          "template_chain": "B",
+          "template_res": 74,
+          "query_chain": "B",
+          "query_res": 74
+        },
+        {
+          "template_chain": "B",
+          "template_res": 75,
+          "query_chain": "B",
+          "query_res": 75
+        },
+        {
+          "template_chain": "B",
+          "template_res": 76,
+          "query_chain": "B",
+          "query_res": 76
+        },
+        {
+          "template_chain": "B",
+          "template_res": 77,
+          "query_chain": "B",
+          "query_res": 77
+        },
+        {
+          "template_chain": "B",
+          "template_res": 78,
+          "query_chain": "B",
+          "query_res": 78
+        },
+        {
+          "template_chain": "B",
+          "template_res": 79,
+          "query_chain": "B",
+          "query_res": 79
+        },
+        {
+          "template_chain": "B",
+          "template_res": 80,
+          "query_chain": "B",
+          "query_res": 80
+        },
+        {
+          "template_chain": "B",
+          "template_res": 81,
+          "query_chain": "B",
+          "query_res": 81
+        },
+        {
+          "template_chain": "B",
+          "template_res": 82,
+          "query_chain": "B",
+          "query_res": 82
+        },
+        {
+          "template_chain": "B",
+          "template_res": 83,
+          "query_chain": "B",
+          "query_res": 83
+        },
+        {
+          "template_chain": "B",
+          "template_res": 84,
+          "query_chain": "B",
+          "query_res": 84
+        },
+        {
+          "template_chain": "B",
+          "template_res": 85,
+          "query_chain": "B",
+          "query_res": 85
+        },
+        {
+          "template_chain": "B",
+          "template_res": 86,
+          "query_chain": "B",
+          "query_res": 86
+        },
+        {
+          "template_chain": "B",
+          "template_res": 87,
+          "query_chain": "B",
+          "query_res": 87
+        },
+        {
+          "template_chain": "B",
+          "template_res": 88,
+          "query_chain": "B",
+          "query_res": 88
+        },
+        {
+          "template_chain": "B",
+          "template_res": 89,
+          "query_chain": "B",
+          "query_res": 89
+        },
+        {
+          "template_chain": "B",
+          "template_res": 90,
+          "query_chain": "B",
+          "query_res": 90
+        },
+        {
+          "template_chain": "B",
+          "template_res": 91,
+          "query_chain": "B",
+          "query_res": 91
+        },
+        {
+          "template_chain": "B",
+          "template_res": 92,
+          "query_chain": "B",
+          "query_res": 92
+        },
+        {
+          "template_chain": "B",
+          "template_res": 93,
+          "query_chain": "B",
+          "query_res": 93
+        },
+        {
+          "template_chain": "B",
+          "template_res": 94,
+          "query_chain": "B",
+          "query_res": 94
+        },
+        {
+          "template_chain": "B",
+          "template_res": 95,
+          "query_chain": "B",
+          "query_res": 95
+        },
+        {
+          "template_chain": "B",
+          "template_res": 96,
+          "query_chain": "B",
+          "query_res": 96
+        },
+        {
+          "template_chain": "B",
+          "template_res": 97,
+          "query_chain": "B",
+          "query_res": 97
+        },
+        {
+          "template_chain": "B",
+          "template_res": 98,
+          "query_chain": "B",
+          "query_res": 98
+        },
+        {
+          "template_chain": "B",
+          "template_res": 99,
+          "query_chain": "B",
+          "query_res": 99
+        },
+        {
+          "template_chain": "B",
+          "template_res": 100,
+          "query_chain": "B",
+          "query_res": 100
+        },
+        {
+          "template_chain": "B",
+          "template_res": 101,
+          "query_chain": "B",
+          "query_res": 101
+        },
+        {
+          "template_chain": "B",
+          "template_res": 102,
+          "query_chain": "B",
+          "query_res": 102
+        },
+        {
+          "template_chain": "B",
+          "template_res": 103,
+          "query_chain": "B",
+          "query_res": 103
+        },
+        {
+          "template_chain": "B",
+          "template_res": 104,
+          "query_chain": "B",
+          "query_res": 104
+        },
+        {
+          "template_chain": "B",
+          "template_res": 105,
+          "query_chain": "B",
+          "query_res": 105
+        },
+        {
+          "template_chain": "B",
+          "template_res": 106,
+          "query_chain": "B",
+          "query_res": 106
+        },
+        {
+          "template_chain": "B",
+          "template_res": 107,
+          "query_chain": "B",
+          "query_res": 107
+        },
+        {
+          "template_chain": "B",
+          "template_res": 108,
+          "query_chain": "B",
+          "query_res": 108
+        }
+      ],
+      "contact_pairs": [
+        {
+          "chain_i": "C",
+          "res_i": 65,
+          "chain_j": "A",
+          "res_j": 123,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "C",
+          "res_i": 69,
+          "chain_j": "A",
+          "res_j": 125,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "C",
+          "res_i": 202,
+          "chain_j": "B",
+          "res_j": 123,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "C",
+          "res_i": 206,
+          "chain_j": "B",
+          "res_j": 125,
+          "weight": 1.0
+        }
+      ],
+      "template_cif": "templates/hbd_1VGH_CAasC1.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "A"
+      },
+      "template_residue_offset": {
+        "A": 110,
+        "B": 110
+      }
+    }
+  }
+]

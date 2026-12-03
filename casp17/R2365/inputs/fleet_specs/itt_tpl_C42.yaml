@@ -1,0 +1,12 @@
+name: itt_tpl_C42
+description: R2365 ITT overfit C42 step 19 + base+ribose atom template, MSA on.
+checkpoints:
+  - id: ITT_C42_tpl
+    ckpt_dir: <ITT-overfit C42 checkpoint dir; not released>
+    model_name: "19"
+    use_msa: true
+    use_template: false
+    rnaonly: false
+    use_contact: false
+    use_atom_template: true
+    description: R2365 ITT overfit C42 + atom template

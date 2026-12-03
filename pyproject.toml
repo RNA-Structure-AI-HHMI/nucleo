@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nucleo"
+version = "0.1.0"
+description = "RNA 3D structure prediction built on Protenix"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+requires-python = ">=3.11"
+# The conda environments (environment.yml, environment-bw.yml) pin the dependencies; pip install -e . adds none.
+dependencies = []
+
+# Editable install only (pip install -e .): the code reads configs, specs and data relative to the checkout. The
+# package directory "." puts the checkout root on sys.path, so configs/, runner/, scripts/, evals/ and benchmark/
+# import as they do with PYTHONPATH set to the checkout.
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nucleo*", "configs*"]
+
+[tool.setuptools.package-data]
+nucleo = ["model/layer_norm/kernel/*"]
+configs = ["ckpt_profiles/*.yaml", "resources/*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "data: needs the training or evaluation data under NUCLEO_DATA_ROOT",
+    "gpu: needs a CUDA GPU",
+    "slow: takes minutes",
+]

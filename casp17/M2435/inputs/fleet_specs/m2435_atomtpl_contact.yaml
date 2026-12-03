@@ -1,0 +1,26 @@
+name: m2435_atomtpl_contact
+description: >
+  Atom-level RNA template arm. Both checkpoints were TRAINED with atom-template conditioning and
+  differ in conditioning probability (0.15 vs 0.95), so the p@0.95 ITT checkpoint is expected to obey
+  atomic conditioning far more literally. Token-3D template and protein MSA stay ON, RNA a3m is
+  query-only (wave-1 measured the real chain-C rMSA costing 22-29 points of C+.G-C formation), so a
+  difference against the `at_none` control is attributable to the atom template alone.
+checkpoints:
+- id: itt_p95_atomtpl
+  ckpt_dir: release_data/checkpoints
+  model_name: RNAnix-ITT-base_MSA_3DT_atomT_contact_fromscratch_p@0.95_step@23999_ema_0.999
+  use_msa: true
+  use_template: true
+  use_atom_template: true
+  use_contact: true
+  rnaonly: false
+  rank_by: plddt
+- id: cs_p15_atomtpl
+  ckpt_dir: release_data/checkpoints
+  model_name: RNAnix-contactspecialist-base_MSA_3DT_atomT_contact_fromscratch_p@0.15_step@7999_ema_0.999
+  use_msa: true
+  use_template: true
+  use_atom_template: true
+  use_contact: true
+  rnaonly: false
+  rank_by: plddt

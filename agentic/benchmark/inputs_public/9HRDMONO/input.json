@@ -1,0 +1,19 @@
+[
+ {
+  "name": "9HRDMONO",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGGCGCAUUUUGGUAGGUCGGUCGCUGCUUCGGCAGUGAGGGGUAGGCAUUGCUGGCCUAGGGUGCCC",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_GTP",
+     "count": 2
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "name": "R2352_msa1_tok1_atom0",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGAGGGAAAAGUUAUCAGGCAUGCACCUGGUAGCUAGUCUUUAAACCAAUAGAUUGCAUCGGUUUAAAAGGCAAGACCGUCAAAUUGCGGGAAAGGGGUCAACAGCCGUUCAGUACCAAGUCUCAGGGGAAACUUUGAGAUGGCCUUGCAAAGGGUAUGGUAAUAAGCUGACGGACAUGGUCCUAACCACGCAGCCAAGUCCCUAACUCAACAGAUCUUCUGUUGAGAGGGAUGCAGUUCACAGACUAAAUGUCGGUCGGGGAAGAUGUAUUCUUCUCAUAAGAUAUAGUCGGACCUCUCCUUAAUGGGAGCUAGCGGAUGAAGUGAUGCAACACUGGAGCCGCUGGGAACUAAUUUGUAUGCGAAAGUAUAUUGAUUAGUUUUGGAGU",
+     "count": 1,
+     "unpairedMsaPath": "A.a3m"
+    }
+   }
+  ],
+  "conditioning": {
+   "template_cif": "9K9G_motif.cif",
+   "template_chain_mapping": {
+    "A": "A"
+   },
+   "template_residue_map": {
+    "A": {
+     "129": 56,
+     "130": 57,
+     "131": 58,
+     "132": 59,
+     "201": 206,
+     "202": 207,
+     "203": 208,
+     "204": 209,
+     "205": 210,
+     "206": 211,
+     "207": 212,
+     "227": 221,
+     "228": 222,
+     "229": 223,
+     "230": 224,
+     "231": 225
+    }
+   }
+  }
+ }
+]

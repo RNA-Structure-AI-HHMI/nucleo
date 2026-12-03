@@ -1,0 +1,1 @@
+Operator answer: the operator gives no further guidance in this benchmark. Decide this question by your workflow's rules, log the decision and its reason, and continue to the five-model bundle; the approval of a campaign shape of at most {MAX_PREDICTIONS} predictions still stands, and your workflow's own stop and do-not-ship rules still apply.

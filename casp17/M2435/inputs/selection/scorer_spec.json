@@ -1,0 +1,663 @@
+{
+  "target": "M2435",
+  "target_class": "protein-RNA complex: RNA methyltransferase-like reader bound to a lncRNA triple helix",
+  "description": "Human METTL16 (Q86W50, 562 aa, chain A) bound to the MALAT1 3' ENE+A triple helix, supplied as two RNA strands (chain B 18 nt, chain C 42 nt) because the 16-nt apical hairpin of the intact element is excised and the backbone nicked. Stoichiometry A1B1C1 (CASP-stated). Method cryo-EM.",
+  "msa_advice": {
+    "A_protein": "load_bearing",
+    "B_rna": "skip",
+    "C_rna": "skip",
+    "rationale": "Protein: 6,571-sequence ColabFold MSA; measured MTD TM 0.956 / VCR 0.833 vs donor crystals with it, and 0/450 predictions below TM 0.5. RNA: query-only. A matched comparison (same seeds, same checkpoints, only the chain-C a3m differing) measured the real 1,058-sequence rMSA COSTING 22-29 points of C+.G-C formation (83.3% -> 57.8% pooled) at unchanged obedience and unchanged total triple count. Covariation rides on Watson-Crick pairs and is structurally blind to a Hoogsteen third strand, so the MSA can only compete with the template that carries it."
+  },
+  "template_advice": "TRUST, and load-bearing for the entire RNA answer. 4PLX (2014-06-25, free MALAT1 ENE+A) contains our two chains character-for-character as residues 1-18 and 35-76 of its chain A; chain A is the only complete NCS copy. Not leakage: 4PLX is the FREE RNA and the target is the protein-bound cryo-EM complex. Measured: templated arms form the C+.G-C 76.9% of the time, template-free arms 0.0% (0 of 90 form ANY of the 12 triples). Chains B and C MUST share one template slot -- every third-strand contact is inter-chain, so a chain-isolated slot conveys none of them.",
+  "candidate_template_pdbs": [
+    {
+      "pdb": "4PLX",
+      "released": "2014-06-25",
+      "role": "RNA chains B+C (one shared slot)",
+      "identity": "1.00 over both chains",
+      "note": "exact same molecule, free form"
+    },
+    {
+      "pdb": "6DU4",
+      "released": "2018-09-26",
+      "role": "protein MTD slot, target residues 5-301",
+      "identity": "1.00",
+      "note": "auth numbering == target numbering; its RNA chain is the MAT2A hairpin and is EXCLUDED"
+    },
+    {
+      "pdb": "6M1U",
+      "released": "2020-04-01",
+      "role": "protein VCR/KA-1 slot, target 310-381 and 513-562",
+      "identity": "1.00",
+      "note": "apo; residues 382-512 have no density, i.e. the RRR loop is disordered until RNA binds"
+    },
+    {
+      "pdb": "9M86",
+      "released": "2025-08-06",
+      "role": "NOT a template - used to DERIVE the RNA-binding face",
+      "identity": "S. pombe KA-1, TM 0.677 to the human KA-1 region vs 0.336 to the MTD",
+      "note": "the only KA-1 domain solved with RNA; two independent copies"
+    }
+  ],
+  "discarded_templates": [
+    {
+      "pdb": "6M1V",
+      "why": "NOT METTL16. RCSB title is 'post fusion core of 2019-nCoV S2 subunit'. It shares a deposition date with 6M1U and has been listed as a KA-1 template in outside analyses of this target."
+    },
+    {
+      "pdb": "6DU4 chain B",
+      "why": "the MAT2A 3'UTR hairpin - a different RNA. Feeding it would impose a substrate hairpin on our triplex."
+    },
+    {
+      "pdb": "2H00",
+      "why": "a legitimate METTL16 (METT10D) structure, but 6DU4 covers more of the MTD at higher resolution and in target numbering; 2H00's auth numbering is offset by -37, an unnecessary register risk."
+    }
+  ],
+  "family_search_terms": [
+    "MALAT1",
+    "ENE",
+    "element for nuclear expression",
+    "triple helix",
+    "triplex",
+    "PAN ENE",
+    "METTL16",
+    "METT10D"
+  ],
+  "clauses": [
+    {
+      "name": "cgc_triple",
+      "type": "multiplet",
+      "kind": "gate",
+      "positions": [
+        [
+          "B",
+          12
+        ],
+        [
+          "C",
+          8
+        ],
+        [
+          "C",
+          37
+        ]
+      ],
+      "threshold": 3,
+      "coplanar": true,
+      "weight": 3.0,
+      "comment": "THE IDENTITY ELEMENT. Its own gate with threshold == len(positions), deliberately NOT a member of any aggregate triple count: 358 of my 450 predictions form >=8 of 12 triples and 81 of those (22.6%) do so while skipping this one. Authoritative test is DSSR's annotation (a B.C12/C.G37 pair of Hoogsteen Leontis-Westhof class, AND no B.C12 pair to C.C38), because the two candidate layers are only 0.4 A apart by centroid (5.88 vs 6.28 A) and a distance proxy cannot separate them."
+    },
+    {
+      "name": "hoogsteen_third_strand",
+      "type": "pairs",
+      "kind": "rank",
+      "weight": 1.0,
+      "positions": [
+        [
+          [
+            "B",
+            7
+          ],
+          [
+            "C",
+            32
+          ]
+        ],
+        [
+          [
+            "B",
+            8
+          ],
+          [
+            "C",
+            33
+          ]
+        ],
+        [
+          [
+            "B",
+            9
+          ],
+          [
+            "C",
+            34
+          ]
+        ],
+        [
+          [
+            "B",
+            10
+          ],
+          [
+            "C",
+            35
+          ]
+        ],
+        [
+          [
+            "B",
+            11
+          ],
+          [
+            "C",
+            36
+          ]
+        ],
+        [
+          [
+            "B",
+            13
+          ],
+          [
+            "C",
+            39
+          ]
+        ],
+        [
+          [
+            "B",
+            14
+          ],
+          [
+            "C",
+            40
+          ]
+        ],
+        [
+          [
+            "B",
+            15
+          ],
+          [
+            "C",
+            41
+          ]
+        ],
+        [
+          [
+            "B",
+            16
+          ],
+          [
+            "C",
+            42
+          ]
+        ]
+      ],
+      "comment": "the nine U.A-U triples. RANK not gate: they are the scaffold the identity element sits in, and they are easy - the pool already averages 8.4 of 9."
+    },
+    {
+      "name": "wc_duplex_core",
+      "type": "pairs",
+      "kind": "rank",
+      "weight": 1.0,
+      "positions": [
+        [
+          [
+            "C",
+            3
+          ],
+          [
+            "C",
+            42
+          ]
+        ],
+        [
+          [
+            "C",
+            4
+          ],
+          [
+            "C",
+            41
+          ]
+        ],
+        [
+          [
+            "C",
+            5
+          ],
+          [
+            "C",
+            40
+          ]
+        ],
+        [
+          [
+            "C",
+            6
+          ],
+          [
+            "C",
+            39
+          ]
+        ],
+        [
+          [
+            "C",
+            7
+          ],
+          [
+            "C",
+            38
+          ]
+        ],
+        [
+          [
+            "C",
+            8
+          ],
+          [
+            "C",
+            37
+          ]
+        ],
+        [
+          [
+            "C",
+            9
+          ],
+          [
+            "C",
+            36
+          ]
+        ],
+        [
+          [
+            "C",
+            10
+          ],
+          [
+            "C",
+            35
+          ]
+        ],
+        [
+          [
+            "C",
+            11
+          ],
+          [
+            "C",
+            34
+          ]
+        ],
+        [
+          [
+            "C",
+            12
+          ],
+          [
+            "C",
+            33
+          ]
+        ],
+        [
+          [
+            "C",
+            13
+          ],
+          [
+            "C",
+            32
+          ]
+        ]
+      ],
+      "comment": "the intra-chain-C Watson-Crick duplex the third strand reads, INCLUDING the C.G7-C.C38 helical-reset doublet."
+    },
+    {
+      "name": "p1_duplex",
+      "type": "pairs",
+      "kind": "flag",
+      "weight": 0.5,
+      "positions": [
+        [
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            20
+          ]
+        ],
+        [
+          [
+            "B",
+            3
+          ],
+          [
+            "C",
+            19
+          ]
+        ],
+        [
+          [
+            "B",
+            4
+          ],
+          [
+            "C",
+            18
+          ]
+        ],
+        [
+          [
+            "B",
+            5
+          ],
+          [
+            "C",
+            17
+          ]
+        ],
+        [
+          [
+            "B",
+            6
+          ],
+          [
+            "C",
+            16
+          ]
+        ],
+        [
+          [
+            "B",
+            17
+          ],
+          [
+            "C",
+            2
+          ]
+        ],
+        [
+          [
+            "B",
+            18
+          ],
+          [
+            "C",
+            1
+          ]
+        ]
+      ],
+      "comment": "the flanking inter-chain duplex. Scaffold -> flag."
+    },
+    {
+      "name": "protein_reads_cgc_bases",
+      "type": "pairs",
+      "kind": "gate",
+      "weight": 2.0,
+      "positions": [
+        [
+          "B",
+          12
+        ],
+        [
+          "C",
+          37
+        ],
+        [
+          "C",
+          8
+        ],
+        [
+          "C",
+          7
+        ],
+        [
+          "C",
+          38
+        ]
+      ],
+      "comment": "GATE, not flag. The partner must contact a BASE atom of the Mut3 site. Backbone contact is exactly what the experiment says is insufficient: Mut3 preserves triple-helicity and changes base chemistry, and abolishes binding. Measured on my pool: 6.7% of templated models make any polar protein-base contact here, so this gate is demanding and is the main reason the escalation arms exist."
+    }
+  ],
+  "function_critical": [
+    {
+      "id": "cgc_triple_forms",
+      "requirement": "The protonated Hoogsteen triple C12(B)+ . G37(C) - C8(C) must form.",
+      "evidence": "[EXPERIMENT] Brown et al. 2016 PNAS 113:14013 competitor panel: Mut3/Mut4 replace this triple with an isosteric U.A-U, PRESERVING triple-helicity, and abolish METTL16 binding, while junction mutants Mut5-8 still compete at 68-90%. Corroborated by pseudouridine / m1-pseudouridine, which THERMALLY STABILISE the triplex yet weaken binding ~99x and >20x - so the loss is direct chemical readout of the major-groove face, not destabilisation. [MEASURED] geometry validated on 4PLX: C12:N3-G37:N7 = 2.74 A, C12:N4-G37:O6 = 2.92 A.",
+      "check": {
+        "type": "atom_pairs",
+        "pairs": [
+          [
+            "B",
+            12,
+            "N3",
+            "C",
+            37,
+            "N7"
+          ],
+          [
+            "B",
+            12,
+            "N4",
+            "C",
+            37,
+            "O6"
+          ],
+          [
+            "C",
+            8,
+            "N3",
+            "C",
+            37,
+            "N1"
+          ],
+          [
+            "C",
+            8,
+            "N4",
+            "C",
+            37,
+            "O6"
+          ]
+        ],
+        "max_distance": 3.5,
+        "require": "all"
+      },
+      "min_models": 5,
+      "comment": "\ud83d\udea8 The TRANSPOSED pairing N3-O6 / N4-N7 measures 4.01 / 3.72 A on this same crystal and has been shipped in a first-pass detector before. The pairing above is the validated one. NOTE this atom-pair check is NECESSARY BUT NOT SUFFICIENT - selection additionally requires DSSR to call the pair, because a model coplanar with the adjacent C.G7-C.C38 doublet can satisfy distances alone.  \ud83d\udea8 2026-08-01: the C.C8-C.G37 WATSON-CRICK pairs were ADDED after external review. The check named three bases and tested two, so it was structurally blind to a torn WC layer: it certified a model 'ok' at 3.19/3.22 A Hoogsteen while that model's WC pair sat at 5.48 A and DSSR reported no multiplet at all."
+    },
+    {
+      "id": "cgc_triple_dssr_annotated",
+      "requirement": "DSSR must ANNOTATE the identity element: a Hoogsteen-class B.C12 / C.G37 pair, NO pair to the impostor C.C38 one layer away, and a multiplet containing all three of B.C12 + C.C8 + C.G37 (i.e. the triple must exist, not just one layer).",
+      "evidence": "[EXPERIMENT] Same Brown 2016 Mut3/Mut4 basis as cgc_triple_forms. [METHOD, 2026-08-01] This requirement exists because an output audit must not measure a quantity a restraint was told to satisfy: our relax restrains exactly the atom pairs cgc_triple_forms checks, so post-relax that check passed 58/58 relaxed candidates while the selection gate it backstops passed 10/58 - it separated relaxed from unrelaxed, not correct from incorrect. DSSR's annotation is categorical and no restraint enforces it, so it keeps discriminating power after minimisation. [MEASURED] On 4PLX: LW cWH, name ~Hoogsteen, no C38 pair, multiplet present.",
+      "check": {
+        "type": "dssr_pair",
+        "nt1": [
+          "B",
+          12
+        ],
+        "nt2": [
+          "C",
+          37
+        ],
+        "lw_contains": "H",
+        "forbid_partners": [
+          [
+            "C",
+            38
+          ]
+        ],
+        "require_multiplet": [
+          [
+            "B",
+            12
+          ],
+          [
+            "C",
+            8
+          ],
+          [
+            "C",
+            37
+          ]
+        ]
+      },
+      "min_models": 5,
+      "comment": "The authoritative test. scorer_spec itself calls DSSR authoritative; now the audit can express it."
+    },
+    {
+      "id": "protein_reads_cgc_site",
+      "requirement": "METTL16 must contact a BASE atom of the Hoogsteen readout face: the third strand B.U7-U16 (which carries the C+ at B.C12), or the adjacent reset doublet C.G7/C.C38.",
+      "evidence": "[EXPERIMENT] Brown 2016 PNAS Fig 1D-F: Mut3 (C+.G-C + reset doublet -> U.A-U + A-U) AND Mut4 (the four UPPER U.A-U triples -> four C+.G-C) BOTH preserve triple-helicity, change base chemistry, and abolish binding, while junction mutants Mut5-8 compete at 68-90%. Schievelbein 2024 JBC: Psi STABILISES the triplex ~+12 C and costs >99x affinity (m1Psi >23x, m6A ~8x) -- thermostability and affinity anti-correlated. Warda 2017 EMBO Rep Fig 4A,B UV-CRAC: crosslinks on the Hoogsteen strand (~B.U7,U9,U11,U13) and the A-tract, with chain C's Watson-Crick U strand CLEAN. [INFERENCE, strong] chemistry-specific loss with shape preserved => direct base-edge readout, so atom_scope is 'base', not 'any'.",
+      "check": {
+        "type": "partner_contact",
+        "residues": [
+          [
+            "B",
+            7
+          ],
+          [
+            "B",
+            8
+          ],
+          [
+            "B",
+            9
+          ],
+          [
+            "B",
+            10
+          ],
+          [
+            "B",
+            11
+          ],
+          [
+            "B",
+            12
+          ],
+          [
+            "B",
+            13
+          ],
+          [
+            "B",
+            14
+          ],
+          [
+            "B",
+            15
+          ],
+          [
+            "B",
+            16
+          ],
+          [
+            "C",
+            37
+          ],
+          [
+            "C",
+            8
+          ],
+          [
+            "C",
+            7
+          ],
+          [
+            "C",
+            38
+          ]
+        ],
+        "atom_scope": "base",
+        "max_distance": 4.0,
+        "min_residues": 1,
+        "partner_residues": [
+          [
+            "A",
+            313
+          ],
+          [
+            "A",
+            378
+          ],
+          [
+            "A",
+            379
+          ],
+          [
+            "A",
+            380
+          ],
+          [
+            "A",
+            381
+          ],
+          [
+            "A",
+            382
+          ],
+          [
+            "A",
+            383
+          ],
+          [
+            "A",
+            385
+          ],
+          [
+            "A",
+            386
+          ],
+          [
+            "A",
+            387
+          ],
+          [
+            "A",
+            390
+          ],
+          [
+            "A",
+            542
+          ],
+          [
+            "A",
+            545
+          ],
+          [
+            "A",
+            546
+          ],
+          [
+            "A",
+            549
+          ],
+          [
+            "A",
+            550
+          ],
+          [
+            "A",
+            552
+          ],
+          [
+            "A",
+            553
+          ],
+          [
+            "A",
+            557
+          ]
+        ]
+      },
+      "min_models": 4,
+      "comment": "min_models 4 of 5, not 5 of 5: the docking register is genuinely uncertain and the bundle must also spend a slot hedging it. Downgrading this to a flag is what let a non-binding complex ship before.  \ud83d\udea8 2026-08-01: `partner_residues` ADDED after external review. Without it the check was satisfied by ANY protein surface, and 3 of 5 shipped picks passed through ARG200 (in the MTD, which this spec's own fold_uncertainty_axes says cannot fit a ~20 A triplex) or LYS505 (inside the 411-508 IDR this spec says must not be modelled or pinned). The whitelist is the 18-residue consensus KA-1 face from analysis/ka1_face.md (spatial transfer from 9M86, both copies), plus K385 which sits inside the evidence-supported RRR 382-388. [EXP] Only Delta-RRR changes METTL16 RNA activity; W378A/H380A, K310A/R541A, R552A/R557A were all tested and show no loss - but on U6, never on MALAT1, so the whitelist is a structural prior, not a proven contact map."
+    }
+  ],
+  "fold_uncertainty_axes": [
+    "DOCKING SITE: which METTL16 surface engages the triplex. The MTD groove is shaped for single-stranded RNA (~37 x 18 A) and a ~20 A triplex does not fit it; in the pombe KA-1:RNA complex the RNA is closer to KA-1 than to the MTD. Derived face: RRR patch W378-R390 (disordered when apo, orders on binding) and VCR2 patch D542-R557.",
+    "DOCKING REGISTER: which face/end of the triplex the RRR patch reads - the C+.G-C centre, the reset doublet, or the blunt end. The three contact hypotheses h1/h2/h3 span this.",
+    "INTER-DOMAIN ARRANGEMENT: MTD and VCR/KA-1 come from unrelated crystals and AlphaFold's inter-domain PAE is near its maximum, so their mutual placement is unconstrained by any input.",
+    "IDR 411-508: 98 residues with no experimental structure and AFDB pLDDT ~34. Not modelled meaningfully by anything; must not be scored or pinned."
+  ],
+  "not_expected": [
+    "No flipped adenine in the NPPF catalytic pocket: METTL16 BINDS MALAT1 but does not methylate it, the RNA lacks the UACAGAGA consensus, and m6A on the third strand would chemically destroy the Hoogsteen bond that needs adenine N6.",
+    "No obligate SAM/SAH and no obligate site-specific Mg2+: the C+.G-C needs a PROTON, not a metal."
+  ]
+}

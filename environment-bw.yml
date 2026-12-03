@@ -1,0 +1,94 @@
+# Nucleo Blackwell environment (nucleo_bw): GPUs of compute capability 10 or above (B300, RTX PRO 6000).
+#
+# Install: mamba env create -f environment-bw.yml
+# Activate: mamba activate nucleo_bw, with a CUDA 13.0 toolkit and gcc 12 on PATH
+#   On B300 also: export TRITON_PTXAS_PATH=<CUDA 13.0>/bin/ptxas  (Triton's bundled ptxas lacks sm_103a)
+#
+# Same packages as environment.yml (nucleo) except the GPU stack: torch 2.11 for CUDA 13.0 (NVRTC that compiles for
+# sm_103; NCCL 2.28 with Blackwell code), Triton 3.6, cuEquivariance 0.13 (-cu13 ops; needs torch >= 2.11).
+# Use it only on Blackwell GPUs: on A100 / H100 / H200 a few predictions diverge from nucleo (TM -0.003); keep
+# nucleo there. Requires a driver for CUDA 13 (>= 580).
+#
+# Outside this env (install separately when needed): as in environment.yml.
+
+name: nucleo_bw
+channels:
+  - pytorch
+  - nvidia
+  - bioconda
+  - conda-forge
+
+dependencies:
+  # Base
+  - python=3.11
+  - pip
+
+  # Bioconda tools (no pip alternative)
+  # NOTE: TWO DIFFERENT VERSION STRINGS, BOTH CORRECT. The bioconda PACKAGE is
+  # 20241201; the BINARY it installs self-reports "Version 20241108".
+  # benchmark/scoring/tools.py asserts the BINARY string at import
+  # (USALIGN_VERSION = "20241108"). Do not "fix" either one to match the other:
+  # changing the pin here silently changes the scorer, and changing the assert
+  # there makes it stop guarding.
+  - usalign=20241201
+  # MMseqs2: the template search (scripts/templates/mmseqs_templates.py) and clustering scripts.
+  - mmseqs2=18.8cc5c
+
+  # All other dependencies via pip
+  - pip:
+    # PyTorch with CUDA 13.0
+    - torch==2.11.0
+    - torchvision==0.26.0
+    - torchaudio==2.11.0
+    - --extra-index-url https://download.pytorch.org/whl/cu130
+    - nvidia-ml-py
+
+    # Equivariant operations
+    - cuequivariance==0.13.0
+    - cuequivariance-torch==0.13.0
+    - cuequivariance-ops-cu13==0.13.0
+    - cuequivariance-ops-torch-cu13==0.13.0
+
+    # Tensor operations
+    - einops==0.8.1
+    - opt-einsum==3.4.0
+
+    # Core dependencies
+    - scipy==1.16.1
+    - ml_collections==1.1.0
+    - tqdm==4.67.1
+    - pandas==2.3.1
+    - PyYAML==6.0.2
+    - matplotlib==3.10.5
+    - rdkit==2025.9.3
+    - biopython==1.85
+    - biotite==1.4.0
+    - gemmi==0.6.7
+    - pdbeccdutils==1.0.0
+    - scikit-learn==1.7.1
+    - deepspeed==0.17.5
+    - pydantic>=2.0.0
+    - triton==3.6.0
+    - optree==0.17.0
+    - protobuf==6.31.1
+    - wandb==0.21.1
+    - numpy==1.26.4
+
+    # OpenMM (relaxation; runner/postprocess.py, runner/_postprocess_openmm_worker.py).
+    # Pip wheel keeps numpy 1.x intact; the conda-forge build pulls numpy 2.x as a
+    # transitive dep that shadows pip's numpy 1.26.4: avoid that path.
+    - OpenMM==8.5.1
+
+    # Additional utilities
+    - python-dotenv
+    - h5py
+    - pytest==8.3.5
+
+    # Data formats
+    - pyarrow==22.0.0
+
+    # PDB parsing (for templates)
+    - cpdb-protein==0.2.1
+
+    # RibonanzaNet-SS (scripts/conditioning/rnet_pk.py -> tools/rnet-inference/src/rnet_2d.py) imports arnie
+    - arnie==0.2.7

@@ -1,0 +1,175 @@
+[
+  {
+    "name": "R2453_regA_cap16",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGGCCAUGGGAUGGGGUCUGGG",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "atom_template_cif": [
+        {
+          "cif": "7Q6L_core_cap16_nog16_s0_full_all.cif",
+          "mappings": [
+            {
+              "template_chain": "A",
+              "template_res": 1,
+              "query_chain": "A",
+              "query_res": 1
+            },
+            {
+              "template_chain": "A",
+              "template_res": 2,
+              "query_chain": "A",
+              "query_res": 2
+            },
+            {
+              "template_chain": "A",
+              "template_res": 3,
+              "query_chain": "A",
+              "query_res": 3
+            },
+            {
+              "template_chain": "A",
+              "template_res": 9,
+              "query_chain": "A",
+              "query_res": 8
+            },
+            {
+              "template_chain": "A",
+              "template_res": 10,
+              "query_chain": "A",
+              "query_res": 9
+            },
+            {
+              "template_chain": "A",
+              "template_res": 11,
+              "query_chain": "A",
+              "query_res": 10
+            },
+            {
+              "template_chain": "A",
+              "template_res": 13,
+              "query_chain": "A",
+              "query_res": 13
+            },
+            {
+              "template_chain": "A",
+              "template_res": 14,
+              "query_chain": "A",
+              "query_res": 14
+            },
+            {
+              "template_chain": "A",
+              "template_res": 15,
+              "query_chain": "A",
+              "query_res": 15
+            },
+            {
+              "template_chain": "A",
+              "template_res": 20,
+              "query_chain": "A",
+              "query_res": 20
+            },
+            {
+              "template_chain": "A",
+              "template_res": 21,
+              "query_chain": "A",
+              "query_res": 21
+            },
+            {
+              "template_chain": "A",
+              "template_res": 22,
+              "query_chain": "A",
+              "query_res": 22
+            }
+          ]
+        },
+        {
+          "cif": "7Q48_core_cap16_nog16_s0_full_all.cif",
+          "mappings": [
+            {
+              "template_chain": "A",
+              "template_res": 1,
+              "query_chain": "A",
+              "query_res": 1
+            },
+            {
+              "template_chain": "A",
+              "template_res": 2,
+              "query_chain": "A",
+              "query_res": 2
+            },
+            {
+              "template_chain": "A",
+              "template_res": 3,
+              "query_chain": "A",
+              "query_res": 3
+            },
+            {
+              "template_chain": "A",
+              "template_res": 9,
+              "query_chain": "A",
+              "query_res": 8
+            },
+            {
+              "template_chain": "A",
+              "template_res": 10,
+              "query_chain": "A",
+              "query_res": 9
+            },
+            {
+              "template_chain": "A",
+              "template_res": 11,
+              "query_chain": "A",
+              "query_res": 10
+            },
+            {
+              "template_chain": "A",
+              "template_res": 13,
+              "query_chain": "A",
+              "query_res": 13
+            },
+            {
+              "template_chain": "A",
+              "template_res": 14,
+              "query_chain": "A",
+              "query_res": 14
+            },
+            {
+              "template_chain": "A",
+              "template_res": 15,
+              "query_chain": "A",
+              "query_res": 15
+            },
+            {
+              "template_chain": "A",
+              "template_res": 20,
+              "query_chain": "A",
+              "query_res": 20
+            },
+            {
+              "template_chain": "A",
+              "template_res": 21,
+              "query_chain": "A",
+              "query_res": 21
+            },
+            {
+              "template_chain": "A",
+              "template_res": 22,
+              "query_chain": "A",
+              "query_res": 22
+            }
+          ]
+        }
+      ],
+      "atom_template_residue_offset": {},
+      "template_csv_files": {
+        "A": "../templates/R2453_regA.templates.csv"
+      }
+    }
+  }
+]

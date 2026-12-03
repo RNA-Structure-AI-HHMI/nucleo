@@ -1,0 +1,7 @@
+.git
+_build
+output
+wandb
+**/__pycache__
+release_data/checkpoints/**/*.pt
+release_data/ccd_cache

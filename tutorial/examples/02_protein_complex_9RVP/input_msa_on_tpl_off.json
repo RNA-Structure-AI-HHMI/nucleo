@@ -1,0 +1,20 @@
+[
+  {
+    "name": "9RVP",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "GSHMNPASLYRIDLFITFTDELITFDYKVHGRPVLTFRIPGFGLTPAGRMLVCMGEKPAHSPFTSSKSLYHVIFTSTCNSFSFTIYKGRYRSWKKPIHDELVDRGYTTFREFFKAVRGYHADYYKQRLIHDVEMNPG",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "CAAGGUGCGGUGCUAACUAAAUCCCUAGCACCCC",
+          "count": 1,
+          "unpairedMsaPath": "tutorial/examples/02_protein_complex_9RVP/msa_B.a3m"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "R2390",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGUGGGUUCUUCCUCGCCACGGUAAAAACAAGGA",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_NMN",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "contact_pairs": [
+        [
+          7,
+          34
+        ],
+        [
+          8,
+          33
+        ],
+        [
+          9,
+          32
+        ],
+        [
+          10,
+          31
+        ],
+        [
+          11,
+          30
+        ]
+      ]
+    }
+  }
+]

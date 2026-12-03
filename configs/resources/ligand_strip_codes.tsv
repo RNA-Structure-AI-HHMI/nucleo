@@ -1,0 +1,922 @@
+code	class	action	name	source	reason	review	added
+ABA	af3_exclusion_biological_keep	keep	ALPHA-AMINOBUTYRIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+CLR	af3_exclusion_biological_keep	keep	CHOLESTEROL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION, biological in RNA/RNP entries	no	20261002
+CMO	af3_exclusion_biological_keep	keep	CARBON MONOXIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+CPT	af3_exclusion_biological_keep	keep	Cisplatin	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION, biological in RNA/RNP entries	no	20261002
+GSH	af3_exclusion_biological_keep	keep	Glutathione	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+GTT	af3_exclusion_biological_keep	keep	GLUTATHIONE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+IHP	af3_exclusion_biological_keep	keep	INOSITOL HEXAKISPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION, biological in RNA/RNP entries	no	20261002
+IHS	af3_exclusion_biological_keep	keep	D-MYO-INOSITOL-HEXASULPHATE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+MSE	af3_exclusion_biological_keep	keep	SELENOMETHIONINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+MYR	af3_exclusion_biological_keep	keep	MYRISTIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+OLA	af3_exclusion_biological_keep	keep	OLEIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+OLC	af3_exclusion_biological_keep	keep	(2R)-2,3-dihydroxypropyl (9Z)-octadec-9-enoate	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+PEP	af3_exclusion_biological_keep	keep	PHOSPHOENOLPYRUVATE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+PLM	af3_exclusion_biological_keep	keep	PALMITIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+POP	af3_exclusion_biological_keep	keep	PYROPHOSPHATE 2-	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION, biological in RNA/RNP entries	no	20261002
+SAR	af3_exclusion_biological_keep	keep	SARCOSINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+SEP	af3_exclusion_biological_keep	keep	PHOSPHOSERINE	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION, biological in RNA/RNP entries	no	20261002
+STE	af3_exclusion_biological_keep	keep	STEARIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+STU	af3_exclusion_biological_keep	keep	STAUROSPORINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+TPO	af3_exclusion_biological_keep	keep	PHOSPHOTHREONINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION, biological keep-list	no	20261002
+0EC	biological	keep	6,7-dimethoxy-2-(piperazin-1-yl)quinazolin-4-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+13T	biological	keep	13-DEOXYTEDANOLIDE	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+141	biological	keep	Oxypurinol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1F2	biological	keep	(3aS,4R,7R,8S,9S,10R,11R,13R,15R,15aR)-4-ethyl-11-methoxy-3a,7,9,11,13,15-hexamethyl-2,6,14-trioxo-10-{[3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranosyl]oxy}tetradecahydro-2H-oxacyclotetradecino[4,3-d][1,3]oxazol-8-yl (2R)-2-(pyridin-3-yl)pyrrolidine-1-carboxylate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1F3	biological	keep	(3aS,4R,7R,8S,9S,10R,11R,13R,15R,15aR)-4-ethyl-11-methoxy-3a,7,9,11,13,15-hexamethyl-2,6,14-trioxo-10-{[3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranosyl]oxy}tetradecahydro-2H-oxacyclotetradecino[4,3-d][1,3]oxazol-8-yl (2R)-2-[4-(acetylamino)phenyl]-2,3-dihydro-1H-pyrrole-1-carboxylate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1F4	biological	keep	(3aS,4R,7R,8S,9S,10R,11R,13R,15S,15aR)-4-ethyl-11-methoxy-3a,7,9,11,13,15-hexamethyl-2,6,14-trioxo-10-{[3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranosyl]oxy}tetradecahydro-2H-oxacyclotetradecino[4,3-d][1,3]oxazol-8-yl (2R)-4,4-dimethyl-2-(pyridin-3-yl)pyrrolidine-1-carboxylate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1GC	biological	keep	2'-deoxy-5'-O-[(R)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]methyl}phosphoryl]guanosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1RP	biological	keep	6-fluoro-3-oxo-4-(5-O-phosphono-beta-D-ribofuranosyl)-3,4-dihydropyrazine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+1TU	biological	keep	4-(3,5-difluoro-4-hydroxybenzyl)-1,2-dimethyl-1H-imidazol-5-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+218	biological	keep	1-[(4-AMINO-2-METHYLPYRIMIDIN-5-YL)METHYL]-3-(2-HYDROXYETHYL)-2-METHYLPYRIDINIUM	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+25L	biological	keep	[[(2R,3R,4R,5R)-5-(6-aminopurin-9-yl)-4-[[(2R,3R,4R,5R)-5-(6-aminopurin-9-yl)-4-[[(2R,3S,4R,5R)-5-(6-aminopurin-9-yl)-3,4-dihydroxy-oxolan-2-yl]methoxy-hydroxy-phosphoryl]oxy-3-hydroxy-oxolan-2-yl]methoxy-hydroxy-phosphoryl]oxy-3-hydroxy-oxolan-2-yl]methoxy-hydroxy-phosphoryl] phosphono hydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+29G	biological	keep	pyrimido[4,5-d]pyrimidine-2,4-diamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+29H	biological	keep	2-aminopyrimido[4,5-d]pyrimidin-4(3H)-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2AD	biological	keep	2'-AMINO-2'-DEOXYADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2AE	biological	keep	2-AMINO-BENZAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2AQ	biological	keep	QUINOLIN-2-AMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2BA	biological	keep	]tetraoxadiphosphacyclododecine-3,5,10,12-tetrol 5,12-dioxide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2BP	biological	keep	9H-purin-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2KH	biological	keep	5'-O-[(S)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]amino}phosphoryl]uridine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2QB	biological	keep	5-(azidomethyl)-2-methylpyrimidin-4-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2QC	biological	keep	1-[4-(1,2,3-thiadiazol-4-yl)phenyl]methanamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2TB	biological	keep	1,3-DIAMINO-4,5,6-TRIHYDROXY-CYCLOHEXANE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2TM	biological	keep	5'-O-[(S)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]methyl}phosphoryl]cytidine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2YR	biological	keep	2'-deoxy-N-(2-sulfanylethyl)cytidine 5'-(dihydrogen phosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2ZY	biological	keep	(5Z)-5-(3,5-difluoro-4-hydroxybenzylidene)-2-methyl-3-(2,2,2-trifluoroethyl)-3,5-dihydro-4H-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+2ZZ	biological	keep	(5Z)-5-(3-bromobenzylidene)-2,3-dimethyl-3,5-dihydro-4H-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+34G	biological	keep	emetine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+365	biological	keep	[(1S,5R,6R,7'S,8R)-7'-(aminomethyl)-6-(6-aminopurin-9-yl)-2'-(3-oxidanylpropoxy)spiro[2,4,7-trioxa-3-boranuidabicyclo[3.3.0]octane-3,9'-8-oxa-9-boranuidabicyclo[4.3.0]nona-1(6),2,4-triene]-8-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+38E	biological	keep	(5Z)-5-(3,5-difluoro-4-hydroxybenzylidene)-2,3-dimethyl-3,5-dihydro-4H-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3AB	biological	keep	3-aminobenzamide	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3AD	biological	keep	3'-DEOXYADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3AT	biological	keep	3'-DEOXYADENOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3AW	biological	keep	6-METHYL-1,3,5-TRIAZINE-2,4-DIAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3AY	biological	keep	PYRIMIDINE-2,4,6-TRIAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3H3	biological	keep	4-{(2R,5S,6E)-2-hydroxy-5-methyl-7-[(2R,3S,4E,6Z,10E)-3-methyl-12-oxooxacyclododeca-4,6,10-trien-2-yl]-4-oxooct-6-en-1-yl}piperidine-2,6-dione	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3HE	biological	keep	4-{(2R)-2-[(1S,3S,5S)-3,5-dimethyl-2-oxocyclohexyl]-2-hydroxyethyl}piperidine-2,6-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3J2	biological	keep	Nagilactone C	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3J6	biological	keep	(3beta,7alpha)-3,7,15-trihydroxy-12,13-epoxytrichothec-9-en-8-one	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3K5	biological	keep	3-O-acetyl-2-O-(3-O-acetyl-6-deoxy-beta-D-glucopyranosyl)-6-deoxy-1-O-{[(2R,2'S,3a'R,4''S,5''R,6'S,7a'S)-5''-methyl-4''-{[(2E)-3-phenylprop-2-enoyl]oxy}decahydrodispiro[oxirane-2,3'-[1]benzofuran-2',2''-pyran]-6'-yl]carbonyl}-beta-D-glucopyranose	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3K8	biological	keep	(14aR)-2,3,6-trimethoxy-11,12,13,14,14a,15-hexahydro-9H-dibenzo[f,h]pyrido[1,2-b]isoquinoline	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3KF	biological	keep	(2S,3R,4S,4aR)-2,3,4,7-tetrahydroxy-3,4,4a,5-tetrahydro[1,3]dioxolo[4,5-j]phenanthridin-6(2H)-one	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3L2	biological	keep	(4S,5R,10E,12Z,16R,16aS,17S,18R,19aR,23aR)-4-hydroxy-5,16a,21-trimethyl-4,5,6,7,16,16a,22,23-octahydro-3H,18H,19aH-spiro[16,18-methano[1,6,12]trioxacyclooctadecino[3,4-d]chromene-17,2'-oxirane]-3,9,14-trione	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+3LK	biological	keep	BC-3205	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3QB	biological	keep	LINCOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+3TS	biological	keep	(2S,3S,4R,5R,6R)-2-(aminomethyl)-5-azanyl-6-[(2R,3S,4R,5S)-5-[(1R,2R,3S,5R,6S)-3,5-bis(azanyl)-2-[(2S,3R,4R,5S,6R)-3-azanyl-5-[(4-chlorophenyl)methoxy]-6-(hydroxymethyl)-4-oxidanyl-oxan-2-yl]oxy-6-oxidanyl-cyclohexyl]oxy-2-(hydroxymethyl)-4-oxidanyl-oxolan-3-yl]oxy-oxane-3,4-diol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+42B	biological	keep	4-AMINO-2-HYDROXYBUTANOIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+4AC	biological	keep	N(4)-ACETYLCYTIDINE-5'-MONOPHOSPHATE	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+4BW	biological	keep	2-amino-9-[(2R,3R,3aS,5R,7aR,9R,10R,10aS,12R,14aR)-9-(6-amino-9H-purin-9-yl)-3,5,10,12-tetrahydroxy-5,12-dioxidooctahydro-2H,7H-difuro[3,2-d:3',2'-j][1,3,7,9,2,8]tetraoxadiphosphacyclododecin-2-yl]-1,9-dihydro-6H-purin-6-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+4PQ	biological	keep	5-hydroxy-L-tryptophan	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+51B	biological	keep	(6M)-2-[(3S)-1-{[2-(methylamino)pyrimidin-5-yl]methyl}piperidin-3-yl]-6-(thiophen-2-yl)pyrimidin-4-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+53D	biological	keep	1-cyclopropyl-N-[3-(dimethylamino)propyl]-7-(4-ethylpiperazin-1-yl)-6-fluoranyl-4-oxidanylidene-quinoline-3-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5AC	biological	keep	5-amino-1H-imidazole-4-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5AD	biological	keep	5'-DEOXYADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5AZ	biological	keep	6-amino-1,3,5-triazin-2(1H)-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5CR	biological	keep	N-acetyl-L-phenylalanine	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+5GP	biological	keep	GUANOSINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5GS	biological	keep	2'-C-methyluridine 5'-(trihydrogen diphosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+5I0	biological	keep	[(2~{S},3~{S},4~{S},5~{R},6~{S})-2-[(2~{R},3~{R},4~{R},5~{S})-2-[(1~{R},2~{S},3~{R},4~{R},5~{S},6~{R})-2,4-bis[[azaniumylidene(azanyl)methyl]amino]-3,5,6-tris(oxidanyl)cyclohexyl]oxy-4-[bis(oxidanyl)methyl]-5-methyl-4-oxidanyl-oxolan-3-yl]oxy-6-(hydroxymethyl)-4,5-bis(oxidanyl)oxan-3-yl]-methyl-azanium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+62B	biological	keep	Lefamulin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6AP	biological	keep	9H-PURINE-2,6-DIAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6EK	biological	keep	(2S,3S)-2-{[(2S)-3-(2-amino-1H-imidazol-5-yl)-2-{[(2S,4S)-5-(carbamoyloxy)-4-hydroxy-2-({[(2S,3S)-3-hydroxypiperidin-2-yl]carbonyl}amino)pentanoyl]amino}propanoyl]amino}-3-(2-chloro-1H-imidazol-5-yl)-3-hydroxypropanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6EM	biological	keep	(2S)-1-amino-N,N,N-trimethyl-1-oxobutan-2-aminium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6GO	biological	keep	6-O-methylguanine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6GS	biological	keep	2'-deoxy-2'-fluoro-2'-methyluridine 5'-(trihydrogen diphosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6GU	biological	keep	6-chloroguanine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6HS	biological	keep	(1S,2S,3R,4S,6R)-4,6-diamino-3-{[(2S,3R)-3-amino-6-(hydroxymethyl)-3,4-dihydro-2H-pyran-2-yl]oxy}-2-hydroxycyclohexyl 3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6IF	biological	keep	methyl 7-chloro-6,7,8-trideoxy-6-{[(4S,5aS,8S,8aR)-4-(2-methylpropyl)octahydro-2H-oxepino[2,3-c]pyrrole-8-carbonyl]amino}-1-thio-L-threo-alpha-D-galacto-octopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+6NO	biological	keep	Avilamycin	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+6O1	biological	keep	Evernimicin	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+6YG	biological	keep	(6P)-2-{(3S)-1-[(2-methoxypyrimidin-5-yl)methyl]piperidin-3-yl}-6-(thiophen-2-yl)pyrimidin-4-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+747	biological	keep	(5Z)-5-[(3,5-difluoro-4-hydroxyphenyl)methylidene]-2-[(E)-(hydroxyimino)methyl]-3-methyl-3,5-dihydro-4H-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+74G	biological	keep	4-{[(2S)-3-{2,16-dioxo-20-[(3aS,4S,6aR)-2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl]-6,9,12-trioxa-3,15-diazaicosan-1-yl}-2,3-dihydro-1,3-benzothiazol-2-yl]methyl}-1-methylquinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+773	biological	keep	CETHROMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+7AL	biological	keep	Chlorolissoclimide	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+7DG	biological	keep	7-DEAZAGUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+7MB	biological	keep	Agelastatin A	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+7PD	biological	keep	2-aminopteridine-4,7(3H,8H)-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+7RZ	biological	keep	[(1R,3'S,5S,6R,8R)-3'-(aminomethyl)-8-(6-aminopurin-9-yl)-4'-bromanyl-7'-[3-[methyl-(phenylmethyl)amino]propoxy]spiro[2,4,7-trioxa-3$l^{4}-borabicyclo[3.3.0]octane-3,1'-3H-2,1$l^{4}-benzoxaborole]-6-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+80P	biological	keep	(4S,4aS,5aR,12aS)-4-(diethylamino)-3,10,12,12a-tetrahydroxy-1,11-dioxo-8-[(2S)-pyrrolidin-2-yl]-7-(trifluoromethyl)-1,4,4a,5,5a,6,11,12a-octahydrotetracene-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+84D	biological	keep	Dibekacin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+84G	biological	keep	Arbekacin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+84T	biological	keep	[(2S,4S,5R)-5-(6-aminopurin-9-yl)-4-oxidanyl-oxolan-2-yl]methoxy-N-[(2S,3R)-4-methyl-2,3-bis(oxidanyl)pentanoyl]phosphonamidic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+8AN	biological	keep	3'-amino-3'-deoxyadenosine 5'-(dihydrogen phosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+8B4	biological	keep	(1S)-1-(4-aminoimidazo[2,1-f][1,2,4]triazin-7-yl)-1,4-anhydro-2-deoxy-2-fluoro-5-O-[(S)-hydroxy(phosphonooxy)phosphoryl]-2-methyl-D-ribitol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+8OS	biological	keep	5'-O-[(S)-hydroxy(4-methyl-1H-imidazol-5-yl)phosphoryl]guanosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+8UZ	biological	keep	TC007	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+917	biological	keep	N-({(5S)-2-oxo-3-[4-(1,3-thiazol-5-yl)phenyl]-1,3-oxazolidin-5-yl}methyl)acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+91N	biological	keep	[(2~{R},3~{S},5~{R})-3-oxidanyl-5-(7-thiophen-2-ylimidazo[4,5-b]pyridin-3-yl)oxolan-2-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+95H	biological	keep	l]-4-nitro-benzamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+96T	biological	keep	3-[(2~{Z})-2-[(~{E})-3-[3,3-dimethyl-1-(3-oxidanylpropyl)indol-1-ium-2-yl]prop-2-enylidene]-3,3-dimethyl-indol-1-yl]propan-1-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+97C	biological	keep	2-{[(4R)-4-hydroxyhexyl]oxy}ethyl pentanoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9B0	biological	keep	[(2~{S},3~{S},4~{E},6~{S},7~{R},10~{R})-3,7-dimethyl-2-[(2~{E},4~{E},6~{R})-6-methyl-6-oxidanyl-7-[(2~{R},3~{R})-3-[(2~{R},3~{S})-3-oxidanylpentan-2-yl]oxiran-2-yl]hepta-2,4-dien-2-yl]-7,10-bis(oxidanyl)-12-oxidanylidene-1-oxacyclododec-4-en-6-yl] 4-cycloheptylpiperazine-1-carboxylate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9DG	biological	keep	9-DEAZAGUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9QC	biological	keep	5-azanyl-3,6-dihydro-[1,2,3]triazolo[4,5-d]pyrimidin-7-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9VA	biological	keep	3-[(2S,5S)-5-(hydroxymethyl)-6-oxo-1,2,5,6-tetrahydropyrazin-2-yl]propanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9VD	biological	keep	(2S,3S)-2-amino-3-hydroxybutanal	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+9YN	biological	keep	(2~{S})-~{N}-[(2~{R},3~{R},4~{S},5~{R})-2-(6-aminopurin-9-yl)-5-(hydroxymethyl)-4-oxidanyl-oxolan-3-yl]-2-azanyl-4-methyl-pentanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1A1F	biological	keep	(4S,5aS,8S,8aR)-4-(2-methylpropyl)-N-[(1S,5Z,7R,8R,9R,10R,11S,12R)-10,11,12-trihydroxy-7-methyl-2,13-dioxabicyclo[7.3.1]tridec-5-en-8-yl]octahydro-2H-oxepino[2,3-c]pyrrole-8-carboxamide (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1A1J	biological	keep	(4S,5aS,8S,8aR)-4-(2-methylpropyl)-N-[(1R,2R,3R,4Z,9R,10R,11R,12R)-10,11,12-trihydroxy-3-methyl-13-oxabicyclo[7.3.1]tridec-4-en-2-yl]octahydro-2H-oxepino[2,3-c]pyrrole-8-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1A1K	biological	keep	(4S,5aS,8S,8aR)-4-(2-methylpropyl)-N-[(1R,5Z,7R,8R,9R,10R,11S,12R)-10,11,12-trihydroxy-7-methyl-13-oxa-2-selenabicyclo[7.3.1]tridec-5-en-8-yl]octahydro-2H-oxepino[2,3-c]pyrrole-8-carboxamide (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1A1L	biological	keep	(4S,5aS,8S,8aR)-N-[(1R,4R,6Z,8R,9R,10R,11R,12S,13R)-4-fluoro-11,12,13-trihydroxy-8-methyl-14-oxa-2-thiabicyclo[8.3.1]tetradec-6-en-9-yl]-4-(2-methylpropyl)octahydro-2H-oxepino[2,3-c]pyrrole-8-carboxamide (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1ACD	biological	keep	1-{2-deoxy-5-O-[(R)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]methyl}phosphoryl]-beta-D-threo-pentofuranosyl}-5-methylpyrimidine-2,4(1H,3H)-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AD3	biological	keep	(1M)-5-amino-1-(1,8-naphthyridin-3-yl)-1H-imidazole-4-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AE0	biological	keep	1-cyclopropyl-7-{7-[({[(3aR,4R,7R,8S,9S,10R,11R,13R,14E,15S,15aR)-10-{[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy}-4-ethyl-11-methoxy-14-(methoxyimino)-3a,7,9,11,13,15-hexamethyl-2,6-dioxododecahydro-2H,4H-[1,3]dioxolo[4,5-c]oxacyclotetradecin-8-yl]oxy}carbonyl)amino]hept-1-yn-1-yl}-4-oxo-1,4-dihydroquinoline-3-carboxylic acid (non-preferred name)	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1AE1	biological	keep	1-cyclopropyl-7-(4-{4-[({[(3aR,4R,7R,8S,9S,10R,11R,13R,14E,15S,15aR)-10-{[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy}-4-ethyl-11-methoxy-14-(methoxyimino)-3a,7,9,11,13,15-hexamethyl-2,6-dioxododecahydro-2H,4H-[1,3]dioxolo[4,5-c]oxacyclotetradecin-8-yl]oxy}carbonyl)amino]butyl}piperazin-1-yl)-6-fluoro-4-oxo-1,4-dihydroquinoline-3-carboxylic acid (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AEC	biological	keep	3-[2-({[(6P)-2-fluoro-6-(1H-pyrazol-1-yl)phenyl]methyl}amino)-2-oxoethyl]-2-[(E)-(1-methylquinolin-4(1H)-ylidene)methyl]-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AED	biological	keep	3-[2-(benzylamino)-2-oxoethyl]-2-[(E)-(1-methylquinolin-4(1H)-ylidene)methyl]-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AEE	biological	keep	2-[(E)-(1-methylquinolin-4(1H)-ylidene)methyl]-3-[2-oxo-2-({[(2P)-2-(1H-pyrazol-1-yl)phenyl]methyl}amino)ethyl]-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AEF	biological	keep	3-(2-{[(2-fluorophenyl)methyl]amino}-2-oxoethyl)-2-[(E)-(1-methylquinolin-4(1H)-ylidene)methyl]-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AEZ	biological	keep	1-cyclopropyl-7-[(4-{[3-({(3aR,4R,7R,8S,9S,10R,11R,13R,14E,15S,15aR)-10-{[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy}-4-ethyl-11-methoxy-3a,7,9,11,13,15-hexamethyl-14-[({3-[5-(methylcarbamoyl)pyridin-3-yl]prop-2-yn-1-yl}oxy)imino]-2,6-dioxododecahydro-2H,4H-[1,3]dioxolo[4,5-c]oxacyclotetradecin-8-yl}oxy)-3-oxopropyl]amino}butyl)amino]-6-fluoro-4-oxo-1,4-dihydroquinoline-3-carboxylic acid (non-preferred name)	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1AIX	biological	keep	13-(2-{[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]amino}-2-oxoethyl)-9,10-dimethoxy-5,6-dihydro-2H-[1,3]dioxolo[4,5-g]isoquinolino[3,2-a]isoquinolin-7-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AZL	biological	keep	4-[1-(2-aminoethyl)-4,5-dihydro-1H-imidazol-2-yl]-N-[4-(4,5-dihydro-1H-imidazol-2-yl)phenyl]benzamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1AZM	biological	keep	4-carbamimidamidophenyl 4-carbamimidamidobenzoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1B70	biological	keep	(2R)-6-[(tert-butoxycarbonyl)amino]-2-(hydroxymethyl)hexanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1B71	biological	keep	(2S)-6-[(tert-butoxycarbonyl)amino]-2-(hydroxymethyl)hexanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BA3	biological	keep	N-(2-anilinoethyl)methanesulfonamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BC9	biological	keep	3-[3-(dimethylamino)-6-(dimethyl-$l^{4}-azanylidene)xanthen-9-yl]-4-(dimethylsulfamoylcarbamoyl)benzoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BCA	biological	keep	(5S)-7-benzyl-1,3,7-triazaspiro[4.4]nonane-2,4-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BCB	biological	keep	ethyl (2R)-2-(3-oxo-2,3-dihydro-4H-1,4-benzoxazin-4-yl)propanoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BNU	biological	keep	N~4~-(2-aminoethyl)-N~4~-methylpyrimidine-2,4-diamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1C7K	biological	keep	(3R,4R,5E,11E,14R,16R,23R,26aR)-16-fluoro-14-hydroxy-12-methyl-3-(propan-2-yl)-4-{5-[4-(pyridin-4-yl)-1H-1,2,3-triazol-1-yl]pentyl}-3,4,8,9,10,13,14,15,16,17,24,25,26,26a-tetradecahydro-1H,7H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosine-1,7,22-trione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1C9N	biological	keep	AZI-BB2	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CQ5	biological	keep	(3aS,4R,5S,6S,8R,9R,9aR,10R)-5-hydroxy-4,6,9,10-tetramethyl-1-oxo-6-[2-(4-phenyl-1H-1,2,3-triazol-1-yl)ethyl]decahydro-3a,9-propanocyclopenta[8]annulen-8-yl {[2-(diethylamino)ethyl]sulfanyl}acetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CQ7	biological	keep	(3aS,4R,5S,6S,8R,9R,9aR,10R)-5-hydroxy-4,6,9,10-tetramethyl-1-oxo-6-[2-(4-phenyl-1H-1,2,3-triazol-1-yl)ethyl]decahydro-3a,9-propanocyclopenta[8]annulen-8-yl hydroxyacetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CQ8	biological	keep	(3aS,4R,5S,6S,8R,9R,9aR,10R)-6-{2-[4-([1,1'-biphenyl]-4-yl)-1H-1,2,3-triazol-1-yl]ethyl}-5-hydroxy-4,6,9,10-tetramethyl-1-oxodecahydro-3a,9-propanocyclopenta[8]annulen-8-yl hydroxyacetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CQ9	biological	keep	(3aS,4R,5S,6R,8R,9R,9aR,10R)-6-ethyl-5-hydroxy-4,6,9,10-tetramethyl-1-oxodecahydro-3a,9-propanocyclopenta[8]annulen-8-yl hydroxyacetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CRD	biological	keep	(3aS,4R,5S,6S,8R,9R,9aR,10R)-6-(2-{4-[(benzyloxy)methyl]-1H-1,2,3-triazol-1-yl}ethyl)-5-hydroxy-4,6,9,10-tetramethyl-1-oxodecahydro-3a,9-propanocyclopenta[8]annulen-8-yl {[2-(diethylamino)ethyl]sulfanyl}acetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1CRE	biological	keep	(3aS,4R,5S,6S,8R,9R,9aR,10R)-6-(2-{4-[(benzyloxy)methyl]-1H-1,2,3-triazol-1-yl}ethyl)-5-hydroxy-4,6,9,10-tetramethyl-1-oxodecahydro-3a,9-propanocyclopenta[8]annulen-8-yl hydroxyacetate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1D6G	biological	keep	7-[4-[3-[[(1~{S},2~{R},5~{R},6~{S},7~{S},8~{R},9~{R},11~{R},13~{R},14~{R})-8-[(2~{S},3~{R},4~{S},6~{R})-4-(dimethylamino)-6-methyl-3-oxidanyl-oxan-2-yl]oxy-2-ethyl-9-methoxy-1,5,7,9,11,13-hexamethyl-4,12,16-tris(oxidanylidene)-3,17-dioxa-15-azabicyclo[12.3.0]heptadecan-6-yl]oxycarbonylamino]propoxy]but-1-ynyl]-1-methyl-4-oxidanylidene-quinoline-3-carboxylic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1EA7	biological	keep	1-[4-[(2~{R})-3-[4-[(2~{S})-3-(4-ethanoylphenoxy)-2-oxidanyl-propyl]piperazin-1-yl]-2-oxidanyl-propoxy]phenyl]ethanone	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1EBI	biological	keep	(5Z)-3-(3H-benzimidazol-4-ylmethyl)-5-[[3,5-bis(fluoranyl)-4-oxidanyl-phenyl]methylidene]-2-[(E)-hydroxyiminomethyl]imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1EI4	biological	keep	[9-(2-carboxyphenyl)-6-(dimethylamino)xanthen-3-ylidene]-dimethyl-azanium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1EST	biological	keep	(5Z)-3-(3H-benzimidazol-4-ylmethyl)-5-[[3,5-bis(fluoranyl)-4-oxidanyl-phenyl]methylidene]-2-methyl-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1H4F	biological	keep	(2S)-2-[2-[4-[[(2R,3S,4S)-3-acetyloxy-4-oxidanyl-pyrrolidin-2-yl]methyl]phenoxy]ethanoylamino]-6-azanyl-hexanoic acid	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1I09	biological	keep	Clincelin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1IC4	biological	keep	(2S,3S)-2-[[(2S)-2-[[(2S,4S)-5-aminocarbonyloxy-4-oxidanyl-2-[[(2S,3R)-3-oxidanylpiperidin-2-yl]carbonylamino]pentanoyl]amino]-3-(1H-imidazol-4-yl)propanoyl]amino]-3-(2-chloranyl-1H-imidazol-4-yl)-3-oxidanyl-propanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1II9	biological	keep	adenosine-5'-[(beta,gamma)-imido]triphosphate-adenosine-monophosphate-adenosine-monophosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1IY6	biological	keep	Se-2,6-diaminopurinribosyl-selenohomocysteineamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1JAI	biological	keep	[(2~{S},3~{S},4~{R},5~{R},6~{S})-4-[(2~{S},3~{R},4~{S},5~{R},6~{S})-5-acetamido-6-(hydroxymethyl)-4-[(2~{R},3~{R},4~{S},5~{S},6~{R})-6-(hydroxymethyl)-4-[(2~{S},3~{R},4~{R},5~{R},6~{R})-6-(hydroxymethyl)-5-methoxy-3,4-bis(oxidanyl)oxan-2-yl]oxy-3,5-bis(oxidanyl)oxan-2-yl]oxy-3-oxidanyl-oxan-2-yl]oxy-2-(hydroxymethyl)-6-[[~{N}-[4-[(~{N}-methylcarbamimidoyl)amino]butyl]carbamimidoyl]amino]-5-oxidanyl-oxan-3-yl] carbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1JQ4	biological	keep	Toxin NT-2	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1JX6	biological	keep	(2~{S})-2-azanyl-~{N}-[azanyl-(3-fluorophenyl)-oxidanylidene-$l^{6}-sulfanylidene]-4-methyl-pentanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1L32	biological	keep	(2~{R},3~{R},4~{R},5~{R},8~{R},10~{R},11~{R},12~{S},13~{S},14~{R})-11-[(2~{S},3~{R},4~{S},6~{R})-4-(dimethylamino)-6-methyl-3-oxidanyl-oxan-2-yl]oxy-2-ethyl-4-[(2~{R},3~{R},4~{R},5~{S},6~{R})-6-(hydroxymethyl)-3,4-bis(oxidanyl)-5-[[4-(4-pyridin-4-yl-1,2,3-triazol-1-yl)phenyl]methoxy]oxan-2-yl]oxy-13-[(2~{R},4~{R},5~{S},6~{S})-4-methoxy-4,6-dimethyl-5-oxidanyl-oxan-2-yl]oxy-3,5,6,8,10,12,14-heptamethyl-3,10-bis(oxidanyl)-1-oxa-6-azacyclopentadecan-15-one	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1L3P	biological	keep	5-Carboxymethylaminomethyluridine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1L3Y	biological	keep	~{N}-[2-[2-[2-(2-azanylethoxy)ethoxy]ethoxy]ethyl]-2-[9-(2-azanylethoxy)-2-oxidanylidene-10~{H}-pyrimido[5,4-b][1,4]benzoxazin-3-yl]ethanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1L8F	biological	keep	(1S,13S,15S,16S)-16-methoxy-5,7-dioxa-12-azapentacyclo[10.6.1.02,10.04,8.013,18]nonadeca-2,4(8),9,17-tetraen-15-ol	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+A1LVZ	biological	keep	[[(2~{R},3~{R},4~{S},5~{R})-4-fluoranyl-5-(5-iodanyl-4-methyl-pyrrolo[2,3-d]pyrimidin-7-yl)-3-oxidanyl-oxolan-2-yl]methoxy-oxidanyl-phosphoryl] phosphono hydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1LXN	biological	keep	2-azanyl-8-methyl-1,9-dihydropurin-6-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A23	biological	keep	ADENOSINE-5'-PHOSPHATE-2',3'-CYCLIC PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A2F	biological	keep	2-fluoroadenine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A2G	biological	keep	2-acetamido-2-deoxy-alpha-D-galactopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A2U	biological	keep	S-Ethyl-CoA	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A5A	biological	keep	'5'-O-(N-(L-ALANYL)-SULFAMOYL)ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AAC	biological	keep	ACETYLAMINO-ACETIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AB6	biological	keep	(2R)-4-AMINO-N-((1R,2S,3R,4R,5S)-5-AMINO-4-[(2-AMINO-2-DEOXY-ALPHA-D-GLUCOPYRANOSYL)OXY]-2-{2-[(3-AMINOPROPYL)AMINO]ETHOXY}-3-HYDROXYCYCLOHEXYL)-2-HYDROXYBUTANAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AB9	biological	keep	(2R)-4-AMINO-N-{(1R,2S,3R,4R,5S)-5-AMINO-2-{2-[(2-AMINOETHYL)AMINO]ETHOXY}-4-[(2,6-DIAMINO-2,6-DIDEOXY-ALPHA-D-GLUCOPYRANOSYL)OXY]-3-HYDROXYCYCLOHEXYL}-2-HYDROXYBUTANAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ACA	biological	keep	6-AMINOHEXANOIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ACO	biological	keep	ACETYL COENZYME *A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ADE	biological	keep	ADENINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ADN	biological	keep	ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ADP	biological	keep	ADENOSINE-5'-DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AG2	biological	keep	AGMATINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AG9	biological	keep	AGMATIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AGS	biological	keep	PHOSPHOTHIOPHOSPHORIC ACID-ADENYLATE ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AGU	biological	keep	AMINOGUANIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AI5	biological	keep	(2~{S})-4-[2-[(2~{R},3~{S},4~{R},5~{R})-5-(6-aminopurin-9-yl)-3,4-bis(oxidanyl)oxolan-2-yl]ethyl-[2-[(2~{R},3~{R},4~{R},5~{R})-2-(4-azanyl-2-oxidanylidene-pyrimidin-1-yl)-5-[bis(oxidanyl)phosphanyloxymethyl]-4-oxidanyl-oxolan-3-yl]oxyethyl]amino]-2-azanyl-butanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AKN	biological	keep	,6R)-4-azanyl-6-(hydroxymethyl)-3,5-bis(oxidanyl)oxan-2-yl]oxy-3-oxidanyl-cyclohexyl]-4-azanyl-2-oxidanyl-butanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ALA	biological	keep	ALANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ALQ	biological	keep	2-METHYL-PROPIONIC ACID	code first seen in the PDB pkls, decided by CCD identity	isobutyric acid; its only instance (8B7Y) is a covalent piece of the myxovalargin antibiotic	no	20261002
+AM2	biological	keep	APRAMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AMO	biological	keep	ASPARTYL-ADENOSINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AMP	biological	keep	ADENOSINE MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AMR	biological	keep	3,5-DIAMINO-N-(AMINOIMINOMETHYL)-6-CHLOROPYRAZINECARBOXAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AMZ	biological	keep	AMINOIMIDAZOLE 4-CARBOXAMIDE RIBONUCLEOTIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AN6	biological	keep	5'-{[(3S)-3-amino-3-carboxypropyl](ethyl)amino}-5'-deoxyadenosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ANG	biological	keep	8-AMINOGUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ANM	biological	keep	ANISOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ANP	biological	keep	PHOSPHOAMINOPHOSPHONIC ACID-ADENYLATE ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ANZ	biological	keep	[(6-AMINO-9H-PURIN-9-YL)-[5-FLUORO-1,3-DIHYDRO-1-HYDROXY-2,1-BENZOXABOROLE]-4'YL]METHYL DIHYDROGEN PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+APC	biological	keep	DIPHOSPHOMETHYLPHOSPHONIC ACID ADENOSYL ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AQJ	biological	keep	(3R,5R,6S,7S,9R,11E,13S,14R)-14-ethyl-13-hydroxy-3,5,7,9,13-pentamethyl-2,4,10-trioxo-1-oxacyclotetradec-11-en-6-yl 3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AR6	biological	keep	[(2R,3S,4R,5R)-5-(6-AMINOPURIN-9-YL)-3,4-DIHYDROXY-OXOLAN-2-YL]METHYL[HYDROXY-[[(2R,3S,4R,5S)-3,4,5-TRIHYDROXYOXOLAN-2-YL]METHOXY]PHOSPHORYL] HYDROGEN PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ARG	biological	keep	ARGININE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AS	biological	keep	2-DEOXY-ADENOSINE -5'-THIO-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ASP	biological	keep	ASPARTIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AT9	biological	keep	[[(2R,3R,4R,5R)-5-(2-azanyl-6-oxidanylidene-1H-purin-9-yl)-4-fluoranyl-4-methyl-3-oxidanyl-oxolan-2-yl]methoxy-oxidanyl-phosphoryl] phosphono hydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ATP	biological	keep	ADENOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AX7	biological	keep	1H-benzimidazol-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AZA	biological	keep	8-AZAXANTHINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+AZG	biological	keep	5-AMINO-1H-[1,2,3]TRIAZOLO[4,5-D]PYRIMIDIN-7-OL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+B2R	biological	keep	3-[3-[(7-methyl-1,8-naphthyridin-2-yl)carbamoyloxy]propylamino]propyl ~{N}-(7-methyl-1,8-naphthyridin-2-yl)carbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+B6M	biological	keep	(1R,2S,3S,4R,6R)-4,6-diamino-2-{[3-O-(2,6-diamino-2,6-dideoxy-alpha-L-altropyranosyl)-beta-L-arabinofuranosyl]oxy}-3-hydroxycyclohexyl 2-amino-2-deoxy-alpha-D-allopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+B8N	biological	keep	(2~{R})-2-azanyl-4-[5-[(2~{S},3~{R},4~{S},5~{R})-3,4-bis(oxidanyl)-5-(phosphonooxymethyl)oxolan-2-yl]-3-methyl-2,6-bis(oxidanylidene)pyrimidin-1-yl]butanoic acid	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+BDG	biological	keep	2,6-diamino-2,6-dideoxy-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BDR	biological	keep	beta-D-ribofuranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BER	biological	keep	BERBERINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BFT	biological	keep	S-BENZOYLTHIAMINE O-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BGC	biological	keep	beta-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BLS	biological	keep	BLASTICIDIN S	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BMA	biological	keep	beta-D-mannopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+BTN	biological	keep	BIOTIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+C	biological	keep	CYTIDINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+C2E	biological	keep	9,9'-[(2R,3R,3aS,5S,7aR,9R,10R,10aS,12S,14aR)-3,5,10,12-tetrahydroxy-5,12-dioxidooctahydro-2H,7H-difuro[3,2-d:3',2'-j][1,3,7,9,2,8]tetraoxadiphosphacyclododecine-2,9-diyl]bis(2-amino-1,9-dihydro-6H-purin-6-one)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+C5P	biological	keep	CYTIDINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CAI	biological	keep	CARBOMYCIN A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CBV	biological	keep	5-BROMOCYTIDINE 5'-(DIHYDROGEN PHOSPHATE)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CDP	biological	keep	CYTIDINE-5'-DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CH1	biological	keep	3'-DEOXY-CYTIDINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CIR	biological	keep	CITRULLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CLM	biological	keep	CHLORAMPHENICOL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CLY	biological	keep	CLINDAMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CMG	biological	keep	6-O-CYCLOHEXYLMETHYL GUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CNY	biological	keep	13,15-DIAMINO-2-(AMINOMETHYL)-3,4,9,12-TETRAHYDROXYHEXADECAHYDRO-2H-7,10-EPOXYPYRANO[2,3-B][1,10,4]BENZODIOXAZACYCLODODECIN-8-YL 2,6-DIAMINO-2,6-DIDEOXYHEXOPYRANOSIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CPF	biological	keep	1-CYCLOPROPYL-6-FLUORO-4-OXO-7-PIPERAZIN-1-YL-1,4-DIHYDROQUINOLINE-3-CARBOXYLIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CSG	biological	keep	2'-amino-2'-deoxycytidine 5'-(tetrahydrogen triphosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CTC	biological	keep	7-CHLOROTETRACYCLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CTI	biological	keep	1,2-dimethoxy-12-methyl[1,3]benzodioxolo[5,6-c]phenanthridin-12-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CTP	biological	keep	CYTIDINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CTY	biological	keep	CLARITHROMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CYS	biological	keep	CYSTEINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+CYY	biological	keep	2-DEOXYSTREPTAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+D2C	biological	keep	(2S,4S,4AR,5AS,6S,11R,11AS,12R,12AR)-7-CHLORO-4-(DIMETHYLAMINO)-6,10,11,12-TETRAHYDROXY-1,3-DIOXO-1,2,3,4,4A,5,5A,6,11,11A,12,12A-DODECAHYDROTETRACENE-2-CARBOXAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+D2X	biological	keep	3-[(4-hydroxy-2-methylpyrimidin-5-yl)methyl]-5-(2-{[(R)-hydroxy(phosphonooxy)phosphoryl]oxy}ethyl)-4-methyl-1,3-thiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DAI	biological	keep	(3AS,9AS)-2-PENTYL-4-HYDROXYMETHYL-3A,4,9,9A-TETRAHYDRO-4,9[1',2']-BENZENO-1H-BENZ[F]ISOINDOLE-1,3(2H)-DIONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DCA	biological	keep	DESULFO-COENZYME A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DCL	biological	keep	2-AMINO-4-METHYL-PENTAN-1-OL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DCT	biological	keep	2',3'-DIDEOXYCYTIDINE 5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DGP	biological	keep	2'-DEOXYGUANOSINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DGT	biological	keep	2'-DEOXYGUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DHF	biological	keep	DIHYDROFOLIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DI0	biological	keep	Dirithromycin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DKM	biological	keep	5-[(3S,4S)-3-(dimethylamino)-4-hydroxypyrrolidin-1-yl]-6-fluoro-4-methyl-8-oxo-3,4-dihydro-8H-1-thia-4,9b-diazacyclopenta[cd]phenalene-9-carboxylic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DMA	biological	keep	DIMETHYLALLYL DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DOL	biological	keep	5-(2-DIETHYLAMINO-ETHANESULFONYL)-21-HYDROXY-10-ISOPROPYL-11,19-DIMETHYL-9,26-DIOXA-3,15,28-TRIAZA-TRICYCLO[23.2.1.00,255]OCTACOSA-1(27),12,17,19,25(28)-PENTAENE-2,8,14,23-TETRAONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DPO	biological	keep	DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DSH	biological	keep	5'-S-(3-aminopropyl)-5'-thioadenosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DST	biological	keep	DIMETHYLALLYL S-THIOLODIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DTP	biological	keep	2'-DEOXYADENOSINE 5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DX4	biological	keep	2-amino-1,9-dihydro-6H-purine-6-thione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+DXT	biological	keep	(4S,4AR,5S,5AR,6R,12AS)-4-(DIMETHYLAMINO)-3,5,10,12,12A-PENTAHYDROXY-6-METHYL-1,11-DIOXO-1,4,4A,5,5A,6,11,12A-OCTAHYDROTETRACENE-2-CARBOXAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+E7X	biological	keep	(2~{S})-4-[[(2~{R},3~{S},4~{R},5~{R})-5-(6-aminopurin-9-yl)-3,4-bis(oxidanyl)oxolan-2-yl]methyl-(2-hydroxyethyl)amino]-2-azaniumyl-butanoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EDE	biological	keep	EDEINE B	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EEM	biological	keep	[(3S)-3-amino-4-hydroxy-4-oxo-butyl]-[[(2S,3S,4R,5R)-5-(6-aminopurin-9-yl)-3,4-dihydroxy-oxolan-2-yl]methyl]-methyl-selanium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EFZ	biological	keep	(-)-6-CHLORO-4-CYCLOPROPYLETHYNYL-4-TRIFLUOROMETHYL-1,4-DIHYDRO-2H-3,1-BENZOXAZIN-2-ONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EGD	biological	keep	N-ETHYLGUANIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EIF	biological	keep	[(2~{R},3~{R},4~{R},5~{R})-5-(2-azanyl-6-oxidanylidene-1~{H}-purin-9-yl)-4-fluoranyl-4-methyl-3-oxidanyl-oxolan-2-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EKJ	biological	keep	4-[(3-{2-[(2-methoxyethyl)amino]-2-oxoethyl}-1,3-benzothiazol-3-ium-2-yl)methyl]-1-methylquinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EKM	biological	keep	1-methyl-4-[(1E)-3-(3-methyl-1,3-benzothiazol-3-ium-2-yl)prop-1-en-1-yl]quinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EM1	biological	keep	,7,9,11,13,15-hexamethyl-2,6,8,14-tetraoxotetradecahydro-2H-oxacyclotetradecino[4,3-d][1,3]oxazol-10-yl 3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EMK	biological	keep	(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-2-ethyl-3,4,10-trihydroxy-3,5,6,8,10,12,14-heptamethyl-15-oxo-11-[(3,4,6-trideoxy-3-{[3-(1-{(1S,2R)-1-(fluoromethyl)-2-hydroxy-2-[4-(methylsulfonyl)phenyl]ethyl}-1H-1,2,3-triazol-4-yl)propyl](methyl)amino}-beta-D-xylo-hexopyranosyl)oxy]-1-oxa-6-azacyclopentadecan-13-yl 2,6-dideoxy-3-C-methyl-3-O-methyl-alpha-L-ribo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ERN	biological	keep	RAN-2-YL]OXY}-14-ETHYL-7,12,13-TRIHYDROXY-4-{[(2R,4R,5S,6S)-5-HYDROXY-4-METHOXY-4,6-DIMETHYLTETRAHYDRO-2H-PYRAN-2-YL]OXY	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ERY	biological	keep	ERYTHROMYCIN A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EUS	biological	keep	N-[(1R,2S,3S,4R,5S)-5-amino-4-{[(2S,3R)-3-amino-6-(aminomethyl)-3,4-dihydro-2H-pyran-2-yl]oxy}-2-{[3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranosyl]oxy}-3-hydroxycyclohexyl]methanesulfonamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EYT	biological	keep	[(1~{R},5~{S},6~{R},8~{R},9'~{S})-9'-(aminomethyl)-8-(6-aminopurin-9-yl)-2'-bromanyl-5'-[3-oxidanylidene-3-(1,3-thiazol-2-ylamino)propoxy]spiro[2,4,7-trioxa-3-boranuidabicyclo[3.3.0]octane-3,7'-8-oxa-7-boranuidabicyclo[4.3.0]nona-1(6),2,4-triene]-6-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EZG	biological	keep	N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]-L-histidinamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EZM	biological	keep	N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]-L-lysinamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+EZP	biological	keep	N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]-D-histidinamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+F86	biological	keep	[(2~{R},3~{S},4~{R},5~{R})-5-(4-azanylpyrrolo[2,1-f][1,2,4]triazin-7-yl)-5-cyano-3,4-bis(oxidanyl)oxolan-2-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FFO	biological	keep	N-[4-({[(6S)-2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FH8	biological	keep	5-carboxy methylrhodamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FME	biological	keep	N-FORMYLMETHIONINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FMN	biological	keep	FLAVIN MONONUCLEOTIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FRU	biological	keep	beta-D-fructofuranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FSD	biological	keep	amicetin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FSJ	biological	keep	(1S,2S,3R,4S,6R)-4,6-diamino-3-{[(2S,3R)-3-amino-6-(fluoromethyl)-3,4-dihydro-2H-pyran-2-yl]oxy}-2-hydroxycyclohexyl 3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FUA	biological	keep	FUSIDIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FUC	biological	keep	alpha-L-fucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FUL	biological	keep	beta-L-fucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FXQ	biological	keep	1-(4-carbamimidamidobutyl)guanidine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FXT	biological	keep	1-(5-carbamimidamidopentyl)guanidine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+FYA	biological	keep	ADENOSINE-5'-[PHENYLALANINOL-PHOSPHATE]	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G	biological	keep	GUANOSINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G0B	biological	keep	(1S,2R,3S,4R,6S)-4,6-bis{[amino(iminio)methyl]amino}-2-{[3-O-(2,6-bis{[amino(iminio)methyl]amino}-2,6-dideoxy-beta-L-glucopyranosyl)-beta-D-arabinofuranosyl]oxy}-3-hydroxycyclohexyl 2,6-bis{[amino(iminio)methyl]amino}-2,6-dideoxy-beta-L-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G19	biological	keep	(2S,3AR,4R,5S,6S,8R,9R,9AR,10R)-2,5-DIHYDROXY-4,6,9,10-TETRAMETHYL-1-OXO-6-VINYLDECAHYDRO-3A,9-PROP[1]ENOCYCLOPENTA[8]ANNULEN-8-YL [(6-AMINOPYRIDAZIN-3-YL)CARBONYL]CARBAMATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G1G	biological	keep	7-METHYL-GUANOSINE-5'-TRIPHOSPHATE-5'-(2'-O-METHYL)-GUANOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G2P	biological	keep	PHOSPHOMETHYLPHOSPHONIC ACID GUANYLATE ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G34	biological	keep	Retapamulin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G3A	biological	keep	GUANOSINE-P3-ADENOSINE-5',5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G4A	biological	keep	2-[(Z)-(3-methyl-1,3-benzoxazol-2(3H)-ylidene)methyl]-3-(3-sulfopropyl)-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G4P	biological	keep	GUANOSINE-5',3'-TETRAPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G5B	biological	keep	(3~{R})-3-[(1~{S})-2-[(1~{S},4~{a}~{R},6~{S},7~{S},8~{a}~{R})-6,7-bis(chloranyl)-5,5,8~{a}-trimethyl-2-methylidene-3,4,4~{a},6,7,8-hexahydro-1~{H}-naphthalen-1-yl]-1-oxidanyl-ethyl]pyrrolidine-2,5-dione	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+G5J	biological	keep	5'-O-[(S)-hydroxy{[(R)-hydroxy{[(S)-hydroxy(methoxy)phosphoryl]oxy}phosphoryl]oxy}phosphoryl]guanosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G6M	biological	keep	2-chloro-N-({(5S)-3-[3-fluoro-4-(morpholin-4-yl)phenyl]-2-oxo-1,3-oxazolidin-5-yl}methyl)acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G6P	biological	keep	6-O-phosphono-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G6V	biological	keep	2,2-dichloro-N-({(5S)-3-[3-fluoro-4-(morpholin-4-yl)phenyl]-2-oxo-1,3-oxazolidin-5-yl}methyl)acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+G80	biological	keep	(3AS,4R,5S,6S,8R,9R,9AR,10R)-5-HYDROXY-4,6,9,10-TETRAMETHYL-1-OXO-6-VINYLDECAHYDRO-3A,9-PROPANOCYCLOPENTA[8]ANNULEN-8-YL (PIPERIDIN-4-YLTHIO)ACETATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GAI	biological	keep	GUANIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GAP	biological	keep	GLYCYL-ADENOSINE-5'-PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GAU	biological	keep	(4S)-4-AMINO-5-HYDROXYPENTANOIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GCP	biological	keep	PHOSPHOMETHYLPHOSPHONIC ACID GUANYLATE ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GDE	biological	keep	3,4,5-trihydroxybenzoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GDP	biological	keep	GUANOSINE-5'-DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GDZ	biological	keep	2-(8-fluoranyl-2-methyl-imidazo[1,2-a]pyridin-6-yl)-7-(4-methylpiperazin-1-yl)pyrido[1,2-a]pyrimidin-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GE1	biological	keep	2,6-diamino-2,3,4,6-tetradeoxy-alpha-D-erythro-hexopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GE2	biological	keep	3,5-DIAMINO-CYCLOHEXANOL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GE3	biological	keep	3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GET	biological	keep	GENETICIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GGM	biological	keep	3'-O-(N-methylanthraniloyl)-beta:gamma-imidoguanosine-5'-triphosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GH3	biological	keep	3'-DEOXY-GUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GIR	biological	keep	GIRODAZOLE	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+GLC	biological	keep	alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GLN	biological	keep	GLUTAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GLP	biological	keep	2-amino-2-deoxy-6-O-phosphono-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GLU	biological	keep	GLUTAMIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GLY	biological	keep	GLYCINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GMI	biological	keep	[2-[3-[(4-azanyl-2-methyl-pyrimidin-5-yl)methyl]-4-methyl-1,3-thiazol-5-yl]ethoxy-oxidanyl-phosphoryl]methylphosphonic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GMP	biological	keep	GUANOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GND	biological	keep	2-AMINO-5-GUANIDINO-PENTANOIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GNG	biological	keep	2'-DEOXY-GUANOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GNP	biological	keep	PHOSPHOAMINOPHOSPHONIC ACID-GUANYLATE ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GOM	biological	keep	GLUTAMOL-AMP	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GP3	biological	keep	DIGUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GS	biological	keep	GUANOSINE-5'-THIO-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GSU	biological	keep	O5'-(L-GLUTAMYL-SULFAMOYL)-ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GTA	biological	keep	P1-7-METHYLGUANOSINE-P3-ADENOSINE-5',5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GTG	biological	keep	7-METHYL-GUANOSINE-5'-TRIPHOSPHATE-5'-GUANOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GTP	biological	keep	GUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GUN	biological	keep	GUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GZ4	biological	keep	7,8-dimethyl-2,4-dioxo-10-(3-phenylpropyl)-1,2,3,4-tetrahydrobenzo[g]pteridin-10-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GZ6	biological	keep	Guanidinium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GZ7	biological	keep	10-(6-carboxyhexyl)-8-(cyclopentylamino)-2,4-dihydroxy-7-methylbenzo[g]pteridin-10-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+GZG	biological	keep	4-{benzyl[2-(7,8-dimethyl-2,4-dioxo-3,4-dihydrobenzo[g]pteridin-10(2H)-yl)ethyl]amino}butanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+H4B	biological	keep	5,6,7,8-TETRAHYDROBIOPTERIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+H8T	biological	keep	Virginiamycin M	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HCU	biological	keep	[(2R)-4-(2-azanyl-6-oxidanylidene-3H-purin-9-yl)-2-(hydroxymethyl)butyl] dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HF4	biological	keep	4-amino-1-{5-O-[(S)-hydroxy{[(R)-hydroxy(phosphonooxy)phosphoryl]oxy}phosphoryl]-beta-D-arabinofuranosyl}pyrimidin-2(1H)-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HGR	biological	keep	Hygromycin A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HIS	biological	keep	HISTIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HJO	biological	keep	N-[(1R,2R,3R,4S,5S)-4-[(2R,3R,6S)-6-(aminomethyl)-3-azanyl-oxan-2-yl]oxy-5-azanyl-2-[(2R,3R,4R)-5-methyl-4-(methylamino)-3,5-bis(oxidanyl)oxan-2-yl]oxy-3-oxidanyl-cyclohexyl]ethanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HJR	biological	keep	N-[(1R,2R,3R,4S,5R)-4-[(2R,6S)-6-(aminomethyl)oxan-2-yl]oxy-5-azanyl-2-[(2R,4S,5R}-5-methyl-4-(methylamino)-5-oxidanyl-oxan-2-yl]oxy-3-oxidanyl-cyclohexyl]-1,1,1-tris(fluoranyl)methanesulfonamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HKO	biological	keep	N-[(1R,2R,3R,4S,5R)-4-[(2R,3R,6S)-6-(aminomethyl)-3-azanyl-oxan-2-yl]oxy-5-azanyl-2-[[(3S,4S,5S,6R)-5-(methylamino)-4,6-bis(oxidanyl)-2-oxabicyclo[4.1.0]heptan-3-yl]oxy]-3-oxidanyl-cyclohexyl]pyridine-3-sulfonamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HMT	biological	keep	(3beta)-O~3~-[(2R)-2,6-dihydroxy-2-(2-methoxy-2-oxoethyl)-6-methylheptanoyl]cephalotaxine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HN8	biological	keep	Haemanthamine	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+HPA	biological	keep	HYPOXANTHINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HRG	biological	keep	L-HOMOARGININE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HY0	biological	keep	HYGROMYCIN B VARIANT	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HYG	biological	keep	HYGROMYCIN B	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HYJ	biological	keep	9-[(2~{R},3~{R},4~{S},5~{R})-3,4-bis(oxidanyl)-5-[[tris(oxidanyl)-$l^{5}-phosphanyl]oxymethyl]oxolan-2-yl]-2-oxidanyl-1~{H}-purin-6-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HZD	biological	keep	4-[(3-{2,16-dioxo-20-[(3aR,4R,6aS)-2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl]-6,9,12-trioxa-3,15-diazaicosan-1-yl}-1,3-benzothiazol-3-ium-2-yl)methyl]-1-methylquinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+HZG	biological	keep	1-methyl-4-{[3-(2-oxopropyl)-1,3-benzothiazol-3-ium-2-yl]methyl}quinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+I7U	biological	keep	3-methyl-7~{H}-purine-2,6-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+IDG	biological	keep	2,6-diamino-2,6-dideoxy-beta-L-idopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+IEL	biological	keep	N~6~-[(1Z)-ethanimidoyl]-L-lysine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+IL0	biological	keep	(2S,3S)-2-amino-3-methylpentane-1,1-diol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ILA	biological	keep	N-[ISOLEUCINYL]-N'-[ADENOSYL]-DIAMINOSUFONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ILE	biological	keep	ISOLEUCINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+IMP	biological	keep	INOSINIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ISH	biological	keep	(7R)-7-[(dimethylamino)methyl]-1-[3-(dimethylamino)propyl]-7,8-dihydro-1H-furo[3,2-e]benzimidazol-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ISI	biological	keep	(7S)-7-[(dimethylamino)methyl]-1-[3-(dimethylamino)propyl]-7,8-dihydro-1H-furo[3,2-e]benzimidazol-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+IVA	biological	keep	ISOVALERIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J0C	biological	keep	2-azanyl-5-[[2-(3-but-3-ynyl-1,2-diazirin-3-yl)ethylamino]methyl]-1,7-dihydropyrrolo[2,3-d]pyrimidin-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J0D	biological	keep	1-methyl-4-[(Z)-(3-methyl-1,3-benzothiazol-2(3H)-ylidene)methyl]quinolin-1-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J48	biological	keep	CMBL3a	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8F	biological	keep	4-[(~{Z})-1-cyano-2-[4-[2-hydroxyethyl(methyl)amino]phenyl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8L	biological	keep	4-[(~{Z})-1-cyano-2-[5-[2-(dimethylamino)ethyl-methyl-amino]pyrazin-2-yl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8O	biological	keep	4-[(~{Z})-1-cyano-2-[5-[2-hydroxyethyl(methyl)amino]pyrazin-2-yl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8R	biological	keep	4-[(~{Z})-1-cyano-2-[6-[2-hydroxyethyl(methyl)amino]pyridin-3-yl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8U	biological	keep	4-[(~{Z})-1-cyano-2-[4-[2-(dimethylamino)ethyl-methyl-amino]phenyl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J8X	biological	keep	(~{E})-2-(1,3-benzoxazol-2-yl)-3-[4-[2-hydroxyethyl(methyl)amino]phenyl]prop-2-enenitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+J93	biological	keep	4-[(~{Z})-1-cyano-2-[5-[2-hydroxyethyl(methyl)amino]thieno[3,2-b]thiophen-2-yl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JJH	biological	keep	cadazolid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JMC	biological	keep	[(2~{R},3~{R},4~{R},5~{R})-5-(4-azanyl-3-methyl-2-oxidanylidene-4~{H}-pyrimidin-1-yl)-4-methoxy-3-oxidanyl-oxolan-2-yl]methyl dihydrogen phosphate	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+JOS	biological	keep	(2S,3S,4R,6S)-6-{[(2R,3S,4R,5R,6S)-6-{[(4R,5S,6S,7R,9R,10S,12E,14Z,16R)-4-(ACETYLOXY)-10-HYDROXY-5-METHOXY-9,16-DIMETHYL-2-OXO-7-(2-OXOETHYL)OXACYCLOHEXADECA-12,14-DIEN-6-YL]OXY}-4-(DIMETHYLAMINO)-5-HYDROXY-2-METHYLTETRAHYDRO-2H-PYRAN-3-YL]OXY}-4-HYDROXY-2,4-DIMETHYLTETRAHYDRO-2H-PYRAN-3-YL 3-METHYLBUTANOATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JPO	biological	keep	[(2R,3S,4R,5R)-5-(6-azanyl-2-chloranyl-purin-9-yl)-3,4-bis(oxidanyl)oxolan-2-yl]methyl N-(2-azanylethanoyl)sulfamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JS4	biological	keep	INO-2-((2S,3R,4R,5S,6R)-3-AMINO-4,5-DIHYDROXY-6-(HYDROXYMETHYL)-TETRAHYDRO-2H-PYRAN-2-YLOXY)-6-HYDROXYCYCLOHEXYLOXY)-2-(	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JS5	biological	keep	,5-DIHYDROXY-6-(HYDROXYMETHYL)-TETRAHYDRO-2H-PYRAN-2-YLOXY)-6-HYDROXYCYCLOHEXYLOXY)-2-(HYDROXYMETHYL)-4-(2-((R)-PIPERIDI	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+JS6	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2-{[3-O-(2,6-diamino-2,6-dideoxy-beta-L-idopyranosyl)-2-O-{2-[(2-phenylethyl)amino]ethyl}-beta-D-ribofuranosyl]oxy}-3-hydroxycyclohexyl 2-amino-2-deoxy-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+K16	biological	keep	Cephaeline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+K5X	biological	keep	[(2~{R},3~{R},4~{R},5~{R})-5-[2,4-bis(oxidanylidene)pyrimidin-1-yl]-4-fluoranyl-4-methyl-3-oxidanyl-oxolan-2-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KAN	biological	keep	KANAMYCIN A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KKL	biological	keep	4-amino-N-[5-(4-ethynylphenyl)-1,3,4-oxadiazol-2-yl]benzamide	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+KSG	biological	keep	2-AMINO-4-{[CARBOXY(IMINO)METHYL]AMINO}-2,3,4,6-TETRADEOXY-ALPHA-D-ARABINO-HEXOPYRANOSIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KWL	biological	keep	1-[4-(piperazin-1-yl)pyridin-3-yl]-N-[(quinoxalin-6-yl)methyl]methanamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KWU	biological	keep	N-methyl-1-(quinoxalin-6-yl)methanamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KX3	biological	keep	1-(quinoxalin-6-yl)methanamine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KXC	biological	keep	6-methylquinoxaline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+KY6	biological	keep	4-[(Z)-1-cyano-2-{6-[(2-hydroxyethyl)(methyl)amino]-1-benzothiophen-2-yl}ethenyl]benzonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+L2B	biological	keep	3'-DEOXYURIDINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+L8H	biological	keep	4-methoxynaphthalen-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+L94	biological	keep	N'-{(Z)-amino[4-(amino{[3-(dimethylammonio)propyl]iminio}methyl)phenyl]methylidene}-N,N-dimethylpropane-1,3-diaminium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LBN	biological	keep	1-palmitoyl-2-oleoyl-sn-glycero-3-phosphocholine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LC2	biological	keep	N-[(1S,2R,3E,5E,7S,9E,11E,13S,15R,19R)-7,13-dihydroxy-1,4,10,19-tetramethyl-17,18-dioxo-16-oxabicyclo[13.2.2]nonadeca-3,5,9,11-tetraen-2-yl]-2-oxopropanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LDP	biological	keep	L-DOPAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LEU	biological	keep	LEUCINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LHA	biological	keep	DOUBLY FUNCTIONALIZED PAROMOMYCIN PM-II-162	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LIV	biological	keep	,5S,6R)-3-AMINO-5-HYDROXY-6-(HYDROXYMETHYL)-TETRAHYDRO-2H-PYRAN-2-YLOXY)-6-HYDROXYCYCLOHEXYLOXY)-4-HYDROXY-2-(HYDROXYMET	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LLL	biological	keep	OXYCYCLOHEXYLOXY)-5-METHYL-4-(METHYLAMINO)-TETRAHYDRO-2H-PYRAN-3,5-DIOL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LMA	biological	keep	Lankamycin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LMS	biological	keep	[(2R,3S,4R,5R)-5-(6-AMINO-9H-PURIN-9-YL)-3,4-DIHYDROXYTETRAHYDRO-2-FURANYL]METHYL SULFAMATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LQQ	biological	keep	6-ACETYL-8-CYCLOPENTYL-5-METHYL-2-[(5-PIPERAZIN-1-YLPYRIDIN-2-YL)AMINO]PYRIDO[2,3-D]PYRIMIDIN-7(8H)-ONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LSS	biological	keep	5'-O-(L-leucylsulfamoyl)adenosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LUM	biological	keep	LUMICHROME	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LYA	biological	keep	2-{4-[2-(2-AMINO-4-OXO-4,7-DIHYDRO-3H-PYRROLO[2,3-D]PYRIMIDIN-5-YL)-ETHYL]-BENZOYLAMINO}-PENTANEDIOIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+LYS	biological	keep	LYSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+M2D	biological	keep	Madumycin II	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+M4H	biological	keep	5-oxidanyl-4-oxidanylidene-1-[(1-pyrrolo[2,3-b]pyridin-1-ylcyclopentyl)methyl]pyridine-3-carboxylic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+M5Z	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2-{[3-O-(2,6-diamino-2,6-dideoxy-beta-L-idopyranosyl)-beta-D-ribofuranosyl]oxy}-3-hydroxycyclohexyl 2-amino-2-deoxy-4,6-O-[(1R)-3-phenylpropylidene]-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+M7G	biological	keep	7N-METHYL-8-HYDROGUANOSINE-5'-DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MAN	biological	keep	alpha-D-mannopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MET	biological	keep	METHIONINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MGP	biological	keep	7-METHYL-GUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MGR	biological	keep	MALACHITE GREEN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MGT	biological	keep	7N-METHYL-8-HYDROGUANOSINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MGX	biological	keep	1-METHYLGUANIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MHT	biological	keep	(3S)-3-(methylsulfanyl)-1-azabicyclo[2.2.2]octane	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MIV	biological	keep	MYCINAMICIN IV	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MIX	biological	keep	1,4-DIHYDROXY-5,8-BIS({2-[(2-HYDROXYETHYL)AMINO]ETHYL}AMINO)-9,10-ANTHRACENEDIONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MKX	biological	keep	[(2~{R},3~{S},4~{R},5~{R})-3,4-bis(oxidanyl)-5-[6-[(4~{S})-4-[(1~{R})-1-oxidanylethyl]-2,5-bis(oxidanylidene)imidazolidin-1-yl]purin-9-yl]oxolan-2-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MMP	biological	keep	N-METHYLMESOPORPHYRIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MQC	biological	keep	4-[(3-methoxyphenyl)amino]-2-methylquinoline-6-carboximidamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MRC	biological	keep	MUPIROCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MSP	biological	keep	5'-O-[(L-METHIONYL)-SULPHAMOYL]ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MT9	biological	keep	(3R,4S,5S,7R,9E,11S,12R)-12-ethyl-11-hydroxy-3,5,7,11-tetramethyl-2,8-dioxooxacyclododec-9-en-4-yl 3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MTA	biological	keep	5'-DEOXY-5'-METHYLTHIOADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MUL	biological	keep	TIAMULIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+MVM	biological	keep	N-(3-chloropyridin-2-yl)-N-[(3R)-piperidin-3-yl]-4-(3H-[1,2,3]triazolo[4,5-b]pyridin-3-yl)benzamide	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+MYC	biological	keep	3,5,7-TRIHYDROXY-2-(3,4,5-TRIHYDROXYPHENYL)-4H-CHROMEN-4-ONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N30	biological	keep	(1R,2R,3S,4R,6S)-4,6-DIAMINO-2-[(5-AMINO-5-DEOXY-BETA-D-RIBOFURANOSYL)OXY]-3-HYDROXYCYCLOHEXYL 2-AMINO-2-DEOXY-ALPHA-D-GLUCOPYRANOSIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N33	biological	keep	(2S,3R,4R,5S,6R)-3-AMINO-4-({[(2S,3R,4R,5S,6R)-3-AMINO-2-{[(1R,2R,3S,4R,6S)-4,6-DIAMINO-2,3-DIHYDROXYCYCLOHEXYL]OXY}-5-HYDROXY-6-(HYDROXYMETHYL)TETRAHYDRO-2H-PYRAN-4-YL]OXY}METHOXY)-6-(HYDROXYMETHYL)TETRAHYDRO-2H-PYRAN-2,5-DIOL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N5C	biological	keep	5-nitrocytidine 5'-(tetrahydrogen triphosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N6E	biological	keep	N6-Methyladenosine 5'-triphosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N6M	biological	keep	N-METHYL-9H-PURIN-6-AMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+N79	biological	keep	[(1S,5R,6R,8R)-6-(6-aminopurin-9-yl)spiro[2,4,7-trioxa-3-boranuidabicyclo[3.3.0]octane-3,9'-8-oxa-9-boranuidabicyclo[4.3.0]nona-1(6),2,4-triene]-8-yl]methyl dihydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NAD	biological	keep	NICOTINAMIDE-ADENINE-DINUCLEOTIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NAG	biological	keep	2-acetamido-2-deoxy-beta-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NAI	biological	keep	1,4-DIHYDRONICOTINAMIDE ADENINE DINUCLEOTIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NAZ	biological	keep	A-ALANINAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NCA	biological	keep	NICOTINAMIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NDG	biological	keep	2-acetamido-2-deoxy-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NEB	biological	keep	2-DEOXY-D-STREPTAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NEG	biological	keep	NEGAMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NI4	biological	keep	(5~{Z})-5-[[4-[2-hydroxyethyl(methyl)amino]phenyl]methylidene]-3-methyl-2-[(~{E})-2-phenylethenyl]imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NJL	biological	keep	(5~{Z})-5-[[3,5-bis(fluoranyl)-4-oxidanyl-phenyl]methylidene]-2-[(~{E})-2-(4-hydroxyphenyl)ethenyl]-3-methyl-imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NME	biological	keep	METHYLAMINE	census verifier: grey code, decided by CCD identity	methylamine; its only instance (1DDY) is the axial ligand of the B12 cobalt (C-Co 1.85 A), part of the cofactor	no	20261002
+NMN	biological	keep	BETA-NICOTINAMIDE RIBOSE MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NMY	biological	keep	NEOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NMZ	biological	keep	}-4-[(2,6-diamino-2,4,6-trideoxy-4-fluoro-alpha-D-galactopyranosyl)oxy]-2-hydroxycyclohexyl}-2-hydroxybutanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NNR	biological	keep	Nicotinamide riboside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NO1	biological	keep	4-(hydroxymethyl)-3-methyl-1H-indole-2-carboxylic acid	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+NPR	biological	keep	2-AMINO-7,8-DIHYDRO-6-(1,2,3-TRIHYDROXYPROPYL)-4(1H)-PTERIDINONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NVA	biological	keep	NORVALINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NVP	biological	keep	11-CYCLOPROPYL-5,11-DIHYDRO-4-METHYL-6H-DIPYRIDO[3,2-B:2',3'-E][1,4]DIAZEPIN-6-ONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+NWX	biological	keep	[[(2~{R},3~{S},4~{R},5~{R})-5-(4-azanylpyrrolo[2,1-f][1,2,4]triazin-7-yl)-5-cyano-3,4-bis(oxidanyl)oxolan-2-yl]methoxy-oxidanyl-phosphoryl] phosphono hydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O00	biological	keep	(5~{Z})-5-[[3,5-bis(fluoranyl)-4-oxidanyl-phenyl]methylidene]-3-methyl-2-[(~{E})-2-phenylethenyl]imidazol-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O2I	biological	keep	4-[(~{E})-2-[(4~{Z})-4-[[3,5-bis(fluoranyl)-4-oxidanyl-phenyl]methylidene]-1-methyl-5-oxidanylidene-imidazol-2-yl]ethenyl]benzenecarbonitrile	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O7S	biological	keep	(3R,4R,5E,10E,12E,14S,16R,26aR)-16-fluoro-14-hydroxy-12-methyl-3-(propan-2-yl)-4-(prop-2-en-1-yl)-3,4,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,7H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosine-1,7,22-trione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O7V	biological	keep	(2R)-2-[(3S,4R,5E,10E,12E,14S,16R,26aR)-16-fluoro-14-hydroxy-4,12-dimethyl-1,7,22-trioxo-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl isoquinolin-3-ylcarbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O7Y	biological	keep	(2R)-2-[(3S,4R,5E,10E,12E,14S,26aR)-14-hydroxy-4,12-dimethyl-1,7,16,22-tetraoxo-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl isoquinolin-3-ylcarbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O8D	biological	keep	(3R,4R,5E,10E,12E,14S,26aR)-14-hydroxy-12-methyl-3-(propan-2-yl)-4-(prop-2-en-1-yl)-8,9,14,15,24,25,26,26a-octahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosine-1,7,16,22(4H,17H)-tetrone	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O8J	biological	keep	(3R,4R,5E,10E,12E,14S,26aR)-14-hydroxy-4,12-dimethyl-3-(propan-2-yl)-8,9,14,15,24,25,26,26a-octahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosine-1,7,16,22(4H,17H)-tetrone	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O8P	biological	keep	(2R)-2-[(3S,4R,5E,10E,12E,14S,26aR)-14-hydroxy-4,12-dimethyl-1,7,16,22-tetraoxo-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl (2-bromopyridin-4-yl)carbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O8S	biological	keep	(2R)-2-[(3S,4R,5E,10E,12E,14S,26aR)-14-hydroxy-4,12-dimethyl-1,7,16,22-tetraoxo-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl [4-(trifluoromethyl)phenyl]carbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+O8V	biological	keep	(2S)-2-[(3S,4R,5E,10E,12E,14S,26aR)-14-hydroxy-4,12-dimethyl-1,7,16,22-tetraoxo-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl isoquinolin-3-ylcarbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OCW	biological	keep	Tetracenomycin X	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OI9	biological	keep	Streptothricin F	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OIY	biological	keep	Streptothricin D	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OJI	biological	keep	(2R,3R,4S,5R)-2-(2-azanylpurin-9-yl)-5-(hydroxymethyl)oxolane-3,4-diol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OLZ	biological	keep	O-(2-aminoethyl)-L-serine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ON0	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2-{[3-O-(2,6-diamino-2,6-dideoxy-beta-L-idopyranosyl)-beta-D-ribofuranosyl]oxy}-3-hydroxycyclohexyl 2-amino-4,6-O-benzylidene-2-deoxy-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OXG	biological	keep	8-OXOGUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+OXV	biological	keep	~{N}-[2-[2-[2-[2-[2-[2-[(1-methylquinolin-4-yl)methyl]-1,3-benzothiazol-3-yl]ethanoylamino]ethoxy]ethoxy]ethoxy]ethyl]pentanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+P12	biological	keep	4-[AMINO(IMINO)METHYL]-1-[2-(3-AMMONIOPROPOXY)-5-METHOXYBENZYL]PIPERAZIN-1-IUM	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+P13	biological	keep	N-[2-(3-AMINOPROPOXY)-5-(1H-INDOL-5-YL)BENZYL]-N-(2-PIPERAZIN-1-YLETHYL)AMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+P14	biological	keep	N-[2-(2-{[(4-{[AMINO(IMINO)METHYL]AMINO}BUTYL)AMINO]METHYL}-4-METHOXYPHENOXY)ETHYL]GUANIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+P5A	biological	keep	'5'-O-(N-(L-PROLYL)-SULFAMOYL)ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+P5E	biological	keep	[[(2~{R},3~{S},4~{R},5~{R})-5-[2,4-bis(oxidanylidene)pyrimidin-1-yl]-3,4-bis(oxidanyl)oxolan-2-yl]methoxy-sulfanyl-phosphoryl] phosphono hydrogen phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PA1	biological	keep	2-amino-2-deoxy-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PA2	biological	keep	PAROMOMYCIN (RING 2)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PAR	biological	keep	PAROMOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PCY	biological	keep	Pactamycin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PDI	biological	keep	PHOSPHORIC ACID MONO-(3-HYDROXY-PROPYL) ESTER	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PEV	biological	keep	(1S)-2-{[(2-AMINOETHOXY)(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL STEARATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PGV	biological	keep	(1R)-2-{[{[(2S)-2,3-DIHYDROXYPROPYL]OXY}(HYDROXY)PHOSPHORYL]OXY}-1-[(PALMITOYLOXY)METHYL]ETHYL (11E)-OCTADEC-11-ENOATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PGW	biological	keep	(9Z)-octadec-9-enoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PHA	biological	keep	PHENYLALANINAL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PHE	biological	keep	PHENYLALANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PLR	biological	keep	(5-HYDROXY-4,6-DIMETHYLPYRIDIN-3-YL)METHYL DIHYDROGEN PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PMZ	biological	keep	1-[10-(3-DIMETHYLAMINO-PROPYL)-10H-PHENOTHIAZIN-2-YL]-ETHANONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PNS	biological	keep	4'-PHOSPHOPANTETHEINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+POH	biological	keep	(1Z,4Z,9Z,15Z)-5,10,15,20-tetrakis(1-methylpyridin-1-ium-4-yl)-21,23-dihydroporphyrin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+POV	biological	keep	(2S)-3-(hexadecanoyloxy)-2-[(9Z)-octadec-9-enoyloxy]propyl 2-(trimethylammonio)ethyl phosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PP9	biological	keep	PROTOPORPHYRIN IX	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PPS	biological	keep	3'-PHOSPHATE-ADENOSINE-5'-PHOSPHATE SULFATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PPU	biological	keep	PUROMYCIN-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PPV	biological	keep	PYROPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PQ0	biological	keep	2-AMINO-4-OXO-4,7-DIHYDRO-3H-PYRROLO[2,3-D]PYRIMIDINE-5-CARBONITRILE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PRF	biological	keep	7-DEAZA-7-AMINOMETHYL-GUANINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PRI	biological	keep	PYRROLIDINE-2-CARBALDEHYDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PRL	biological	keep	PROFLAVIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PRO	biological	keep	PROLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PRP	biological	keep	1-O-pyrophosphono-5-O-phosphono-alpha-D-ribofuranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PST	biological	keep	THYMIDINE-5'-THIOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+PYI	biological	keep	1-[(4-AMINO-2-METHYLPYRIMIDIN-5-YL)METHYL]-3-(2-{[HYDROXY(PHOSPHONOOXY)PHOSPHORYL]OXY}ETHYL)-2-METHYLPYRIDINIUM	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+Q44	biological	keep	N-(6-oxo-6,9-dihydro-3H-purin-2-yl)acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QAX	biological	keep	6-methoxy-7-[3-(piperidin-1-yl)propoxy]quinazolin-4-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QB3	biological	keep	6-methoxy-7-[(1-methylpiperidin-4-yl)methoxy]quinazolin-4-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QEU	biological	keep	4-[4-(6,7-dimethoxyquinazolin-4-yl)piperazin-1-yl]butan-1-ol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QI9	biological	keep	Quinine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QIJ	biological	keep	4-amino-8-methylpteridine-2,7(1H,8H)-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QSA	biological	keep	~{N}-methyl-2-[2-[(~{E})-(1-methylquinolin-4-ylidene)methyl]-1,3-benzothiazol-3-yl]ethanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QSI	biological	keep	5'-O-[N-(L-GLUTAMINYL)-SULFAMOYL]ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QSV	biological	keep	(2E,2'E)-2,2'-{dibenzo[b,d]thiene-2,8-diyldi[(1E)eth-1-yl-1-ylidene]}bis(N-methylhydrazine-1-carboximidamide)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QSY	biological	keep	N-[3-(8-methoxy-4-oxo-4,5-dihydro-3H-pyrimido[5,4-b]indol-3-yl)propyl]-N-methylcyclohexanaminium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QTZ	biological	keep	mycinamicin II	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QU2	biological	keep	mycinamicin I	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QUA	biological	keep	8-HYDROXY-4-(1-HYDROXYETHYL)QUINOLINE-2-CARBOXYLIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+QW4	biological	keep	2-[(E)-(1-methylquinolin-4(1H)-ylidene)methyl]-3-(2-oxopropyl)-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+R14	biological	keep	N,N'-[acridine-3,6-diylbis(1H-1,2,3-triazole-1,4-diylbenzene-3,1-diyl)]bis[3-(diethylamino)propanamide]	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RAP	biological	keep	RAPAMYCIN IMMUNOSUPPRESSANT DRUG	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RBF	biological	keep	RIBOFLAVIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RD8	biological	keep	Radezolid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RIB	biological	keep	alpha-D-ribofuranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RIO	biological	keep	RIBOSTAMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ROS	biological	keep	N,N'-TETRAMETHYL-ROSAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ROX	biological	keep	ROXITHROMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RPO	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2-{[3-O-(2,6-diamino-2,6-dideoxy-beta-L-idopyranosyl)-beta-D-ribofuranosyl]oxy}-3-hydroxycyclohexyl 2-amino-4-O-benzyl-2-deoxy-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RS3	biological	keep	1-deoxy-1-[8-(dimethylamino)-7-methyl-2,4-dioxo-3,4-dihydrobenzo[g]pteridin-10(2H)-yl]-D-ribitol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RTP	biological	keep	RIBAVIRIN TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RU6	biological	keep	(3AS,4R,7R,8S,9S,10R,11R,13R,15R,15AR)-4-ETHYL-11-METHOXY-3A,7,9,11,13,15-HEXAMETHYL-2,6,14-TRIOXO-1-[4-(4-PYRIDIN-3-YL-1H-IMIDAZOL-1-YL)BUTYL]-10-{[3,4,6-TRIDEOXY-3-(DIMETHYLAMINO)-BETA-D-XYLO-HEXOPYRANOSYL]OXY}TETRADECAHYDRO-2H-OXACYCLOTETRADECINO[4,3-D][1,3]OXAZOL-8-YL 2,6-DIDEOXY-3-C-METHYL-3-O-METHYL-ALPHA-L-RIBO-HEXOPYRANOSIDE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+RVP	biological	keep	RIBAVIRIN MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+S81	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2,3-dihydroxycyclohexyl 2,6-diamino-2,4,6-trideoxy-4-fluoro-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+S9L	biological	keep	2-[2-(2-HYDROXYETHOXY)ETHOXY]ETHYL DIHYDROGEN PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SAH	biological	keep	S-ADENOSYL-L-HOMOCYSTEINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SAM	biological	keep	S-ADENOSYLMETHIONINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SC	biological	keep	2-DEOXY-CYTIDINE-5'-THIOPHOSPHORATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SCM	biological	keep	SPECTINOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SEC	biological	keep	SELENOCYSTEINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SER	biological	keep	SERINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SFG	biological	keep	SINEFUNGIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SIS	biological	keep	(1S,2S,3R,4S,6R)-4,6-diamino-3-{[(2S,3R)-3-amino-6-(aminomethyl)-3,4-dihydro-2H-pyran-2-yl]oxy}-2-hydroxycyclohexyl 3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SJE	biological	keep	(2R,3S,4R,5R,7S,9S,10S,11R,12S,13R)-12-(((2R,4R,5S,6S)-4,5-dihydroxy-4,6-dimethyltetrahydro-2H-pyran-2-yl)oxy)-2-((S)-1-(((2R,3R,4R,5R,6R)-5-hydroxy-3,4-dimethoxy-6-methyltetrahydro-2H-pyran-2-yl)oxy)propan-2-yl)-10-(((2S,3R,4R,6R)-3-hydroxy-4-(methoxyamino)-6-methyltetrahydro-2H-pyran-2-yl)oxy)-3,5,7,9,11,13-hexamethyl-7-(((2-((2-nitrophenyl)sulfonamido)ethyl)carbamoyl)oxy)-6,14-dioxooxacyclotetradecan-4-yl 3-methylbutanoate	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+SJP	biological	keep	(2R,3R)-4-amino-N-[(1R,2S,3R,4R,5S)-5-amino-4-[(2,6-diamino-2,3,4,6-tetradeoxy-alpha-D-erythro-hexopyranosyl)oxy]-3-{[3-O-(2,6-diamino-2,3,4,6-tetradeoxy-beta-L-threo-hexopyranosyl)-beta-D-ribofuranosyl]oxy}-2-hydroxycyclohexyl]-3-fluoro-2-hydroxybutanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SLD	biological	keep	(3Z)-N-[(4E)-5-(4-{(5S)-5-[(acetylamino)methyl]-2-oxo-1,3-oxazolidin-3-yl}-2-fluorophenyl)pent-4-en-1-yl]-3-(4-methyl-2,6-dioxo-1,6-dihydropyrimidin-5(2H)-ylidene)propanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SLZ	biological	keep	L-THIALYSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SO1	biological	keep	[1R-(1.ALPHA.,3A.BETA.,4.BETA.,4A.BETA.,7.BETA.,7A.ALPHA.,8A.BETA.)]8A-[(6-DEOXY-4-O-METHYL-BETA-D-ALTROPYRANOSYLOXY)METHYL]-4-FORMYL-4,4A,5,6,7,7A,8,8A-OCTAHYDRO-7-METHYL-3-(1-METHYLETHYL)-1,4-METHANO-S-INDACENE-3A(1H)-CARBOXYLIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SPR	biological	keep	SPIRAMYCIN I	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SPS	biological	keep	SPARSOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SRY	biological	keep	STREPTOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SS0	biological	keep	(8R)-8-[(dimethylamino)methyl]-1-[3-(dimethylamino)propyl]-1,7,8,9-tetrahydrochromeno[5,6-d]imidazol-2-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SSA	biological	keep	5'-O-(N-(L-SERYL)-SULFAMOYL)ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SVN	biological	keep	thieno[2,3-b]pyrazin-7-amine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+SY5	biological	keep	2-[[[(3~{R},5~{R})-3-azanyl-6-(3-azanylpropylamino)-5-oxidanyl-hexanoyl]amino]-methyl-amino]ethanoic acid	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+T0A	biological	keep	5-deazatetrahydropterin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+T1C	biological	keep	TIGECYCLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+T8B	biological	keep	Thermorubin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TAC	biological	keep	TETRACYCLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TAO	biological	keep	TROLEANDOMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TEL	biological	keep	TELITHROMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TEP	biological	keep	THEOPHYLLINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TFX	biological	keep	2-[4-(dimethylamino)phenyl]-3,6-dimethyl-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TG	biological	keep	2-azanyl-9-[(2~{R},3~{R},4~{S})-3-oxidanyl-4-[oxidanyl-bis(oxidanylidene)-$l^{6}-phosphanyl]oxy-oxolan-2-yl]-1~{H}-purin-6-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+THF	biological	keep	5-HYDROXYMETHYLENE-6-HYDROFOLIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+THG	biological	keep	(6S)-5,6,7,8-TETRAHYDROFOLATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TIX	biological	keep	ailanthone	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TOA	biological	keep	3-ammonio-3-deoxy-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TOB	biological	keep	1,3-DIAMINO-5,6-DIHYDROXYCYCLOHEXANE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TOC	biological	keep	2,6-diammonio-2,3,6-trideoxy-alpha-D-glucopyranose	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TOY	biological	keep	TOBRAMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TPP	biological	keep	THIAMINE DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TPS	biological	keep	THIAMIN PHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TRP	biological	keep	TRYPTOPHAN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TS6	biological	keep	Monothiophosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TSB	biological	keep	5'-O-(N-(L-THREONYL)-SULFAMOYL)ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TTP	biological	keep	THYMIDINE-5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TYE	biological	keep	4-[(2S)-2-amino-3-hydroxypropyl]phenol	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TYK	biological	keep	TYLOSIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+TYR	biological	keep	TYROSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+U5P	biological	keep	URIDINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+U6A	biological	keep	N-carboxy-L-threonine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+U7V	biological	keep	Tedizolid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+U7Y	biological	keep	Tedizolid isomer	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UAM	biological	keep	Amicoumacin A	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UCR	biological	keep	N-{(4R,6R,9S,10R,13S,15aS,17R,20R,22S,24aS)-22-benzyl-6-[3-(4-{[(3R,4R,5E,10E,12E,14S,16R,23R,26aR)-16-fluoro-14-hydroxy-12-methyl-1,7,22-trioxo-3-(propan-2-yl)-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-4-yl]methyl}-1H-1,2,3-triazol-1-yl)propyl]-17-hydroxy-10,23-dimethyl-5,8,12,15,21,24-hexaoxo-13-phenyldocosahydro-12H-pyrido[2,1-f]pyrrolo[2,1-l][1,4,7,10,13,16]oxapentaazacyclononadecin-9-yl}-3-hydroxypyridine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UCX	biological	keep	(3R,4R,5E,10E,12E,14S,16R,23S,26aR)-16-fluoro-14-hydroxy-12-methyl-3-(propan-2-yl)-4-(prop-2-yn-1-yl)-3,4,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,7H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosine-1,7,22-trione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UDF	biological	keep	~{N}-[(3~{S},6~{S},12~{R},15~{S},16~{R},19~{S},22~{S},24~{R})-12-[2-[(azanylidene-$l^{4}-azanylidene)amino]ethyl]-4,16-dimethyl-24-oxidanyl-2,5,11,14,18,21-hexakis(oxidanylidene)-19-phenyl-3-(phenylmethyl)-17-oxa-1,4,10,13,20-pentazatricyclo[20.4.0.0^{6,10}]hexacosan-15-yl]-3-oxidanyl-pyridine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UDP	biological	keep	URIDINE-5'-DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UDU	biological	keep	N-{(4R,6R,9S,10R,13S,15aS,17R,20R,22S,24aS)-22-benzyl-6-[2-(4-{[(3R,4R,5E,10E,12E,14S,16R,23S,26aR)-16-fluoro-14-hydroxy-12-methyl-1,7,22-trioxo-3-(propan-2-yl)-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-4-yl]methyl}-1H-1,2,3-triazol-1-yl)ethyl]-17-hydroxy-10,23-dimethyl-5,8,12,15,21,24-hexaoxo-13-phenyldocosahydro-12H-pyrido[2,1-f]pyrrolo[2,1-l][1,4,7,10,13,16]oxapentaazacyclononadecin-9-yl}-3-hydroxypyridine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UE6	biological	keep	N-{2-[4-(aminomethyl)-1H-1,2,3-triazol-1-yl]ethyl}-2-[(3R,4R,5E,10E,12E,14S,16R,23S,26aR)-16-fluoro-14-hydroxy-12-methyl-1,7,22-trioxo-3-(propan-2-yl)-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-4-yl]acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UEC	biological	keep	2-[(3R,4R,5E,10E,12E,14S,16R,23S,26aR)-16-fluoro-14-hydroxy-12-methyl-1,7,22-trioxo-3-(propan-2-yl)-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-4-yl]-N-{2-[4-(pyridin-4-yl)-1H-1,2,3-triazol-1-yl]ethyl}acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UG1	biological	keep	5-amino-1-(pyridin-4-yl)-1H-imidazole-4-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UG4	biological	keep	5-amino-1-(pyridin-3-yl)-1H-imidazole-4-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UH0	biological	keep	~{N}-[[(5~{S})-3-[3-fluoranyl-4-[6-(2-methyl-1,2,3,4-tetrazol-5-yl)pyridin-3-yl]phenyl]-2-oxidanylidene-1,3-oxazolidin-5-yl]methyl]-2-[methyl-[(2~{R},3~{R},4~{S},6~{R})-6-methyl-2,3-bis(oxidanyl)oxan-4-yl]amino]ethanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UH6	biological	keep	(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-2-ethyl-3,4,10-trihydroxy-3,5,6,8,10,12,14-heptamethyl-15-oxo-11-({3,4,6-trideoxy-3-[(2-{[2-({[(5S)-3-{(4M)-3-fluoro-4-[(6P)-6-(2-methyl-2H-tetrazol-5-yl)pyridin-3-yl]phenyl}-2-oxo-1,3-oxazolidin-5-yl]methyl}amino)-2-oxoethyl]sulfanyl}ethyl)(methyl)amino]-beta-D-xylo-hexopyranosyl}oxy)-1-oxa-6-azacyclopentadecan-13-yl 2,6-dideoxy-3-C-methyl-3-O-methyl-alpha-L-ribo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UHP	biological	keep	(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-2-ethyl-3,4,10-trihydroxy-3,5,6,8,10,12,14-heptamethyl-15-oxo-11-({3,4,6-trideoxy-3-[{[1-(2-{[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]amino}-2-oxoethyl)-1H-1,2,3-triazol-4-yl]methyl}(methyl)amino]-beta-D-xylo-hexopyranosyl}oxy)-1-oxa-6-azacyclopentadecan-13-yl 2,6-dideoxy-3-C-methyl-3-O-methyl-alpha-L-ribo-hexopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UI0	biological	keep	(2R)-2-[(3S,4R,5E,10E,12E,14S,16R,23S,26aR)-16-fluoro-14-hydroxy-12-methyl-1,7,22-trioxo-4-(prop-2-en-1-yl)-4,7,8,9,14,15,16,17,24,25,26,26a-dodecahydro-1H,3H,22H-21,18-(azeno)pyrrolo[2,1-c][1,8,4,19]dioxadiazacyclotetracosin-3-yl]propyl isoquinolin-3-ylcarbamate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UI6	biological	keep	2-{[(2S,3R,4S,6R)-2-{[(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-2-ethyl-3,4,10-trihydroxy-13-{[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy}-3,5,6,8,10,12,14-heptamethyl-15-oxo-1-oxa-6-azacyclopentadecan-11-yl]oxy}-3-hydroxy-6-methyloxan-4-yl](methyl)amino}-N-{[(5S)-3-{(4M)-3-fluoro-4-[(6P)-6-(2-methyl-2H-tetrazol-5-yl)pyridin-3-yl]phenyl}-2-oxo-1,3-oxazolidin-5-yl]methyl}acetamide (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UI9	biological	keep	2-chloro-N-{[(5S)-3-{(4M)-3-fluoro-4-[(6P)-6-(2-methyl-2H-tetrazol-5-yl)pyridin-3-yl]phenyl}-2-oxo-1,3-oxazolidin-5-yl]methyl}acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UIF	biological	keep	[(2~{S},3~{S},4~{R},6~{R})-4-[[2-[[(5~{S})-3-[3-fluoranyl-4-[6-(2-methyl-1,2,3,4-tetrazol-5-yl)pyridin-3-yl]phenyl]-2-oxidanylidene-1,3-oxazolidin-5-yl]methylamino]-2-oxidanylidene-ethyl]-methyl-amino]-6-methyl-2-(phenylcarbonyloxy)oxan-3-yl] benzoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UIU	biological	keep	N-acetyl-L-tyrosyl-N-[(3M)-3-(1-{4-[(3aS,4R,7S,9R,10R,11R,13R,15R,15aR)-4-ethyl-7-fluoro-11-methoxy-3a,7,9,11,13,15-hexamethyl-2,6,8,14-tetraoxo-10-{[3,4,6-trideoxy-3-(dimethylamino)-beta-D-xylo-hexopyranosyl]oxy}dodecahydro-2H-oxacyclotetradecino[4,3-d][1,3]oxazol-1(4H)-yl]butyl}-1H-1,2,3-triazol-4-yl)phenyl]-L-methioninamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UK3	biological	keep	(2~{R})-~{N}-[(2~{R})-6-azanyl-1-[[(2~{R})-1-[[(2~{R})-1-[[3-[1-[4-[(1~{S},2~{R},5~{S},7~{R},8~{R},9~{R},11~{R},13~{R},14~{R})-8-[(2~{S},3~{R},4~{S},6~{R})-4-(dimethylamino)-6-methyl-3-oxidanyl-oxan-2-yl]oxy-2-ethyl-5-fluoranyl-9-methoxy-1,5,7,11,13-pentamethyl-4,6,12,16-tetrakis(oxidanylidene)-3,17-dioxa-15-azabicyclo[12.3.0]heptadecan-15-yl]butyl]-1,2,3-triazol-4-yl]phenyl]amino]-4-methylsulfanyl-1-oxidanylidene-butan-2-yl]amino]-3-(4-hydroxyphenyl)-1-oxidanylidene-propan-2-yl]amino]-1-oxidanylidene-hexan-2-yl]-1-[(2~{R})-2-[[(2~{R})-2-[2-[[2,3-bis(oxidanyl)phenyl]carbonyl-[4-[[2,3-bis(oxidanyl)phenyl]carbonylamino]butyl]amino]ethanoylamino]-3-(1~{H}-indol-3-yl)propanoyl]amino]-3-oxidanyl-propanoyl]pyrrolidine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ULR	biological	keep	4-[(3~{S})-3-ethylpiperazin-1-yl]-2-fluoranyl-~{N}-(2-methylimidazo[1,2-a]pyrazin-6-yl)benzamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UMO	biological	keep	2'-F-4'-OMe U	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+URA	biological	keep	URACIL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+URC	biological	keep	URIC ACID	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+URI	biological	keep	URIDINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UTP	biological	keep	URIDINE 5'-TRIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UYS	biological	keep	3-amino-N-(diaminomethylidene)-5-(dimethylamino)-6-(phenylethynyl)pyrazine-2-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+UZR	biological	keep	2'-deoxy-2'-triaza-1,2-dien-2-ium-1-yl-uridine-5'-monophosphate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V4J	biological	keep	2-{[(4R)-4-hydroxyhexyl]oxy}ethyl 5-[(3aS,4S,6aR)-2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl]pentanoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V5Z	biological	keep	DMHBO+	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V6T	biological	keep	DMHBI+	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V71	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2,3-dihydroxycyclohexyl 2,6-diamino-2,4,6-trideoxy-4-fluoro-alpha-D-galactopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V7A	biological	keep	Sarecycline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V7U	biological	keep	2,4-dinitroaniline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V8A	biological	keep	2,7-bis[3-(morpholin-4-yl)propyl]-4,9-bis{[3-(morpholin-4-yl)propyl]amino}benzo[lmn][3,8]phenanthroline-1,3,6,8(2H,7H)-tetrone	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+V8C	biological	keep	5-aminocarbonyl-2-[3-(dimethylamino)-6-dimethylazaniumylidene-xanthen-9-yl]benzoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VAA	biological	keep	N-[VALINYL]-N'-[ADENOSYL]-DIAMINOSUFONE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VAL	biological	keep	VALINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VIB	biological	keep	3-(4-AMINO-2-METHYL-PYRIMIDIN-5-YLMETHYL)-5-(2-HYDROXY-ETHYL)-4-METHYL-THIAZOL-3-IUM	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VIF	biological	keep	Flopristin	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+VIR	biological	keep	VIRGINIAMYCIN M1	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VK0	biological	keep	2-[(~{E})-[6-(4-methoxyphenyl)-1-methyl-quinolin-4-ylidene]methyl]-3-methyl-1,3-benzothiazole	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VKI	biological	keep	3-[2,16-dioxo-20-(2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl)-6,9,12-trioxa-3,15-diazaicosan-1-yl]-2-{(E)-[6-(4-methoxyphenyl)-1-methylquinolin-4(1H)-ylidene]methyl}-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VLR	biological	keep	3-{2,16-dioxo-20-[(3aS,4R,6aS)-2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl]-6,9,12-trioxa-3,15-diazaicosan-1-yl}-2-{(E)-[6-(4-methoxyphenyl)-1-methylquinolin-4(1H)-ylidene]methyl}-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VOL	biological	keep	L-VALINOL	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VRT	biological	keep	2'-(L-NORVALYL)AMINO-2'-DEOXYADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VSN	biological	keep	5'-O-[(R)-hydroxy(thiophosphonooxy)phosphoryl]guanosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VTE	biological	keep	~{N}-(2-pyrrolidin-1-ylethyl)-2-[3,4,5-tris(oxidanyl)phenyl]carbonyl-1-benzofuran-5-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+VTR	biological	keep	2-[2,6-bis(bromanyl)-3,4,5-tris(oxidanyl)phenyl]carbonyl-~{N}-(2-pyrrolidin-1-ylethyl)-1-benzofuran-5-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+W53	biological	keep	3-(7-azanyl-1,8-naphthyridin-2-yl)-2-[(7-azanyl-1,8-naphthyridin-2-yl)methyl]-~{N}-(3-azanylpropyl)propanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+W5Y	biological	keep	5'-O-(L-phenylalanylsulfamoyl)adenosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+W6F	biological	keep	2-[(E)-(1,7-dimethylquinolin-4(1H)-ylidene)methyl]-3-{2,16-dioxo-20-[(3aR,4S,6aR)-2-oxohexahydro-1H-thieno[3,4-d]imidazol-4-yl]-6,9,12-trioxa-3,15-diazaicosan-1-yl}-1,3-benzothiazol-3-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+WC9	biological	keep	(4S,5aS,8S,8aR)-4-(2-methylpropyl)-N-[(1R,5Z,7R,8R,9R,10R,11S,12R)-10,11,12-trihydroxy-7-methyl-13-oxa-2-thiabicyclo[7.3.1]tridec-5-en-8-yl]octahydro-2H-oxepino[2,3-c]pyrrole-8-carboxamide (non-preferred name)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+WDP	biological	keep	Sequanamycin 9	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+WIN	biological	keep	methyl (5beta,7alpha,9beta,10alpha,11alpha,12alpha,13beta,15alpha)-15-{[(2E)-3,4-dimethylpent-2-enoyl]oxy}-3,11,12-trihydroxy-2,16-dioxo-13,20-epoxypicras-3-en-21-oate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+WSB	biological	keep	5'-O-[(S)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]methyl}phosphoryl]uridine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+WV3	biological	keep	4-{(2R)-2-[(1R,3S,5S)-3,5-dimethyl-2-oxocyclohexyl]-2-hydroxyethyl}piperidine-2,6-dione	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+X1K	biological	keep	(3~{R})-3-[(1~{S})-2-[(1~{R},3~{S},4~{a}~{S},8~{a}~{S})-5,5,8~{a}-trimethyl-2-methylidene-3-oxidanyl-3,4,4~{a},6,7,8-hexahydro-1~{H}-naphthalen-1-yl]-1-oxidanyl-ethyl]pyrrolidine-2,5-dione	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+X5R	biological	keep	methyl (2E)-3-{(4Z)-4-[(3,5-difluoro-4-hydroxyphenyl)methylidene]-1-methyl-5-oxo-4,5-dihydro-1H-imidazol-2-yl}prop-2-enoate	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+XAN	biological	keep	XANTHINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+XMP	biological	keep	XANTHOSINE-5'-MONOPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+XXX	biological	keep	(1R,2R,3S,4R,6S)-4,6-diamino-2,3-dihydroxycyclohexyl 2,6-diamino-2,6-dideoxy-alpha-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+Y53	biological	keep	Branaplam	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+Y59	biological	keep	7-(4,7-diazaspiro[2.5]octan-7-yl)-2-(2,8-dimethylimidazo[1,2-b]pyridazin-6-yl)-1~{H}-pyrido[1,2-a]pyrimidin-4-one	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YAT	biological	keep	emetine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YB3	biological	keep	2-(8-fluoranyl-2-methyl-imidazo[1,2-a]pyridin-6-yl)-6-(4-methylpiperazin-1-yl)quinazoline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YMP	biological	keep	O-(ADENOSINE-5'-O-YL)-N-(L-TYROSYL)PHOSPHORAMIDATE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YMZ	biological	keep	(11R,12S)- Mefloquine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YO3	biological	keep	YO3-biotin	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YQM	biological	keep	Eravacycline	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YRW	biological	keep	3-aminopyridine-4-carboxamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YSA	biological	keep	5'-O-[N-(L-TYROSYL)SULFAMOYL]ADENOSINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+YXM	biological	keep	N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]-5-(triphenyl-lambda~5~-phosphanyl)pentanamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZAN	biological	keep	5'-O-[(S)-hydroxy{[(S)-hydroxy(phosphonooxy)phosphoryl]amino}phosphoryl]adenosine	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZBA	biological	keep	12,13-Epoxytrichothec-9-ene-3,4,8,15-tetrol-4,15-diacetate-8-isovalerate	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+ZC0	biological	keep	Contezolid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZIT	biological	keep	AZITHROMYCIN	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZIV	biological	keep	(2~{S})-4-[[(2~{R},3~{S},4~{R},5~{R})-5-(6-aminopurin-9-yl)-3,4-bis(oxidanyl)oxolan-2-yl]methyl-[2-[2-azanyl-9-[(2~{R},3~{R},4~{R},5~{R})-5-[bis(oxidanyl)phosphanyloxymethyl]-3,4-bis(oxidanyl)oxolan-2-yl]-6-oxidanylidene-3~{H}-purin-7-yl]ethyl]amino]-2-azanyl-butanoic acid	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZJS	biological	keep	N-(3-methylbut-2-en-1-yl)adenosine 5'-(dihydrogen phosphate)	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZLD	biological	keep	N-{[(5S)-3-(3-fluoro-4-morpholin-4-ylphenyl)-2-oxo-1,3-oxazolidin-5-yl]methyl}acetamide	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZWB	biological	keep	(3~{R})-3-[(1~{S})-2-[(1~{R},3~{S},4~{a}~{S},7~{S},8~{a}~{S})-7-bromanyl-5,5,8~{a}-trimethyl-2-methylidene-3-oxidanyl-3,4,4~{a},6,7,8-hexahydro-1~{H}-naphthalen-1-yl]-1-oxidanyl-ethyl]pyrrolidine-2,5-dione	code first seen in the PDB pkls, decided by CCD identity	antibiotic / drug / toxin / modified nucleotide / peptide piece (CCD name)	no	20261002
+ZZR	biological	keep	3,6-diamino-1,5-dihydro[1,2,4]triazolo[4,3-b][1,2,4]triazol-4-ium	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+ZZS	biological	keep	1,3,5-TRIAZINE-2,4-DIAMINE	ligand census of the RNA PDB entries (rule V4)	not on an additive list	no	20261002
+A1BE0	metal_cofactor	keep	ethynyl-4-(4-phenyl-2,3,4-triazole)-propanamine-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BE1	metal_cofactor	keep	ethynyl-4-(4-phenyl-2,3,4-triazole)-guanidinium-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEN	metal_cofactor	keep	ethynyl-4-nitrobenzene-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BER	metal_cofactor	keep	ethynyl-3-methylbenzene-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BES	metal_cofactor	keep	ethynyl-4-methoxybenzene-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BET	metal_cofactor	keep	ethynyl-benzothiophene-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEU	metal_cofactor	keep	ethynyl-4,1'-biphenyl-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEW	metal_cofactor	keep	ethynyl-pyrene-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEX	metal_cofactor	keep	ethynyl-benzofuran-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEY	metal_cofactor	keep	ethynyl-N-phenylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BEZ	metal_cofactor	keep	ethynyl-N-ethylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1BI7	metal_cofactor	keep	naphthalen-2-yl 3-[(3~{R},4~{R},5~{R},9~{S},14~{S},15~{S},19~{S},20~{S},21~{R})-4,15,20-tris(2-azanyl-2-oxidanylidene-ethyl)-9,14,19-tris(3-azanyl-3-oxidanylidene-propyl)-5-[3-[[(2~{R})-2-[[(2~{R},3~{S},4~{R},5~{S})-5-(5,6-dimethylbenzimidazol-1-yl)-2-(hydroxymethyl)-4-oxidanyl-oxolan-3-yl]oxy-oxidanyl-phosphoryl]oxypropyl]amino]-3-oxidanylidene-propyl]-5,7,10,10,15,17,20,21-octamethyl-22-aza-2,23,24-triazonia-1$l^{5}-cobaltaoctacyclo[11.9.1.1^{1,8}.0^{2,6}.0^{3,21}.0^{16,23}.0^{18,22}.0^{11,24}]tetracosa-2(6),7,11(24),12,16(23),17-hexaen-1-yl]prop-2-ynoate	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMT	metal_cofactor	keep	ethynyl-N-cyclopentylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMU	metal_cofactor	keep	ethynyl-N-cyclopropylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMV	metal_cofactor	keep	ethynyl-N-CH2-cyclopropylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMW	metal_cofactor	keep	ethynyl-N-cyclohexylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMX	metal_cofactor	keep	ethynyl-N-CH2-cyclopentylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+A1DMY	metal_cofactor	keep	ethynyl-N-CH2-cyclohexylpropiolamide-cobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+AF3	metal_cofactor	keep	ALUMINUM FLUORIDE	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+ALF	metal_cofactor	keep	TETRAFLUOROALUMINATE ION	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+B12	metal_cofactor	keep	COBALAMIN	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+B1Z	metal_cofactor	keep	Adenosylcobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+BEF	metal_cofactor	keep	BERYLLIUM TRIFLUORIDE ION	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+CNC	metal_cofactor	keep	CYANOCOBALAMIN	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+F3S	metal_cofactor	keep	FE3-S4 CLUSTER	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+FES	metal_cofactor	keep	FE2/S2 (INORGANIC) CLUSTER	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+I2A	metal_cofactor	keep	Hydroxocobalamin	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+MGF	metal_cofactor	keep	TRIFLUOROMAGNESATE	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+Q61	metal_cofactor	keep	guanosine-5'-monophosphate-2',3'-vanadate	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+SF4	metal_cofactor	keep	IRON/SULFUR CLUSTER	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+ZKP	metal_cofactor	keep	FE3-S4 methylated cluster	ligand census of the RNA PDB entries (rule V4)	multi-atom metal cofactor	no	20261002
+ACT	af3_crystallization_aid	strip	ACETATE ION	ligand census of the RNA PDB entries (rule V4)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+CD	af3_crystallization_aid	strip	CADMIUM ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+DMS	af3_crystallization_aid	strip	DIMETHYL SULFOXIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+EDO	af3_crystallization_aid	strip	1,2-ETHANEDIOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+EPE	af3_crystallization_aid	strip	4-(2-HYDROXYETHYL)-1-PIPERAZINE ETHANESULFONIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+FMT	af3_crystallization_aid	strip	FORMIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+GOL	af3_crystallization_aid	strip	GLYCEROL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+IOD	af3_crystallization_aid	strip	IODIDE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+MES	af3_crystallization_aid	strip	2-(N-MORPHOLINO)-ETHANESULFONIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+MPD	af3_crystallization_aid	strip	(4S)-2-METHYL-2,4-PENTANEDIOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+PEG	af3_crystallization_aid	strip	DI(HYDROXYETHYL)ETHER	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+PG4	af3_crystallization_aid	strip	TETRAETHYLENE GLYCOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+PGE	af3_crystallization_aid	strip	TRIETHYLENE GLYCOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+PO4	af3_crystallization_aid	strip	PHOSPHATE ION	ligand census of the RNA PDB entries (rule V4)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+SO4	af3_crystallization_aid	strip	SULFATE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+TRS	af3_crystallization_aid	strip	2-AMINO-2-HYDROXYMETHYL-PROPANE-1,3-DIOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 CRYSTALLIZATION_AIDS	no	20261002
+144	af3_exclusion_additive	strip	TRIS-HYDROXYMETHYL-METHYL-AMMONIUM	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+15P	af3_exclusion_additive	strip	POLYETHYLENE GLYCOL (N=34)	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+1PE	af3_exclusion_additive	strip	PENTAETHYLENE GLYCOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+2F2	af3_exclusion_additive	strip	dimethyl ether	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+2JC	af3_exclusion_additive	strip	N-ethylglycine	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+3HR	af3_exclusion_additive	strip	(3R)-3-hydroxybutanoic acid	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+3SY	af3_exclusion_additive	strip	2,2-bis(hydroxymethyl)propane-1,3-diol	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+7N5	af3_exclusion_additive	strip	2-Ketohexanoic acid	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+7PE	af3_exclusion_additive	strip	2-(2-(2-(2-(2-(2-ETHOXYETHOXY)ETHOXY)ETHOXY)ETHOXY)ETHOXY)ETHANOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+9JE	af3_exclusion_additive	strip	pentane-1,5-diol	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+AAE	af3_exclusion_additive	strip	ACETOACETIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+ACE	af3_exclusion_additive	strip	ACETYL GROUP	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+ACN	af3_exclusion_additive	strip	ACETONE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+ACY	af3_exclusion_additive	strip	ACETIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+AZI	af3_exclusion_additive	strip	AZIDE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BAM	af3_exclusion_additive	strip	BENZAMIDINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BCN	af3_exclusion_additive	strip	BICINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BCT	af3_exclusion_additive	strip	BICARBONATE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BDN	af3_exclusion_additive	strip	BENZAMIDINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BEN	af3_exclusion_additive	strip	BENZAMIDINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BME	af3_exclusion_additive	strip	BETA-MERCAPTOETHANOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BO3	af3_exclusion_additive	strip	BORIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BTB	af3_exclusion_additive	strip	2-[BIS-(2-HYDROXY-ETHYL)-AMINO]-2-HYDROXYMETHYL-PROPANE-1,3-DIOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BTC	af3_exclusion_additive	strip	CYSTEINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+BU1	af3_exclusion_additive	strip	1,4-BUTANEDIOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+C8E	af3_exclusion_additive	strip	(HYDROXYETHYLOXY)TRI(ETHYLOXY)OCTANE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CAD	af3_exclusion_additive	strip	CACODYLIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CAQ	af3_exclusion_additive	strip	CATECHOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CBM	af3_exclusion_additive	strip	CARBOXYMETHYL GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CCN	af3_exclusion_additive	strip	ACETONITRILE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CIT	af3_exclusion_additive	strip	CITRIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CM	af3_exclusion_additive	strip	CARBOXYMETHYL GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CO3	af3_exclusion_additive	strip	CARBONATE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+CXS	af3_exclusion_additive	strip	3-CYCLOHEXYL-1-PROPYLSULFONIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+D10	af3_exclusion_additive	strip	DECANE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+DEP	af3_exclusion_additive	strip	DIETHYL PHOSPHONATE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+DIO	af3_exclusion_additive	strip	1,4-DIETHYLENE DIOXIDE	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+DN	af3_exclusion_additive	strip	UNKNOWN 2'-DEOXYNUCLEOTIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+DOD	af3_exclusion_additive	strip	DEUTERATED WATER	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+DOX	af3_exclusion_additive	strip	DIOXANE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+EEE	af3_exclusion_additive	strip	ETHYL ACETATE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+EGL	af3_exclusion_additive	strip	ETHYLENE GLYCOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+EOH	af3_exclusion_additive	strip	ETHANOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+EOX	af3_exclusion_additive	strip	ETHYLOXY GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+ETF	af3_exclusion_additive	strip	TRIFLUOROETHANOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+FCY	af3_exclusion_additive	strip	FREE CYSTEINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+FJO	af3_exclusion_additive	strip	propane-1,1,1,3-tetrol	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+FLC	af3_exclusion_additive	strip	CITRATE ANION	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+FW5	af3_exclusion_additive	strip	(2~{S})-3-methoxypropane-1,2-diol	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+GYF	af3_exclusion_additive	strip	methyl 3-sulfanylpropanoate	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+HED	af3_exclusion_additive	strip	2-HYDROXYETHYL DISULFIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+IMD	af3_exclusion_additive	strip	IMIDAZOLE	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+IPA	af3_exclusion_additive	strip	ISOPROPYL ALCOHOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+IPH	af3_exclusion_additive	strip	PHENOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+LDA	af3_exclusion_additive	strip	LAURYL DIMETHYLAMINE-N-OXIDE	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MB3	af3_exclusion_additive	strip	1-methylpyrrolidin-2-one	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MEG	af3_exclusion_additive	strip	(2S,3S)-2-azanyl-3-methyl-pentanedioic acid	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MLA	af3_exclusion_additive	strip	MALONIC ACID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MLI	af3_exclusion_additive	strip	MALONATE ION	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MOH	af3_exclusion_additive	strip	METHANOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+MRD	af3_exclusion_additive	strip	(4R)-2-METHYLPENTANE-2,4-DIOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+N	af3_exclusion_additive	strip	ANY 5'-MONOPHOSPHATE NUCLEOTIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+NH2	af3_exclusion_additive	strip	AMINO GROUP	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+NHE	af3_exclusion_additive	strip	2-[N-CYCLOHEXYLAMINO]ETHANE SULFONIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+NO3	af3_exclusion_additive	strip	NITRATE ION	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+O4B	af3_exclusion_additive	strip	1,4,7,10,13,16-HEXAOXACYCLOOCTADECANE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+OHE	af3_exclusion_additive	strip	HYDROXYETHYL GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+OMB	af3_exclusion_additive	strip	OXYMETHYLENE BRIDGING GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+OME	af3_exclusion_additive	strip	METHOXY GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+OXA	af3_exclusion_additive	strip	OXYDIMETHYLENE GROUP	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+P6G	af3_exclusion_additive	strip	HEXAETHYLENE GLYCOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PE3	af3_exclusion_additive	strip	3,6,9,12,15,18,21,24,27,30,33,36,39-TRIDECAOXAHENTETRACONTANE-1,41-DIOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PE4	af3_exclusion_additive	strip	2-{2-[2-(2-{2-[2-(2-ETHOXY-ETHOXY)-ETHOXY]-ETHOXY}-ETHOXY)-ETHOXY]-ETHOXY}-ETHANOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PEO	af3_exclusion_additive	strip	HYDROGEN PEROXIDE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PG0	af3_exclusion_additive	strip	2-(2-METHOXYETHOXY)ETHANOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PGR	af3_exclusion_additive	strip	R-1,2-PROPANEDIOL	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+POL	af3_exclusion_additive	strip	N-PROPANOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+PVO	af3_exclusion_additive	strip	2,2-bis(oxidanyl)propanoic acid	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+SCN	af3_exclusion_additive	strip	THIOCYANATE ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+SEO	af3_exclusion_additive	strip	2-MERCAPTOETHANOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+SIN	af3_exclusion_additive	strip	SUCCINIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+STO	af3_exclusion_additive	strip	STAUROSPORINE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+TAR	af3_exclusion_additive	strip	D(-)-TARTARIC ACID	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+TBU	af3_exclusion_additive	strip	TERTIARY-BUTYL ALCOHOL	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+TME	af3_exclusion_additive	strip	PROPANE	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+UNK	af3_exclusion_additive	strip	UNKNOWN	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+UNL	af3_exclusion_additive	strip	Unknown ligand	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+UNX	af3_exclusion_additive	strip	UNKNOWN ATOM OR ION	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+UPL	af3_exclusion_additive	strip	UNKNOWN BRANCHED FRAGMENT OF PHOSPHOLIPID	nucleo/data/constants.py AF3 list (not in the census pkls)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+URE	af3_exclusion_additive	strip	UREA	ligand census of the RNA PDB entries (rule V4)	AF3 LIGAND_EXCLUSION (additive)	no	20261002
+1N7	extra_additive	strip	CHAPSO	census verifier (CCD lookup): additive filed as biological	detergent (CHAPSO)	no	20261002
+2HP	extra_additive	strip	DIHYDROGENPHOSPHATE ION	ligand census of the RNA PDB entries (rule V4)	phosphate (PO4 is an AF3 aid)	no	20261002
+ARF	extra_additive	strip	FORMAMIDE	census verifier: grey code, decided by CCD identity	solvent additive (formamide)	no	20261002
+B3P	extra_additive	strip	2-[3-(2-HYDROXY-1,1-DIHYDROXYMETHYL-ETHYLAMINO)-PROPYLAMINO]-2-HYDROXYMETHYL-PROPANE-1,3-DIOL	ligand census of the RNA PDB entries (rule V4)	buffer (bis-tris propane)	no	20261002
+BO4	extra_additive	strip	BORATE ION	ligand census of the RNA PDB entries (rule V4)	borate (BO3 is AF3-excluded)	no	20261002
+BOG	extra_additive	strip	octyl beta-D-glucopyranoside	ligand census of the RNA PDB entries (rule V4)	detergent	no	20261002
+BU3	extra_additive	strip	(R,R)-2,3-BUTANEDIOL	ligand census of the RNA PDB entries (rule V4)	polyol (2,3-butanediol)	no	20261002
+CAC	extra_additive	strip	CACODYLATE ION	ligand census of the RNA PDB entries (rule V4)	buffer (cacodylate; CAD is AF3-excluded)	no	20261002
+DMU	extra_additive	strip	DECYL-BETA-D-MALTOPYRANOSIDE	ligand census of the RNA PDB entries (rule V4)	detergent	no	20261002
+HEZ	extra_additive	strip	HEXANE-1,6-DIOL	ligand census of the RNA PDB entries (rule V4)	polyol (1,6-hexanediol)	no	20261002
+M2M	extra_additive	strip	1-METHOXY-2-(2-METHOXYETHOXY)ETHANE	census verifier (CCD lookup): additive filed as biological	PEG-like additive (diglyme)	no	20261002
+PGO	extra_additive	strip	S-1,2-PROPANEDIOL	ligand census of the RNA PDB entries (rule V4)	polyol (1,2-propanediol)	no	20261002
+SE4	extra_additive	strip	SELENATE ION	census verifier (CCD lookup): additive filed as biological	sulfate analog (selenate soak)	no	20261002
+SEY	extra_additive	strip	selenourea	ligand census of the RNA PDB entries (rule V4)	phasing agent (selenourea)	no	20261002
+TAM	extra_additive	strip	TRIS(HYDROXYETHYL)AMINOMETHANE	ligand census of the RNA PDB entries (rule V4)	buffer (tris variant)	no	20261002
+TCE	extra_additive	strip	3,3',3''-phosphanetriyltripropanoic acid	ligand census of the RNA PDB entries (rule V4)	reducing agent (TCEP)	no	20261002
+TLA	extra_additive	strip	L(+)-TARTARIC ACID	census verifier (CCD lookup): additive filed as biological	additive (L-tartaric acid; TAR is AF3-excluded)	no	20261002
+Y01	extra_additive	strip	CHOLESTEROL HEMISUCCINATE	census verifier: grey code, decided by CCD identity	detergent additive (cholesterol hemisuccinate; membrane-protein cryo-EM)	no	20261002
+IRI	metal_additive_complex	strip	IRIDIUM HEXAMMINE ION	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+MMC	metal_additive_complex	strip	METHYL MERCURY ION	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+NCO	metal_additive_complex	strip	COBALT HEXAMMINE(III)	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+OHX	metal_additive_complex	strip	osmium (III) hexammine	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+RHD	metal_additive_complex	strip	RHODIUM HEXAMINE ION	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+WO2	metal_additive_complex	strip	OCTADECATUNGSTENYL DIPHOSPHATE	ligand census of the RNA PDB entries (rule V4)	metal hexammine / heavy-atom phasing complex	no	20261002
+N2P	polyamine	strip	PENTANE-1,5-DIAMINE	code first seen in the PDB pkls, decided by CCD identity; polyamines stripped	polyamine (cadaverine, pentane-1,5-diamine; free molecule in the in-cell M. pneumoniae ribosome maps 8P7X/8P7Y)	no	20261002
+N3D	polyamine	strip	N-methylpropane-1,3-diamine	census verifier: grey code, decided by CCD identity; polyamines stripped	N-methylpropane-1,3-diamine, a polyamine-like diamine additive: one free molecule at the same site in all 19 env2 cobalamin riboswitch crystals (37C*, 9E5*; 10-14 RNA heavy atoms within 4 A, 5 A from the cobalamin), not part of the ligand; stripped under the user's polyamine decision (strip_fix 2026-10-02; was keep + review)	no	20261002
+P24	polyamine	strip	1-(AMINOETHYL)AMINO-4-AMINOBUTANE	census verifier: grey code, decided by CCD identity; polyamines stripped	polyamine by CCD identity (1-(aminoethyl)amino-4-aminobutane); its only instance (1O9M) is bonded to PA2 inside the antibiotic, so the loader's whole-molecule rule keeps it there	no	20261002
+PUT	polyamine	strip	1,4-DIAMINOBUTANE	ligand census of the RNA PDB entries (rule V4); polyamines stripped	polyamine (putrescine; SPM/SPD are AF3-excluded)	no	20261002
+SPD	polyamine	strip	SPERMIDINE	ligand census of the RNA PDB entries (rule V4); polyamines stripped	polyamine	no	20261002
+SPK	polyamine	strip	SPERMINE (FULLY PROTONATED FORM)	ligand census of the RNA PDB entries (rule V4); polyamines stripped	polyamine (spermine, protonated)	no	20261002
+SPM	polyamine	strip	SPERMINE	ligand census of the RNA PDB entries (rule V4); polyamines stripped	polyamine	no	20261002
+0BE	single_atom_ion	strip	BERYLLIUM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+3CO	single_atom_ion	strip	COBALT (III) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+3NI	single_atom_ion	strip	NICKEL (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+4MO	single_atom_ion	strip	MOLYBDENUM(IV) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+4TI	single_atom_ion	strip	TITANIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+6MO	single_atom_ion	strip	MOLYBDENUM(VI) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+AG	single_atom_ion	strip	SILVER ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+AL	single_atom_ion	strip	ALUMINUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+AU	single_atom_ion	strip	GOLD ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+AU3	single_atom_ion	strip	GOLD 3+ ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+BA	single_atom_ion	strip	BARIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+BR	single_atom_ion	strip	BROMIDE ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+BS3	single_atom_ion	strip	Bismuth(III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+CA	single_atom_ion	strip	CALCIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CE	single_atom_ion	strip	CERIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+CL	single_atom_ion	strip	CHLORIDE ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CO	single_atom_ion	strip	COBALT (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CR	single_atom_ion	strip	CHROMIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+CS	single_atom_ion	strip	CESIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CU	single_atom_ion	strip	COPPER (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CU1	single_atom_ion	strip	COPPER (I) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+CU3	single_atom_ion	strip	COPPER (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+DY	single_atom_ion	strip	DYSPROSIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+ER3	single_atom_ion	strip	ERBIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+EU	single_atom_ion	strip	EUROPIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+EU3	single_atom_ion	strip	EUROPIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+F	single_atom_ion	strip	FLUORIDE ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+FE	single_atom_ion	strip	FE (III) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+FE2	single_atom_ion	strip	FE (II) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+GA	single_atom_ion	strip	GALLIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+GD	single_atom_ion	strip	GADOLINIUM ATOM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+GD3	single_atom_ion	strip	GADOLINIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+HG	single_atom_ion	strip	MERCURY (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+HO	single_atom_ion	strip	HOLMIUM ATOM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+HO3	single_atom_ion	strip	HOLMIUM (III) ATOM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+IN	single_atom_ion	strip	INDIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+IR	single_atom_ion	strip	IRIDIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+IR3	single_atom_ion	strip	IRIDIUM (III) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+K	single_atom_ion	strip	POTASSIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+LA	single_atom_ion	strip	LANTHANUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+LI	single_atom_ion	strip	LITHIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+LU	single_atom_ion	strip	LUTETIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+MG	single_atom_ion	strip	MAGNESIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+MN	single_atom_ion	strip	MANGANESE (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+MN3	single_atom_ion	strip	MANGANESE (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+MO	single_atom_ion	strip	MOLYBDENUM ATOM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+NA	single_atom_ion	strip	SODIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+ND	single_atom_ion	strip	Neodymium Ion	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+NH4	single_atom_ion	strip	AMMONIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+NI	single_atom_ion	strip	NICKEL (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+OS	single_atom_ion	strip	OSMIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+OS4	single_atom_ion	strip	OSMIUM 4+ ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+PB	single_atom_ion	strip	LEAD (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+PD	single_atom_ion	strip	PALLADIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+PR	single_atom_ion	strip	PRASEODYMIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+PT	single_atom_ion	strip	PLATINUM (II) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+PT4	single_atom_ion	strip	PLATINUM (IV) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+RB	single_atom_ion	strip	RUBIDIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+RE	single_atom_ion	strip	RHENIUM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+RH	single_atom_ion	strip	Rhodium	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+RH3	single_atom_ion	strip	RHODIUM(III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+RHF	single_atom_ion	strip	RHODIUM(II) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+RU	single_atom_ion	strip	RUTHENIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+SM	single_atom_ion	strip	SAMARIUM (III) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+SR	single_atom_ion	strip	STRONTIUM ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+TA0	single_atom_ion	strip	Tantalum	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+TB	single_atom_ion	strip	TERBIUM(III) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+TH	single_atom_ion	strip	THORIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+TL	single_atom_ion	strip	THALLIUM (I) ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+U1	single_atom_ion	strip	URANIUM ATOM	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+V	single_atom_ion	strip	VANADIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+W	single_atom_ion	strip	TUNGSTEN ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+Y1	single_atom_ion	strip	YTTRIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+YB	single_atom_ion	strip	YTTERBIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+YB2	single_atom_ion	strip	YTTERBIUM (II) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+YT3	single_atom_ion	strip	YTTRIUM (III) ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+ZN	single_atom_ion	strip	ZINC ION	ligand census of the RNA PDB entries (rule V4)	single heavy atom, metal or halide (or NH4)	no	20261002
+ZN2	single_atom_ion	strip	ZINC ION ON 3-FOLD CRYSTAL AXIS	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+ZR	single_atom_ion	strip	ZIRCONIUM ION	CCD generic rule (not in the census pkls)	single heavy atom, metal or halide	no	20261002
+O	single_atom_other	strip	OXYGEN ATOM	ligand census of the RNA PDB entries (rule V4)	bare atom (Se / O)	no	20261002
+SE	single_atom_other	strip	SELENIUM ATOM	ligand census of the RNA PDB entries (rule V4)	bare atom (Se / O)	no	20261002

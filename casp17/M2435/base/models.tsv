@@ -1,0 +1,6 @@
+model	source	confidence	picked_by	local_file
+1	Nucleo calibrated_20260424/A2_complex_tpl, cell core (job core_sgA), seed 202, sample 1	pLDDT 63.59	rank 1 of 270 by global pLDDT	src:ee03c4f3a22f (raw: src:0be584eb4296)
+2	Nucleo calibrated_20260424/A2_complex_tpl, cell core (job core_sgB), seed 606, sample 7	pLDDT 63.30	rank 2 by global pLDDT	src:ede520f85353 (raw: src:37974fd9b511)
+3	Nucleo calibrated_20260424/A2_complex_tpl, cell core (job core_sgB), seed 404, sample 11	pLDDT 62.98	rank 3 by global pLDDT	src:041bb671a0e7 (raw: src:91bf4a6b141b)
+4	Nucleo calibrated_20260424/A2_complex_tpl, cell core (job core_sgC), seed 707, sample 1	pLDDT 62.88	rank 4 by global pLDDT	src:a4e67582e5e0 (raw: src:5c3acaec458d)
+5	Nucleo calibrated_20260424/A2_complex_tpl, cell core (job core_sgC), seed 707, sample 5	pLDDT 62.84	rank 5 by global pLDDT	src:8d45d273d1fa (raw: src:88328ba389c3)

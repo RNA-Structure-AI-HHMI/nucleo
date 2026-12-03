@@ -1,0 +1,19 @@
+[
+  {
+    "name": "9HRO",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GGUGUUUCGGAAAGCUUCGGCUUCUACCGAGCACC",
+          "count": 1
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CCD_TOY",
+          "count": 1
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+target_id,sequence,temporal_cutoff,description,source,pdb_id
+R2365_C42,GGGCGGCAGUAGCCAACACGAGUACUGCUUCGGCAGUGGAACCAACGUAGUAUGCCGCCC,2030-01-01,"R2365 ITT motif overfit C42 (regime b, v5 pocket)",overfit,R2365_C42

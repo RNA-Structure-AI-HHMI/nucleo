@@ -1,0 +1,25 @@
+[
+ {
+  "name": "9M6DMONO",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GCGAUGGCACGUGUAUUACCCUAGUGGUCGACGUGCCAUCGC",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_GTP",
+     "count": 1
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_I7U",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

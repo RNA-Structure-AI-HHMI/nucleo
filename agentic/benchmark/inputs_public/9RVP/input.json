@@ -1,0 +1,19 @@
+[
+ {
+  "name": "9RVP",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "CAAGGUGCGGUGCUAACUAAAUCCCUAGCACCCC",
+     "count": 1
+    }
+   },
+   {
+    "proteinChain": {
+     "sequence": "GSHMNPASLYRIDLFITFTDELITFDYKVHGRPVLTFRIPGFGLTPAGRMLVCMGEKPAHSPFTSSKSLYHVIFTSTCNSFSFTIYKGRYRSWKKPIHDELVDRGYTTFREFFKAVRGYHADYYKQRLIHDVEMNPG",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

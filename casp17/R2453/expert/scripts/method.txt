@@ -1,0 +1,16 @@
+RNAnix (AF3/Protenix-based) expert-curated top-5 for the 22-nt human BCL2 5'-UTR RNA
+G-quadruplex, treated as a lock mutant of the parent GGGCCAUGGGAUGGGAGCUGGG, in which a plain
+register-A core carries a bulged A16 that is syn and stacks on the 3'-outer tetrad; the
+A16G/G17U pair is read as locking that substate. Generation: register-threaded homolog
+conditioning from 7Q6L/7Q48/7QA2 (pre-cutoff, none carrying the target sequence), threaded by
+tetrad role rather than residue index, plus an atom-level template arm. Reference geometry from
+8Q4O across all 10 deposited NMR models, where the stacking bulge (A5, anti) and the syn tetrad
+member (G6, chi +77) are different residues, so the models separate the two arrangements rather
+than combining them. rank1 = C15 register, intercalated G15 bulge, syn G16 inside the 3'-outer
+tetrad, the closest 8Q4O analogue and fully sampled; rank2 = register A with G16 both syn and
+stacked, its base orientation set by a rigid 180-degree glycosidic rotation since 0 of 4159
+pooled models do both (567 syn, 555 stacked), the syn and stacking persisting through
+unrestrained minimization; ranks 3-5 plain all-anti quadruplexes with G16 at the rim, G16
+capping, and register B. All models: 3 DSSR-confirmed tetrads, 0 OpenStructure stereochemistry
+violations, 0 inverted ribose stereocentres. OpenMM amber14 minimization; 5'-terminal phosphate
+and per-residue pLDDT (B-factor) restored.

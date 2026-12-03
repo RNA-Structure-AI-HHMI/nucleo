@@ -1,0 +1,6 @@
+model	source	checkpoint	msa	template_input	seed	sample	plddt	gpde	picked_by	relax	raw_prediction	relaxed_file
+1	Nucleo	calibrated_20260424/A1_complex_no_tpl	on	none	303	2	91.38	0.388	pLDDT rank 1 of the 75-prediction pool, at most 1 per checkpoint	OpenMM (clashscore 15.83 -> 0.00)	src:5e1d1b0d3cff	src:cedcd8b5ebfb
+2	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl_wildcard	on	none	303	4	88.68	0.413	pLDDT rank 2, 1 per checkpoint	OpenMM (clashscore 18.47 -> 0.00)	src:a1c8f677b603	src:bce14e7df7e6
+3	Nucleo	calibrated_20260424/A2_complex_tpl	on	JohnTBM 4 slots (A.templates.csv)	202	3	86.39	0.409	pLDDT rank 3, 1 per checkpoint	OpenMM ran but did not move the model (clashscore 7.92 -> 7.92); held coordinates = raw	src:9f08dd8c6f64	src:7d8b2dcbad1a
+4	Nucleo	calibrated_20260424/A4_rnaonly_tpl	on	JohnTBM 4 slots (A.templates.csv)	303	1	83.67	0.363	pLDDT rank 4, 1 per checkpoint	none: OpenMM failed (NaN coordinate), raw shipped (clashscore 18.87)	src:da309731ee29	-
+5	Nucleo	calibrated_20260424/A3_rnaonly_no_tpl	on	none	202	4	80.64	0.389	pLDDT rank 5, 1 per checkpoint	OpenMM (clashscore 16.47 -> 0.08)	src:68fb41ccf0f3	src:6e0942c14ca6

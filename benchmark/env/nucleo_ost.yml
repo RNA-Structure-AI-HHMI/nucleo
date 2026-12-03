@@ -1,0 +1,21 @@
+# OpenStructure environment for the benchmark's stereochemistry-checked lDDT.
+#
+#   mamba env create -f benchmark/env/nucleo_ost.yml
+#
+# The benchmark's OST channels (lDDT, iLDDT, GDT-TS and the interface scores) come from `ost compare-structures`
+# run out of this environment. Everything else runs in nucleo (../../environment.yml).
+#
+# scoring/tools.py runs $NUCLEO_OST if set, else `ost` on PATH, and checks the version at first use.
+#
+# Pinned to 2.11.1: the version whose output was validated against the published CASP16 assessment
+# (lDDT delta -0.0007, Spearman 0.9994 over all 183 R1203 submissions). Re-validate before upgrading.
+
+name: nucleo_ost
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - openstructure=2.11.1
+  # What 2.11.1 resolved to when the CASP16 agreement was measured.
+  - python=3.12
+  - numpy=1.26.4

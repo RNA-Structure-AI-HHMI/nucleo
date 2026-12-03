@@ -1,0 +1,19 @@
+[
+  {
+    "name": "R2341",
+    "sequences": [
+      {
+        "rnaSequence": {
+          "sequence": "GCCCGGAUAGCUCAGUCGGUAGAGCAGCGGAGGAAGCACUAUCAAUGGAUAGUGCAACAGCAGAACAAUUUGCUGAGGGCUAUUGAGGCGCAACAACAUCUGUUGCAACUCACAGUCUGGGGCAUCAAGCAGCUCCAGGCAAGAAUCCUCCGCGGGUCCAGGGUUCAAGUCCCUGUUCGGGCGCCA",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_csv_files": {
+        "A": "A.templates.csv"
+      },
+      "template_max_slots": 4
+    }
+  }
+]

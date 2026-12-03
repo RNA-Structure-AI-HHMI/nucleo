@@ -1,0 +1,38 @@
+name: r2429_msaon
+description: MSA-ON half of the re0512 msa_both fleet. Run once the real rMSA is staged as A.a3m.
+checkpoints:
+- id: A1_complex_no_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A1_complex_no_tpl
+  use_msa: true
+  use_template: false
+  rnaonly: false
+  description: 'A1_complex_no_tpl with MSA on. Source: calibrated_20260424_re0512.yaml::A1_complex_no_tpl.'
+- id: A2_complex_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A2_complex_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  description: 'A2_complex_tpl with MSA on. Source: calibrated_20260424_re0512.yaml::A2_complex_tpl.'
+- id: A3_rnaonly_no_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A3_rnaonly_no_tpl
+  use_msa: true
+  use_template: false
+  rnaonly: true
+  description: 'A3_rnaonly_no_tpl with MSA on. Source: calibrated_20260424_re0512.yaml::A3_rnaonly_no_tpl.'
+- id: A3_rnaonly_no_tpl_wildcard_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A3_rnaonly_no_tpl_wildcard
+  use_msa: true
+  use_template: false
+  rnaonly: true
+  description: 'A3_rnaonly_no_tpl_wildcard with MSA on. Source: calibrated_20260424_re0512.yaml::A3_rnaonly_no_tpl_wildcard.'
+- id: A4_rnaonly_tpl_msaon
+  ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+  model_name: A4_rnaonly_tpl
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  description: 'A4_rnaonly_tpl with MSA on. Source: calibrated_20260424_re0512.yaml::A4_rnaonly_tpl.'

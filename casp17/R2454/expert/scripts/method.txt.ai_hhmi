@@ -1,0 +1,32 @@
+RNAnix, an AlphaFold3-architecture RNA structure predictor, with register-
+threaded homolog conditioning and inference-time training, under expert
+curation.
+Target treated as a 22-nt human BCL2 5'-UTR RNA G-quadruplex. Three pre-cutoff
+solution-NMR structures of the same construct series (released 2022-11;
+86.4-90.9 percent sequence identity; none carrying the target sequence) were
+used as conditioning. All three fold with tract 2 = G9-G10-G11, whereas the
+11A substitution present in this and the sibling target forces tract 2 =
+G8-G9-G10 with zero spare guanines, so the register is fully determined and
+templates were threaded by tetrad role rather than by residue index.
+The open question is which of two reported conformations the target adopts.
+Five models span that uncertainty: two assume the conformation reported for
+the deposited siblings (opposite calls on the G10 sugar pucker, the one
+residue where the data are ambiguous); two assume the alternative
+conformation reported for this construct series, at the high and low end of
+its reported sugar-pucker range; one is a deliberate, disclosed hedge for
+that conformation's reported syn-guanine feature, built as an atom-level
+graft from a homologous quadruplex and refined by inference-time training,
+retained despite a mechanistic argument against it because the underlying
+literature evidence is not conclusive.
+Selection required a complete three-tetrad, twenty-four-bond cyclic Hoogsteen
+network, zero inverted ribose stereocentres at any of the four centres, and
+tetrad planarity within the range measured across the deposited siblings.
+Every model was additionally screened with Phenix clashscore and
+OpenStructure's stereochemistry check (bad bonds, bad angles, clashes at
+default tolerance), and individual bases were checked for ring planarity
+against the range measured across the deposited siblings and a related
+deposited RNA quadruplex; local corrections were made where a model fell
+outside that range, without altering registers, puckers, or the hydrogen-bond
+network.
+No ions are modelled: two K+ are structurally obligate for this fold, but the
+deposited structures of this construct series contain zero heteroatoms.

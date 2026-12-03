@@ -1,0 +1,165 @@
+[
+  {
+    "name": "M2435_atc_h4_crac_hoogsteen",
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "MALSKSMHARNRYKDKPPDFAYLASKYPDFKQHVQINLNGRVSLNFKDPEAVRALTCTLLREDFGLSIDIPLERLIPTVPLRLNYIHWVEDLIGHQDSDKSTLRRGIDIGTGASCIYPLLGATLNGWYFLATEVDDMCFNYAKKNVEQNNLSDLIKVVKVPQKTLLMDALKEESEIIYDFCMCNPPFFANQLEAKGVNSRNPRRPPPSSVNTGGITEIMAEGGELEFVKRIIHDSLQLKKRLRWYSCMLGKKCSLAPLKEELRIQGVPKVTYTEFCQGRTMRWALAWSFYDDVTVPSPPSKRRKLEKPRKPITFVVLASVMKELSLKASPLRSETAEGIVVVTTWIEKILTDLKVQHKRVPCGKEEVSLFLTAIENSWIHLRRKKRERVRQLREVPRAPEDVIQALEEKKPTPKESGNSQELARGPQERTPCGPALREGEAAAVEGPCPSQESLSQEENPEPTEDERSEEKGGVEVLESCQGSSNGAQDQEASEQFGSPVAERGKRLPGVAGQYLFKCLINVKKEVDDALVEMHWVEGQNRDLMNQLCTYIRNQIFRLVAVN",
+          "count": 1,
+          "unpairedMsaPath": "../../msa/M1435_A_protein.a3m"
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGAAGGUUUUUCUUUUCC",
+          "count": 1
+        }
+      },
+      {
+        "rnaSequence": {
+          "sequence": "GGUUUUGCUUUUUGGCCUUUCUUAAAAAAAAAAAAAGCAAAA",
+          "count": 1
+        }
+      }
+    ],
+    "conditioning": {
+      "template_cif": "../../templates/M2435_token3d.cif",
+      "template_chain_mapping": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "template_residue_offset": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "template_slot_groups": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                5,
+                301
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "A",
+            [
+              [
+                310,
+                381
+              ],
+              [
+                513,
+                562
+              ]
+            ]
+          ]
+        ]
+      ],
+      "atom_template_cif": "../../templates/atomtpl_roi.cif",
+      "atom_template_mappings": [
+        {
+          "template_chain": "B",
+          "template_res": 11,
+          "query_chain": "B",
+          "query_res": 11
+        },
+        {
+          "template_chain": "B",
+          "template_res": 12,
+          "query_chain": "B",
+          "query_res": 12
+        },
+        {
+          "template_chain": "B",
+          "template_res": 13,
+          "query_chain": "B",
+          "query_res": 13
+        },
+        {
+          "template_chain": "C",
+          "template_res": 7,
+          "query_chain": "C",
+          "query_res": 7
+        },
+        {
+          "template_chain": "C",
+          "template_res": 8,
+          "query_chain": "C",
+          "query_res": 8
+        },
+        {
+          "template_chain": "C",
+          "template_res": 9,
+          "query_chain": "C",
+          "query_res": 9
+        },
+        {
+          "template_chain": "C",
+          "template_res": 36,
+          "query_chain": "C",
+          "query_res": 36
+        },
+        {
+          "template_chain": "C",
+          "template_res": 37,
+          "query_chain": "C",
+          "query_res": 37
+        },
+        {
+          "template_chain": "C",
+          "template_res": 38,
+          "query_chain": "C",
+          "query_res": 38
+        }
+      ],
+      "contact_pairs": [
+        {
+          "chain_i": "A",
+          "res_i": 382,
+          "chain_j": "B",
+          "res_j": 7,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 383,
+          "chain_j": "B",
+          "res_j": 9,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 385,
+          "chain_j": "B",
+          "res_j": 12,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 386,
+          "chain_j": "B",
+          "res_j": 13,
+          "weight": 1.0
+        },
+        {
+          "chain_i": "A",
+          "res_i": 383,
+          "chain_j": "C",
+          "res_j": 35,
+          "weight": 1.0
+        }
+      ]
+    }
+  }
+]

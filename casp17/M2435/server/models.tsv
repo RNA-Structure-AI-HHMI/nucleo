@@ -1,0 +1,6 @@
+model	source	confidence	picked_by	local_file
+1	Nucleo contact specialist (p@0.15 step 7999 EMA), arm atc_h3_rrr_doublet (token-3D + 9-residue atom template + 9 contacts), job atc_h3, seed 101, sample 3	pLDDT 63.85	select_final_v3.py: all gates on relaxed coordinates, then quality score, greedy with >= 5 A protein CA RMSD diversity; RNA obedience 0.611	src:9d905a2e3612 (= src:73e1bc435140; raw: src:c3156c002825)
+2	Nucleo contact specialist, arm atc_h4_crac_hoogsteen (token-3D + 9-residue atom template + 5 contacts), job atc_h4b, seed 505, sample 11	pLDDT 65.07	as model 1; RNA obedience 0.578	src:4f0d189298c9 (= src:0d63c76f7345; raw: src:94d77986af9c)
+3	Nucleo contact specialist, arm atcfull_h4 (token-3D + 60-residue atom template + 5 contacts), job esc_af_b, seed 999, sample 6	pLDDT 70.51	as model 1; RNA obedience 0.601	src:3cde98528d08 (= src:56dc23d1014f; raw: src:a0ba07138318)
+4	Nucleo contact specialist, arm atc_h4_crac_hoogsteen, job esc_h4_a, seed 333, sample 7	pLDDT 67.43	as model 1; RNA obedience 0.508	src:e247af1fdec6 (= src:d1f1bfe140c2; raw: src:c7546aa9bffd)
+5	Nucleo contact specialist, arm atcfull_h4, job esc_af_b, seed 888, sample 14	pLDDT 69.44	as model 1; RNA obedience 0.539	src:acb9356d5f84 (= src:a426c675973a; raw: src:8c844d1cbe4a)

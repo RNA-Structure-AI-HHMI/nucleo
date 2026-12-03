@@ -1,0 +1,36 @@
+Nucleo
+Copyright 2026 Stanford University, Howard Hughes Medical Institute and NVIDIA.
+
+Nucleo, including the Nucleo checkpoints and documentation, is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+This product includes software from Protenix (https://github.com/bytedance/Protenix),
+Copyright 2024 ByteDance and/or its affiliates, licensed under the Apache License, Version 2.0
+(see LICENSE-PROTENIX). Files were modified by the Nucleo authors.
+
+Each file's header names the holders of that file: Stanford University and Howard Hughes Medical Institute on the
+files the Nucleo authors wrote or changed, NVIDIA where its code is, and the upstream holders below on the files
+derived from their code.
+
+Third-party notes:
+
+- Parts of nucleo/model/triangular/ derive from
+  OpenFold (https://github.com/aqlaboratory/openfold), Copyright 2021 AlQuraishi Laboratory,
+  Apache License 2.0.
+- nucleo/model/layer_norm/ derives from OneFlow (https://github.com/Oneflow-Inc/oneflow),
+  Copyright 2020 The OneFlow Authors, and FastFold (https://github.com/hpcaitech/FastFold),
+  Apache License 2.0.
+- nucleo/model/tri_attention/__init__.py, tests/test_installation.py and
+  tests/test_triton_compatibility.py: Copyright 2025 Shad Nygren, Virtual Hipster Corporation,
+  contributed to Protenix under the Apache License 2.0.
+- LICENSE-PROTENIX is the upstream Protenix license file verbatim; its reference to
+  protenix/openfold_local/ corresponds to nucleo/model/triangular/ here.
+- tools/rnet-inference/ (RibonanzaNet inference) keeps its own license: tools/rnet-inference/LICENSE, and
+  tools/rnet-inference/RibonanzaNet/LICENSE for the bundled RibonanzaNet code.
+- The benchmark ground-truth structures (benchmark/data/gt/) and the tutorial examples are derived from
+  public PDB and sequence-database data.
+- The wwPDB Chemical Component Dictionary and the RCSB PDB sequence cluster file, when provided with
+  the release, are distributed under their providers' terms. The Protenix base checkpoint is not
+  included; get it from upstream Protenix (docs/install.md, section 3).
+- THIRD_PARTY.md lists the terms of the other third-party files (PDB-derived data and MSAs) and of the runtime dependencies, including the
+  NVIDIA-licensed cuEquivariance ops and CUDA wheels the environments install.

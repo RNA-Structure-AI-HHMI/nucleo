@@ -1,0 +1,24 @@
+name: m1439_expert2
+description: >
+  M1439 EXPERT v2 — token-3D fold-pin of the I-AniI protein (1P8K chain Z, CA->C1') on the
+  template-trained A2_complex_tpl head, base + re0512 for diversity. Protein pinned in BOTH RNA
+  states (unified_slot=false -> pin folds, free docking; 1P8K is DNA-bound, RNA binds a different
+  face per Bolduc 2003 so we import fold only, not interface). Run twice: input M1439_expert2_free
+  (protein-only pin, RNA free/rMSA) and M1439_expert2_tpl (protein + group-I RNA pin). MSA-on.
+checkpoints:
+  - id: A2_complex_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: false
+    use_contact: false
+    use_atom_template: false
+  - id: A2_complex_tpl_re0512
+    ckpt_dir: release_data/checkpoints/calibrated_20260424_re0512
+    model_name: A2_complex_tpl
+    use_msa: true
+    use_template: true
+    rnaonly: false
+    use_contact: false
+    use_atom_template: false

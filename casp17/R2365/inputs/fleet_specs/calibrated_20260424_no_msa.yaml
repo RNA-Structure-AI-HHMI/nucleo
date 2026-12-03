@@ -1,0 +1,57 @@
+# 5-checkpoint fleet — MSA-off variant of fleet_specs/calibrated_20260424.yaml.
+# Used to study what the fleet predicts when no MSA conditioning is supplied.
+#
+# Differs from calibrated_20260424.yaml ONLY in `use_msa: false` per ckpt.
+# Same checkpoints, same template settings — apples-to-apples comparison.
+#
+# Authoring a custom spec: see tutorial/fleet_specs/README.md for the schema.
+name: calibrated_20260424_no_msa
+description: >
+  5-checkpoint pooled fleet (calibrated_20260424) with MSAs disabled per ckpt.
+  Pool ranker recommended: plddt (descending). Cap: max 1 sample per ckpt in top-5.
+
+checkpoints:
+  # 1. complex + 3DT off  (predicts all chain types; no template pathway)
+  - id: A1_complex_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A1_complex_no_tpl
+    use_msa: false
+    use_template: false
+    rnaonly: false
+    description: output/20260422_fleet_calibrate/A1_complex_MSA_3DT@false_step16749/calib_A1_complex_MSA_3DT@false_step16749_20260422_210517/checkpoints/2499_ema_0.999.pt
+
+  # 2. complex + 3DT on   (predicts all chain types; template_csv_files accepted)
+  - id: A2_complex_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A2_complex_tpl
+    use_msa: false
+    use_template: true
+    rnaonly: false
+    description: output/20260422_fleet_calibrate/A2_complex_MSA_3DT@true_step17999/calib_A2_complex_MSA_3DT@true_step17999_20260422_210526/checkpoints/499_ema_0.999.pt
+
+  # 3. rnaonly + 3DT off  (strongest single category — mean LDDT 0.537)
+  - id: A3_rnaonly_no_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl
+    use_msa: false
+    use_template: false
+    rnaonly: true
+    description: output/20260422_fleet_calibrate/A3_rnaonly_MSA_3DT@false_step12999/calib_A3_rnaonly_MSA_3DT@false_step12999_20260422_214025/checkpoints/999_ema_0.999.pt
+
+  # 4. rnaonly + 3DT on   (kept for 2x2 coverage; weakest individual gains)
+  - id: A4_rnaonly_tpl
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A4_rnaonly_tpl
+    use_msa: false
+    use_template: true
+    rnaonly: true
+    description: output/20260422_fleet_calibrate/A4_rnaonly_MSA_3DT@true_step18499/calib_A4_rnaonly_MSA_3DT@true_step18499_20260423_080705/checkpoints/2499_ema_0.999.pt
+
+  # 5. rnaonly + 3DT off (wildcard)  — same category as #3, different parent step
+  - id: A3_rnaonly_no_tpl_wildcard
+    ckpt_dir: release_data/checkpoints/calibrated_20260424
+    model_name: A3_rnaonly_no_tpl_wildcard
+    use_msa: false
+    use_template: false
+    rnaonly: true
+    description: output/20260422_fleet_calibrate/A3_rnaonly_MSA_3DT@false_step18499/calib_A3_rnaonly_MSA_3DT@false_step18499_20260422_231342/checkpoints/6499_ema_0.999.pt

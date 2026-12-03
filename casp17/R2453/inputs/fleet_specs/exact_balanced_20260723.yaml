@@ -1,0 +1,167 @@
+name: exact_balanced_20260723
+description: 'Exact-balanced 5-ckpt fleet (confidence-head-only fine-tune on a FROZEN structure trunk;
+  EMA 0.999). Run in the MAIN codebase per docs/strict_diverse_fleet_worktree.md -- the bpp/chemmap arms
+  drop as unexpected keys under load_strict=false. All 5 carry the token-3D template_embedder (130 keys).
+  rank_by=plddt for every member: the fleet''s own selection metric was EMA pLDDT-rank1 TM (manifest.json).
+  2x2 grid over MSA x token-3D template so template obedience can be measured per member.'
+checkpoints:
+- id: distill_c5_msaon_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: distill_c5_confidence_ema_s3499
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: distill_c5 (distill_c5_confidence_ema_s3499) msa=True tpl=True
+- id: distill_c5_msaoff_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: distill_c5_confidence_ema_s3499
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: distill_c5 (distill_c5_confidence_ema_s3499) msa=False tpl=True
+- id: distill_c5_msaon_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: distill_c5_confidence_ema_s3499
+  use_msa: true
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: distill_c5 (distill_c5_confidence_ema_s3499) msa=True tpl=False
+- id: distill_c5_msaoff_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: distill_c5_confidence_ema_s3499
+  use_msa: false
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: distill_c5 (distill_c5_confidence_ema_s3499) msa=False tpl=False
+- id: crop768_m4_msaon_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: crop768_m4_confidence_ema_s6499
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: crop768_m4 (crop768_m4_confidence_ema_s6499) msa=True tpl=True
+- id: crop768_m4_msaoff_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: crop768_m4_confidence_ema_s6499
+  use_msa: false
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: crop768_m4 (crop768_m4_confidence_ema_s6499) msa=False tpl=True
+- id: crop768_m4_msaon_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: crop768_m4_confidence_ema_s6499
+  use_msa: true
+  use_template: false
+  rnaonly: true
+  rank_by: plddt
+  description: crop768_m4 (crop768_m4_confidence_ema_s6499) msa=True tpl=False
+- id: crop768_m4_msaoff_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: crop768_m4_confidence_ema_s6499
+  use_msa: false
+  use_template: false
+  rnaonly: true
+  rank_by: plddt
+  description: crop768_m4 (crop768_m4_confidence_ema_s6499) msa=False tpl=False
+- id: shape_m2_msaon_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: shape_m2_confidence_ema_s999
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: shape_m2 (shape_m2_confidence_ema_s999) msa=True tpl=True
+- id: shape_m2_msaoff_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: shape_m2_confidence_ema_s999
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: shape_m2 (shape_m2_confidence_ema_s999) msa=False tpl=True
+- id: shape_m2_msaon_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: shape_m2_confidence_ema_s999
+  use_msa: true
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: shape_m2 (shape_m2_confidence_ema_s999) msa=True tpl=False
+- id: shape_m2_msaoff_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: shape_m2_confidence_ema_s999
+  use_msa: false
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: shape_m2 (shape_m2_confidence_ema_s999) msa=False tpl=False
+- id: scgrid_complex_msaon_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_complex_confidence_ema_s4999
+  use_msa: true
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: scgrid_complex (scgrid_complex_confidence_ema_s4999) msa=True tpl=True
+- id: scgrid_complex_msaoff_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_complex_confidence_ema_s4999
+  use_msa: false
+  use_template: true
+  rnaonly: false
+  rank_by: plddt
+  description: scgrid_complex (scgrid_complex_confidence_ema_s4999) msa=False tpl=True
+- id: scgrid_complex_msaon_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_complex_confidence_ema_s4999
+  use_msa: true
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: scgrid_complex (scgrid_complex_confidence_ema_s4999) msa=True tpl=False
+- id: scgrid_complex_msaoff_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_complex_confidence_ema_s4999
+  use_msa: false
+  use_template: false
+  rnaonly: false
+  rank_by: plddt
+  description: scgrid_complex (scgrid_complex_confidence_ema_s4999) msa=False tpl=False
+- id: scgrid_rna_msaon_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_rna_confidence_ema_s6999
+  use_msa: true
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: scgrid_rna (scgrid_rna_confidence_ema_s6999) msa=True tpl=True
+- id: scgrid_rna_msaoff_tpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_rna_confidence_ema_s6999
+  use_msa: false
+  use_template: true
+  rnaonly: true
+  rank_by: plddt
+  description: scgrid_rna (scgrid_rna_confidence_ema_s6999) msa=False tpl=True
+- id: scgrid_rna_msaon_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_rna_confidence_ema_s6999
+  use_msa: true
+  use_template: false
+  rnaonly: true
+  rank_by: plddt
+  description: scgrid_rna (scgrid_rna_confidence_ema_s6999) msa=True tpl=False
+- id: scgrid_rna_msaoff_notpl
+  ckpt_dir: release_data/checkpoints/exact_balanced_20260723/20260723_share_exact_balanced_confidence_ema
+  model_name: scgrid_rna_confidence_ema_s6999
+  use_msa: false
+  use_template: false
+  rnaonly: true
+  rank_by: plddt
+  description: scgrid_rna (scgrid_rna_confidence_ema_s6999) msa=False tpl=False

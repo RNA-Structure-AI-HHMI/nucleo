@@ -1,0 +1,25 @@
+[
+ {
+  "name": "9EBP",
+  "sequences": [
+   {
+    "rnaSequence": {
+     "sequence": "GGAUGAAAAAACACGAUUCGGUUGGUAGUCCGGAUGCCGAAAGGUCAGUAACCUUCCACGAAAGUGGAUGUCCAUCAUCCA",
+     "count": 1,
+     "modifications": [
+      {
+       "basePosition": 1,
+       "modificationType": "CCD_GDP"
+      }
+     ]
+    }
+   },
+   {
+    "ligand": {
+     "ligand": "CCD_LUM",
+     "count": 1
+    }
+   }
+  ]
+ }
+]
