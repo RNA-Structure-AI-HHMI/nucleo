@@ -125,6 +125,11 @@ order:
    `clusters-by-entity-40.txt` (the PDB entity clusters);
 2. `release_data/ccd_cache/components.cif`, then `components.v20240608.cif`.
 
+The loader also merges a supplement, `$NUCLEO_DATA_ROOT/ccd_cache/supplement_components_20261001.cif` and its
+`.rdkit_mol.pkl`, for codes the main CCD lacks. `scripts/fetch_eval_data.sh` places it with the evaluation inputs: it
+holds I7U, the ligand of the evaluation target 9m6dmono, which is newer than `components.v20240608.cif`, and the custom
+ligand za1 of `release_data/custom_ccd/custom_ligands.tsv`.
+
 ## 5. The fused layer-norm kernel
 
 The trunk uses a fused CUDA layer norm on GPUs of compute capability 8.x and 9.x (A100, H100, H200, L4). Nothing is

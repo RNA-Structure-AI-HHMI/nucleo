@@ -19,6 +19,8 @@
   data          needs the data root ($NUCLEO_DATA_ROOT); skipped when it is not a directory
   data("ccd")   needs the CCD cache (components*.cif and its .rdkit_mol.pkl; docs/install.md)
                 in release_data/ccd_cache/ or $NUCLEO_DATA_ROOT/ccd_cache/; data("root", "ccd") needs both
+  data("train_pdb")  any other need is a path under the data root (a cell); skipped when it does not exist, so a
+                data root that holds only the evaluation inputs runs the tests it can
   slow          takes minutes; deselect with -m "not slow"
 
 On a CPU host without data, `python -m pytest tests` runs the CPU tier and reports the rest as skipped.
@@ -32,7 +34,8 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 MARKERS = (
     "gpu: needs a CUDA device (skipped without one)",
-    "data(*needs): needs downloaded data, 'root' ($NUCLEO_DATA_ROOT, the default) and / or 'ccd' (skipped without it)",
+    "data(*needs): needs downloaded data, 'root' ($NUCLEO_DATA_ROOT, the default), 'ccd' or a path under the data root"
+    " (skipped without it)",
     "slow: takes minutes (deselect with -m 'not slow')",
 )
 
@@ -57,7 +60,9 @@ def _missing(need):
         return None if _data_root() else "data root not found (set NUCLEO_DATA_ROOT)"
     if need == "ccd":
         return None if _have_ccd() else "CCD cache not found (docs/install.md)"
-    raise pytest.UsageError(f"unknown data need {need!r}: use 'root' or 'ccd'")
+    if not _data_root():
+        return "data root not found (set NUCLEO_DATA_ROOT)"
+    return None if (_data_root() / need).exists() else f"{need} not found under the data root"
 
 
 def pytest_collection_modifyitems(config, items):

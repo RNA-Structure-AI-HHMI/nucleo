@@ -40,7 +40,7 @@ from nucleo.utils.file_io import load_pickle
 
 from configs.configs_data import DATA_ROOT_DIR as D
 
-_NEEDS_DATA = unittest.skipUnless(os.path.isdir(D), f"Nucleo data root not found: {D!r} (set NUCLEO_DATA_ROOT)")
+_NEEDS_DATA = unittest.skipUnless(os.path.isdir(f"{D}/rna_pdb_core") and os.path.isdir(f"{D}/dna_v340"), f"rna_pdb_core, dna_v340 not found under the data root {D!r}")
 CORE = f"{D}/rna_pdb_core/train_processed_r3"
 DNA340 = f"{D}/dna_v340/train_processed"
 # core pkls with a hybrid entity, plus one without

@@ -280,11 +280,14 @@ def test_sample_is_large_and_covers_dataset(runs):
     assert DATASET_CODES.exists(), f"{DATASET_CODES} missing"
     dataset = {c.strip() for c in open(DATASET_CODES) if c.strip()}
     assert dataset <= codes
-    # Guard against a vacuous comparison: the compared outputs must be real objects, not recorded exceptions.
+    # Guard against a vacuous comparison: the compared outputs must be real objects, not recorded exceptions. Codes
+    # newer than the main CCD in use (the README's v20240608 lacks some dataset codes) have no entry to compare.
     main = runs["off"]["main"]
+    present = [c for c in codes if main[c]["in_cif"]]
+    assert len(present) >= 2000, len(present)
     for field in ("block", "aa", "mol", "ref_info"):
-        real = sum(isinstance(main[c][field], (dict, str)) and bool(main[c][field]) for c in codes)
-        assert real >= 0.99 * len(codes), (field, real)
+        real = sum(isinstance(main[c][field], (dict, str)) and bool(main[c][field]) for c in present)
+        assert real >= 0.99 * len(present), (field, real, len(present))
     assert isinstance(runs["off"]["chem_comp_main"], dict) and len(runs["off"]["chem_comp_main"]["id"]) > 0
     print(
         f"{len(codes)} codes compared; {len(dataset)} from the dataset, "
@@ -449,11 +452,15 @@ def test_generator_refuses_main_cache_and_existing_outputs(tmp_path):
     from configs.configs_data import data_configs
 
     script = [sys.executable, str(REPO / "scripts/gen_custom_ccd.py")]
+    # Existing outputs in tmp_path: the default outputs may not exist (a fresh data root), and the script would build them.
+    existing = tmp_path / "existing.cif"
+    for p in (existing, Path(f"{existing}.rdkit_mol.pkl"), existing.with_suffix(".txt")):
+        p.write_text("")
     for args, msg in [
         (["--out-cif", str(tmp_path / "components.cif")], "that is a main-CCD cache file"),
         (["--out-cif", data_configs["ccd_components_file"]], "that is a main-CCD cache file"),
         (["--out-pkl", data_configs["ccd_components_rdkit_mol_file"]], "that is a main-CCD cache file"),
-        ([], "pass --force to rebuild"),
+        (["--out-cif", str(existing), "--out-pkl", f"{existing}.rdkit_mol.pkl"], "pass --force to rebuild"),
     ]:
         r = subprocess.run(script + args, capture_output=True, text=True, cwd=str(REPO))
         assert r.returncode != 0 and msg in r.stderr, (args, r.stderr[-500:])

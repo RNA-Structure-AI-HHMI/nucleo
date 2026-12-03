@@ -42,7 +42,7 @@ from nucleo.data.pipeline.dataset import BaseSingleDataset
 
 from configs.configs_data import DATA_ROOT_DIR as D
 
-_NEEDS_DATA = unittest.skipUnless(os.path.isdir(D), f"Nucleo data root not found: {D!r} (set NUCLEO_DATA_ROOT)")
+_NEEDS_DATA = unittest.skipUnless(os.path.isdir(f"{D}/rna_pdb_core"), f"rna_pdb_core not found under the data root {D!r}")
 CELLS = {
     "core": (
         f"{D}/rna_pdb_core/train_processed_r3",
@@ -261,7 +261,7 @@ def test_cluster_weights_real_cells():
         )
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_dispatch_passes_the_rule():
     """get_dataloaders hands the cell's _hybrid_is_rna to the weights only when the cell sets the key: core (0.5) yes,
     core without the key no. Pools cut to 6VPC (a below-share hybrid) + 1EHZ via base_info pdb_list."""

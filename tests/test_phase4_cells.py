@@ -121,7 +121,8 @@ PATHS = {
 INTERNAL_EVAL_DIR = os.path.join(EVAL_INTERNAL_DIR, "templates_mmseqs")
 INTERNAL_RUN_EVAL = "--data.test_sets eval_internal --test_max_n_token 1024 --data.template.enable_3D true"
 _NEEDS_INTERNAL = unittest.skipUnless(
-    os.path.isdir(INTERNAL_EVAL_DIR), f"eval_internal data not found: {INTERNAL_EVAL_DIR!r} (set NUCLEO_DATA_ROOT)"
+    os.path.isfile(os.path.join(INTERNAL_EVAL_DIR, "TAITINTRONRNA_A.hits.tsv")),
+    f"the full 33-target eval_internal set not found: {INTERNAL_EVAL_DIR!r} (the public set holds 5 targets)",
 )
 
 

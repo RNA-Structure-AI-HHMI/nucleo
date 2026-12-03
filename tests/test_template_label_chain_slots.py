@@ -35,7 +35,7 @@ from nucleo.utils.file_io import load_pickle
 
 from configs.configs_data import DATA_ROOT_DIR as D
 
-_NEEDS_DATA = unittest.skipUnless(os.path.isdir(D), f"Nucleo data root not found: {D!r} (set NUCLEO_DATA_ROOT)")
+_NEEDS_DATA = unittest.skipUnless(os.path.isdir(f"{D}/rna_pdb_core") and os.path.isdir(f"{D}/rna_pdb_recent"), f"rna_pdb_core, rna_pdb_recent not found under the data root {D!r}")
 CORE = f"{D}/rna_pdb_core"
 RECENT = f"{D}/rna_pdb_recent/20261001"
 CASES = {"4wj4": CORE, "9l8f": RECENT}  # B / B.1 (RNA) + protein; A / A.1 (RNA) + ligands, auth U

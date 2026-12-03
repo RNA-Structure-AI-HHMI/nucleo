@@ -388,9 +388,8 @@ def test_real_internal_eval_feed():
     from configs.configs_data import data_configs
 
     bi = dict(data_configs["eval_internal"]["base_info"])
-    if not os.path.isdir(bi["templates_dir_mmseqs"]):
-        print("  (no data: skipped)")
-        return
+    if not os.path.isfile(os.path.join(bi["templates_dir_mmseqs"], "TAITINTRONRNA_A.hits.tsv")):
+        raise unittest.SkipTest("the full 33-target eval_internal set not found (the public set holds 5 targets)")
     from ml_collections.config_dict import ConfigDict
 
     cfg = ConfigDict({"enable_3D": True, "enable_contact": False})

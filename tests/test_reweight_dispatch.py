@@ -103,7 +103,7 @@ def _raises(exc, fn):
     raise AssertionError(f"expected {exc.__name__}")
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_no_block_is_uniform():
     w, ds = _weights()
     for name in SETS:
@@ -111,7 +111,7 @@ def test_no_block_is_uniform():
         assert w[name] == [1.0 / n] * n, name
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_any_name_with_a_cluster_block_gets_anchored_weights():
     def edit(dc):
         dc[CELL]["cluster_based_sample_reweighting"] = _block()
@@ -121,7 +121,7 @@ def test_any_name_with_a_cluster_block_gets_anchored_weights():
     assert w[CELL] == expect and len(set(expect)) > 1
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_collapse_key_is_plumbed():
     def edit(dc):
         dc[CELL]["cluster_based_sample_reweighting"] = _block()
@@ -134,7 +134,7 @@ def test_collapse_key_is_plumbed():
     assert w[CELL] == expect and int(crop) > 0
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_large_pdb_cap_key_is_plumbed():
     def edit(dc):
         dc[CELL]["cluster_based_sample_reweighting"] = _block()
@@ -149,7 +149,7 @@ def test_large_pdb_cap_key_is_plumbed():
     assert w[CELL] == expect and expect != collapse_only, diag
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_quality_keys_are_plumbed():
     import pandas as pd
 
@@ -194,7 +194,7 @@ def test_quality_keys_are_plumbed():
         assert "only the RNA-anchored" in _raises(ValueError, lambda: _weights(not_anchored))
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_enabled_block_nobody_consumes_raises():
     def edit(dc):
         dc[CELL]["cluster_based_sample_reweighting"] = {"enable": True, "column_name": "x"}
@@ -207,7 +207,7 @@ def test_enabled_block_nobody_consumes_raises():
     _weights(edit_off)  # a disabled block is fine
 
 
-@pytest.mark.data
+@pytest.mark.data("train_pdb")
 def test_declared_missing_paths_raise():
     def bad_tpl(dc):
         # declare a template dir that does not exist (GT floor off, so the dir check is the one that fires)

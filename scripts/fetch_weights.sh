@@ -52,7 +52,7 @@
 set -euo pipefail
 
 HF_REPO=${NUCLEO_HF_REPO:-RNA-Structure-AI-HHMI/nucleo}
-HF_REVISION=${NUCLEO_HF_REVISION:-v1.0.0}  # the release tag of the weights and the evaluation inputs
+HF_REVISION=${NUCLEO_HF_REVISION:-v1.0.1}  # the release tag of the weights and the evaluation inputs
 HF_ENDPOINT=${NUCLEO_HF_ENDPOINT:-https://huggingface.co}
 BASE_URL=https://protenix.tos-cn-beijing.volces.com/checkpoint/protenix_base_20250630_v1.0.0.pt
 

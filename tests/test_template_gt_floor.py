@@ -632,7 +632,7 @@ def test_init_check_toy():
 # ------------------------------------------------------------------------------------------------ real cells
 from configs.configs_data import DATA_ROOT_DIR as D  # noqa: E402
 
-_NEEDS_DATA = unittest.skipUnless(os.path.isdir(D), f"Nucleo data root not found: {D!r} (set NUCLEO_DATA_ROOT)")
+_NEEDS_DATA = unittest.skipUnless(os.path.isdir(f"{D}/rna_pdb_core"), f"rna_pdb_core not found under the data root {D!r}")
 REAL = {"core": ["1evv", "6e80"], "recent": ["9hrd", "9zy0"]}
 # base_info keys of train_pdb that _real_dataset keeps (it sets the others itself)
 VEHICLE_KEYS = (
