@@ -27,6 +27,7 @@ On a CPU host without data, `python -m pytest tests` runs the CPU tier and repor
 """
 
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -80,3 +81,20 @@ def pytest_collection_modifyitems(config, items):
             if reasons:
                 item.add_marker(pytest.mark.skip(reason="; ".join(reasons)))
                 break
+
+
+def _torch_determinism(torch):
+    return torch.are_deterministic_algorithms_enabled(), torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark
+
+
+@pytest.fixture(autouse=True)
+def _restore_torch_determinism():
+    """seed_everything(..., deterministic=True) turns on deterministic algorithms for the whole process, and a later
+    test whose kernel has no deterministic version (cuEquivariance's cuBLAS calls) then fails. Restore after each test."""
+    torch = sys.modules.get("torch")
+    before = _torch_determinism(torch) if torch else (False, False, False)
+    yield
+    torch = sys.modules.get("torch")
+    if torch and _torch_determinism(torch) != before:
+        torch.use_deterministic_algorithms(before[0])
+        torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = before[1], before[2]

@@ -37,7 +37,10 @@ after, RMSD moved, wall time).
    python -c "import gemmi; gemmi.read_structure('prediction.refined.cif').write_pdb('prediction.refined.pdb')"
    python scripts/restore_pdb_atoms_and_bfactors.py --refined prediction.refined.pdb --original prediction.pdb --out prediction.final.pdb
    ```
-   Details: [docs/postprocessing.md](../docs/postprocessing.md), section 6.
+   The re-added phosphate keeps its raw position on a sugar that moved, so it can clash or bend residue 1's
+   P-O5'-C5' angle; check it (`bundle_qc.py` column `p5_clearance`), or use `scripts/casp/casp_build.py` (below), which
+   rebuilds it on the relaxed sugar. Outside CASP, add `--drop-5p` to keep the 5'-OH the relax leaves. Details:
+   [docs/postprocessing.md](../docs/postprocessing.md), section 6.
 2. **Keep residue 1's P / OP1 / OP2.** A file without them fails CASP's format check, even when the biology is a
    5'-OH. OP3 is optional.
 3. **Check the format:** `python scripts/casp_format_check.py <file> --template <official_template.pdb>`.

@@ -25,6 +25,10 @@ re-run. Three differences from the benchmark runs:
 - The comparators are the published rows (`evals/paper_results/`), not a fresh fleet run.
 - The prompt's blind-run list names this repository's folders and variables in place of the original site paths.
 
+The PLAYBOOK cites outcomes measured on nine of these targets during development (23VW, 9CFN, 9HRD, 9JFO, 9K2Z, 9K9J,
+9LEC, 9LIQ, 9Y4J). The benchmark cells ran with those citations in the documents, so a reproduction run reads them
+too: do not bar the PLAYBOOK or the skills from an agent to keep a run blind.
+
 **Reproduction mode: stage from the evaluation inputs** with `stage_public.py`, which reads
 [targets_public.tsv](targets_public.tsv) (the 32 targets: cutoff and description as the cells ran them, and per chain
 the evaluation-input files their staged folders held) and the input JSONs in [inputs_public/](inputs_public/):

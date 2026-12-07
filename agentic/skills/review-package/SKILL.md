@@ -1,7 +1,7 @@
 ---
 name: review-package
 description: Use when a finished, relaxed bundle goes to a human reviewer; it builds the ChimeraX scene folder and the
-expert brief, and later turns the reviewer's reply into a checked criteria contract for the next iteration.
+  expert brief, and later turns the reviewer's reply into a checked criteria contract for the next iteration.
 ---
 
 # review-package

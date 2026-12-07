@@ -115,6 +115,14 @@ def test_job_env_keeps_only_the_allowlist(monkeypatch):
     assert env["NUCLEO_IGNORE_DOTENV"] == "1"
 
 
+def test_job_env_triton_cache_per_task(monkeypatch):
+    monkeypatch.delenv("TRITON_CACHE_DIR", raising=False)
+    monkeypatch.setenv("TMPDIR", "/node_tmp")
+    assert lsf.job_env(Protocol())["TRITON_CACHE_DIR"].startswith("/node_tmp/nucleo_triton_")
+    monkeypatch.setenv("TRITON_CACHE_DIR", "/mine")
+    assert lsf.job_env(Protocol())["TRITON_CACHE_DIR"] == "/mine"
+
+
 def test_runners_skip_dotenv_under_the_harness():
     for f in ("runner/inference_rna.py", "runner/train_rna.py"):
         lines = (EVALS.parent / f).read_text().splitlines()

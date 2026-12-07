@@ -49,7 +49,8 @@ On a cluster that provides CUDA and GCC as environment modules, set `NUCLEO_ENV_
 
 ## 2. Environment variables
 
-Export them in your shell. `runner/train_rna.py` and `runner/inference_rna.py` also read a `.env` file in the working
+Export them in your shell: copy `.env.example` (it lists them all) to `.env`, fill it in, and load it with
+`set -a; source .env; set +a` in each shell and job script. `runner/train_rna.py` and `runner/inference_rna.py` also read a `.env` file in the working
 directory (template: `.env.example`), but only for variables not already set; `predict_rna.py`, `fleet_predict.py`
 and the launchers do not read it.
 
@@ -125,6 +126,16 @@ order:
    `clusters-by-entity-40.txt` (the PDB entity clusters);
 2. `release_data/ccd_cache/components.cif`, then `components.v20240608.cif`.
 
+So a CCD under the data root is used only beside the cluster file; nothing else reads that file. To use the data
+root's copy, add it:
+
+```bash
+wget -P "$NUCLEO_DATA_ROOT/ccd_cache" https://af3-dev.tos-cn-beijing.volces.com/release_data/clusters-by-entity-40.txt
+```
+
+When step 1 does not apply, each command prints `Try to find the ccd cache data in the code directory for inference.`
+on start-up: step 2 is being tried, not an error.
+
 The loader also merges a supplement, `$NUCLEO_DATA_ROOT/ccd_cache/supplement_components_20261001.cif` and its
 `.rdkit_mol.pkl`, for codes the main CCD lacks. `scripts/fetch_eval_data.sh` places it with the evaluation inputs: it
 holds I7U, the ligand of the evaluation target 9m6dmono, which is newer than `components.v20240608.cif`, and the custom
@@ -174,9 +185,9 @@ other options (`--out`, `--cuda-home`, `--cudart-include`, `--cudart-lib`).
 | OpenStructure 2.11.1 | lDDT in `benchmark/scoring` and the evals | `mamba env create -f benchmark/env/nucleo_ost.yml`, then `export NUCLEO_OST=$(mamba run -n nucleo_ost which ost)` |
 | x3dna-dssr | base pairs of a structure in `scripts/rna_predict_select/` | `DSSR_BIN`; licensed (academic licence from x3dna.org), never bundled. Training and prediction do not need it |
 | Phenix | `phenix.clashscore` in the relaxation statistics (`runner/postprocess.py`), `scripts/relax_qc/bundle_qc.py`, `arbitrate_relax.py`; without it `postprocess.py` uses an in-house clash count | `NUCLEO_PHENIX_ENV`: the Phenix setup script that puts it on `PATH`; never bundled |
-| OpenMM + GAFF env | `scripts/relax_qc/holo_relax.py` (RNA-ligand complexes) | an env with OpenMM, openmmforcefields, openff-toolkit, RDKit, AmberTools, PDBFixer and gemmi (conda-forge); `NUCLEO_OPENMM_ENV` names it. No env file ships ([postprocessing.md](postprocessing.md), section 8) |
-| wkhtmltopdf | the PDF of `scripts/review/build_expert_brief.py --pdf` | `NUCLEO_HTMLPDF_ENV`, an env prefix that holds `wkhtmltopdf`; the PDF is skipped when unset |
-| RibonanzaNet-SS | `scripts/conditioning/rnet_pk.py` (pseudoknot contacts) | code in `tools/rnet-inference/` (or `NUCLEO_RNET_DIR`), weights in `NUCLEO_RNET_WEIGHTS`; CPU is enough |
+| OpenMM + GAFF env | `scripts/relax_qc/holo_relax.py` (RNA-ligand complexes) | `mamba env create -f scripts/relax_qc/nucleo_openmm.yml` (OpenMM, openmmforcefields 0.15.1, openff-toolkit, RDKit, AmberTools, PDBFixer, gemmi, pinned to the published runs); `NUCLEO_OPENMM_ENV=nucleo_openmm` ([postprocessing.md](postprocessing.md), section 8) |
+| wkhtmltopdf | the PDF of `scripts/review/build_expert_brief.py --pdf` | `mamba env create -f scripts/review/nucleo_htmlpdf.yml`; `NUCLEO_HTMLPDF_ENV` takes the env's prefix (the file's header shows how), not its name; the PDF is skipped when unset |
+| RibonanzaNet-SS | `scripts/conditioning/rnet_pk.py` (pseudoknot contacts) | code in `tools/rnet-inference/` (or `NUCLEO_RNET_DIR`); weights from the author's Kaggle dataset (`tools/rnet-inference/README.md`), their folder in `NUCLEO_RNET_WEIGHTS`; CPU is enough |
 | rMSA | `scripts/msa/rmsa_one.sh` (the RNA MSA of a new target) | `NUCLEO_RMSA_JOB` (your rMSA entry point), `NUCLEO_RMSA_CACHE` (a per-user output folder), `NUCLEO_CPU_QUEUE`; [inference.md](inference.md), section 3 |
 | Protein MSAs | `scripts/msa/protein_msa_one.sh` | the public ColabFold server; no setup |
 | MMseqs2 templates | `scripts/templates/mmseqs_one.py` and the other template builders | MMseqs2 is in both envs; [inference.md](inference.md), section 4 |
@@ -196,8 +207,8 @@ With `nucleo` active and the checkout installed:
    `test_installation.py` skips, rather than fails, a missing package: check that its summary has no `skipped=`. The
    last line prints `('20241108', 'OpenStructure 2.11.1')`. The full scorer check is
    `cd benchmark && python -m scoring.score selftest` (a few minutes). `python -m pytest tests` runs the test suite.
-   Tests that need a GPU, the data root or the CCD skip without them: most carry the `gpu` or `data` marker
-   (`-m "not gpu and not data"` leaves them out), the others skip when they start.
+   Tests that need a GPU, the data root or the CCD skip without them: those that need the data root or the CCD carry
+   the `data` marker (`-m "not data"` leaves them out); those that need a GPU skip when they start.
 
 2. One GPU prediction, the quickstart example (9OBM, Nucleo post-CASP, one seed of 5 samples):
 

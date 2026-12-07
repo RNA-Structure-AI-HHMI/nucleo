@@ -119,7 +119,9 @@ run its `submit`, `collect` and `aggregate` stages and `compare`.
   queue).
   `--executor local` runs every task in order on this host's GPU, in the same run layout; later stages follow the
   executor recorded in `run.json`. A failed task or score shard makes the command exit non-zero (the outputs stay for
-  `--stage rerun`). Under LSF, submit the aggregate stage as a CPU job: it reads every structure.
+  `--stage rerun`). `--stage aggregate` runs in the calling shell under either executor (it submits nothing) and
+  reads every structure: under LSF, submit it yourself as a CPU job, e.g. `bsub -q $NUCLEO_CPU_QUEUE -n 4 -W 2:00
+  python -m evals run ... --stage aggregate`.
 - **Expected structures.** `submit` writes `expected.json` before any GPU work: per GPU task its targets, members and
   seeds (5 samples each), and the targets declared unavailable before submission (`no_input`: the route has no input
   for them; `no_reference`: predicted, never scored). A checkpoint task covers the targets in its test set's indices

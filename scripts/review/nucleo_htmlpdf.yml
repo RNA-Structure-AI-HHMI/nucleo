@@ -1,0 +1,13 @@
+# wkhtmltopdf / wkhtmltoimage for the review package (scripts/review/build_expert_brief.py --pdf, review-package
+# step 7). NUCLEO_HTMLPDF_ENV takes the env PREFIX (for `mamba run -p`), not its name:
+#
+#   mamba env create -f scripts/review/nucleo_htmlpdf.yml
+#   export NUCLEO_HTMLPDF_ENV=$(mamba env list | awk '$1=="nucleo_htmlpdf"{print $NF}')
+#
+# Pinned to the version of the published runs.
+
+name: nucleo_htmlpdf
+channels:
+  - conda-forge
+dependencies:
+  - wkhtmltopdf=0.12.4

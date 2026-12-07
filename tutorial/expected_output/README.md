@@ -10,6 +10,10 @@ stereochecked lDDT against `groundtruth.cif`, the best TM-score of the five kept
   one H200, each structure against its closest match in the other run (all-atom RMSD after superposition): 9OBM
   0.01 A; 9HRO without MSA 1.0-2.0 A, top-1 pLDDT 81.2 vs 83.1; 9G4Q without MSA three of five within 2.4 A, the
   other two 8 and 23 A from any. The sample files are numbered by rank, so the same structure can change number.
+- What to compare: on a confident target the scores should match to about 0.01 (TM-score, lDDT) while top-1 pLDDT
+  moves by a few tenths. Three fresh installs on one A100 (2026-12-03), 9OBM `msa_on_tpl_off`: top-1 pLDDT 85.2
+  (85.6 here), TM-score 0.536-0.537 (0.536), lDDT 0.839 (0.839). On the low-confidence variants above, compare the
+  best TM of 5, not single structures.
 - The `tpl_on` rows of examples 1-4 get no template (README of the tutorial, "The examples"): their input features equal
   the `tpl_off` ones, and their numbers differ from the `tpl_off` rows by that run-to-run spread alone.
 

@@ -496,6 +496,8 @@ def _cli():
         return
 
     # Single-ckpt mode
+    if not args.dump_dir.is_dir():
+        ap.error(f"--dump_dir {args.dump_dir}: no such directory")
     names = [args.sample_name] if args.sample_name else _discover_sample_names(args.dump_dir)
     if not names:
         logger.error(f"No sample subdirs found under {args.dump_dir}")

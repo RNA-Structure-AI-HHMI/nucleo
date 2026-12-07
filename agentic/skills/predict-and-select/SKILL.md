@@ -1,7 +1,7 @@
 ---
 name: predict-and-select
 description: Use when given an RNA (or RNA complex) sequence and a one-line description and asked for the best five
-structure models with the reasoning behind them.
+  structure models with the reasoning behind them.
 ---
 
 # predict-and-select
@@ -132,7 +132,7 @@ Check: each a3m's query equals the chain sequence (stage_msa.py exits 1 otherwis
    a per-run script over the MMseqs database's sequence FASTA (REFERENCE section 13), judged by margin over the
    shuffle null and section 13's q/t ceiling. Title: PDB entry titles on the web, family term first, then each
    distinctive identity token, never generic words (TPL-06), entries released before `leakage_cutoff`; read the whole
-   hit set. The MMseqs database reaches its snapshot (2026-09-30); newer legal entries come only from the literature
+   hit set. The MMseqs database reaches its build's snapshot (`build_info.json`); newer legal entries come only from the literature
    and web search (before `leakage_cutoff`). A staged JohnTBM CSV without `template_id_k` columns cannot be dated or
    curated slot by slot (TPL-20): its slots stay as written or go, and every curated slot comes from a structure file.
 2. Curate (TPL-03 to TPL-06, TPL-10): date-gate on release date yourself, verify molecule and RNA chain, drop
@@ -148,7 +148,10 @@ Check: each a3m's query equals the chain sequence (stage_msa.py exits 1 otherwis
    candidates did not hold, rebuild that chain's file (and each copy's, for a repeated chain) with `python
    scripts/templates/build_template_csv.py --input_json $RUN/fleet_inputs/bare_input.json --chain <L> --out_dir
    $RUN/fleet_inputs SLOT ...`, at most 4 slots, in order: `<staged csv>:K` keeps JohnTBM slot K as written,
-   `<file.cif>:CHAIN` writes the C1' of residues a global alignment maps, empty elsewhere. Build every curated homolog
+   `<file.cif>:CHAIN` writes the C1' of residues an alignment of the chain's deposited sequence maps (unmodelled
+   residues and the template's overhangs beyond the query stay out), empty elsewhere. Check the printed `N/L residues`
+   against what the structure models over the matched region; before 2026-12-03 (v1.0.1 and older) a template chain
+   longer than the query could map residues to the wrong rows. Build every curated homolog
    slot (one you verified and chose) from its structure file with `<file.cif>:CHAIN`, also when JohnTBM holds the same
    chain; `:K` is for keeping JohnTBM's uncurated output (TPL-11). Leaving a dropped slot out is the same as blanking
    it (the loader skips a blank slot and the next moves up), so curate slot 5 as well. With no slot it writes the
@@ -337,7 +340,7 @@ the reserved slot holds an `ITT_contact` model.
 Escalation beyond this (ESC-01, ESC-03, ESC-07 to ESC-11) is motif-screen-and-steer's job; it is off unless the
 campaign shape asks, and it ends with re-scoring and re-selecting here.
 
-### 13. Relax (RLX-01 to RLX-08)
+### 13. Relax (RLX-01 to RLX-09)
 
 Per bundle (`<bundle>` = `base` or `expert`; `R=$RUN/relax/<bundle>`), stage a superset (each pick plus the next
 candidates in the policy's order), copied into `$R/raw/` as `rank_01.pdb`, `rank_02.pdb`, ... in that order; write
@@ -377,7 +380,10 @@ rank with no eligible candidate is listed NONE and the script exits 1, which a s
 walk the superset in policy order, keep the first five names present in `shipped/` whose RLX-05 verdicts pass, and
 copy them to `$RUN/bundle/<bundle>/rank_01.pdb` to `rank_05.pdb`, with `$RUN/bundle/<bundle>/manifest.tsv` giving
 bundle rank, superset name, `pred_id` and shipped variant. Every skipped name is a replacement (RLX-07): log it with
-its reason. Fewer than five: stage the next candidates and repeat. When EXPERT equals BASE, relax once and copy the
+its reason. A pick whose relax inverted a ribose centre the raw model had right is first re-relaxed from raw with
+`--ribose-chirality-guard` into its own `openmm_iter<N>_rg/` (RLX-09); a slot that still fails is refilled from the
+same role (the same member's next confidence pick, or the next obedience pick) before the superset's next name.
+Fewer than five: stage the next candidates and repeat. When EXPERT equals BASE, relax once and copy the
 same five files into both bundles (Pitfalls).
 Check: `arbitration.tsv` has a row per candidate; each bundle holds five files that match `shipped/` byte for byte;
 each has varied B-factors and the expected atom and record counts (residue 1 has no phosphate in a relaxed file, and

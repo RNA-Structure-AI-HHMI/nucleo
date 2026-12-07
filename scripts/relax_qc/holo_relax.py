@@ -26,7 +26,7 @@ with the polymer, amber14-all + GBn2 implicit solvent:
   - bases and side chains free: they give way at the overlaps. Restraining every polymer atom hard traps a buried
     ligand against a rigid wall and does not declash it.
 
-Ligand topology comes from its CCD entry (--ccd, default $NUCLEO_DATA_ROOT/ccd_cache/components.cif) matched by
+Ligand topology comes from its CCD entry (--ccd; default: the CCD the runners use, default_ccd() below) matched by
 atom name, or for a non-CCD ligand from --smiles RES=SMILES with bond orders assigned to the predicted coordinates
 (or to --ligand-ref RES=ref.pdb, a clean-geometry copy with the same atom names, when the predicted geometry is too
 distorted for RDKit). Hydrogens are added; GAFF charges come from AM1-BCC (AmberTools sqm).
@@ -107,6 +107,23 @@ def ccd_block(ccd_path, code):
             sys.exit(f"{code} not found in {ccd_path}")
         end = mm.find(b"\ndata_", start + 1)
         return mm[start + 1 : end if end > 0 else len(mm)].decode()
+
+
+def default_ccd(code):
+    """The components.cif holding `code`, searched as configs/configs_data.py orders the CCD: the data root's
+    ccd_cache/, then release_data/ccd_cache/ (components.cif before components.v20240608.cif), then the data root's
+    supplement (supplement_components_*.cif: codes released after the main CCD, docs/install.md section 4)."""
+    roots = [Path(os.environ["NUCLEO_DATA_ROOT"]) / "ccd_cache"] if os.environ.get("NUCLEO_DATA_ROOT") else []
+    roots.append(Path(__file__).resolve().parents[2] / "release_data" / "ccd_cache")
+    mains = [r / n for r in roots for n in ("components.cif", "components.v20240608.cif") if (r / n).is_file()]
+    if not mains:
+        sys.exit(f"{code}: no CCD in {' or '.join(map(str, roots))}; pass --ccd or --smiles (docs/install.md section 4)")
+    supplements = sorted(roots[0].glob("supplement_components_*.cif")) if os.environ.get("NUCLEO_DATA_ROOT") else []
+    for path in [mains[0]] + supplements:
+        with open(path, "rb") as fh, mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+            if mm.find(f"\ndata_{code}\n".encode()) >= 0:
+                return str(path)
+    sys.exit(f"{code} not found in {mains[0]}" + (f" or {supplements[0]}" if supplements else ""))
 
 
 def mol_from_ccd(ccd_path, res):
@@ -248,12 +265,7 @@ def relax(
         if res.name in smiles:
             m = mol_from_smiles(smiles[res.name], res, ligand_ref.get(res.name))
         else:
-            if not ccd:
-                root = os.environ.get("NUCLEO_DATA_ROOT")
-                if not root:
-                    sys.exit(f"{res.name}: pass --ccd or --smiles, or set NUCLEO_DATA_ROOT")
-                ccd = str(Path(root) / "ccd_cache" / "components.cif")
-            m = mol_from_ccd(ccd, res)
+            m = mol_from_ccd(ccd or default_ccd(res.name), res)
         mols.append(((c, i),) + ligand_molecule(m, res))
     if not shutil.which("sqm"):
         sys.exit("sqm (AmberTools) not on PATH: activate the env with mamba activate, not its python directly")
@@ -285,7 +297,9 @@ def relax(
         fixer.addMissingAtoms()
 
     ff = ForceField("amber14-all.xml", "implicit/gbn2.xml")
-    ff.registerTemplateGenerator(GAFFTemplateGenerator(molecules=[m[1] for m in mols]).generator)
+    # gaff-2.2.20: the default of openmmforcefields 0.15 (the published runs); 0.16 requires the name, 0.14 lacks it
+    gaff = GAFFTemplateGenerator(molecules=[m[1] for m in mols], forcefield="gaff-2.2.20")
+    ff.registerTemplateGenerator(gaff.generator)
     modeller = Modeller(fixer.topology, fixer.positions)
     modeller.addHydrogens(ff)
     n_rec = modeller.topology.getNumAtoms()
@@ -428,7 +442,7 @@ def main():
         default=None,
         help="ligand residue names (default: every non-polymer residue with more than one heavy atom)",
     )
-    ap.add_argument("--ccd", help="components.cif (default $NUCLEO_DATA_ROOT/ccd_cache/components.cif)")
+    ap.add_argument("--ccd", help="components.cif (default: the runners' CCD, plus the data root's supplement)")
     ap.add_argument("--smiles", nargs="*", help="RES=SMILES for a ligand without a CCD entry")
     ap.add_argument("--ligand-ref", nargs="*", help="RES=ref.pdb: clean geometry, same atom names, for --smiles")
     ap.add_argument("--k-backbone", type=float, default=10.0, help="kcal/mol/A^2")

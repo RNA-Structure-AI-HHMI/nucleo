@@ -535,8 +535,8 @@ benchmarked.
 - **RLX-08** Fix a relax-inflated base ring or residual bad bonds by replacing the candidate, not by more iterations
   or restraints. Why: the defect is identical at 100 and 2000 iterations.
 - **RLX-09** A pick whose relax inverted a ribose centre the raw model had right (it fails chirality only) is
-  re-relaxed from raw with the four-centre ribose guard (`runner/postprocess.py::_run_openmm(...,
-  ribose_chirality_guard=True)` from a per-run script; `run_openmm_variant.py --chirality-guard` guards C3' only)
+  re-relaxed from raw with the four-centre ribose guard (`run_openmm_variant.py --ribose-chirality-guard`;
+  `--chirality-guard` guards C3' only)
   before it is replaced; a slot that still fails is refilled from the same role (the same member's next confidence
   pick, or the next obedience pick) before any global backfill. Why: measured on 9LEC: relax failed all 15
   template-member models, 50 of 61 relax failures on chirality, and the run shipped 0.570 from a pool whose best

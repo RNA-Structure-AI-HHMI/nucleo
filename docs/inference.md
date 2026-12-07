@@ -196,7 +196,8 @@ python scripts/templates/mmseqs_one.py --input my_target.json --cutoff <YYYY-MM-
 
   The script downloads the wwPDB sequence file, asks RCSB for each entry's release date and RNA chains (entities typed
   polyribonucleotide or DNA/RNA hybrid), downloads the structure file of every entry with an RNA chain (about 10,900
-  entries; plan for about 20 GB) and runs `scripts/templates/mmseqs_templates.py build-db` on them. Rerun the same
+  entries; plan for about 20 GB and half an hour: a fresh build on 2026-12-03 took 33 minutes and 16 GB) and runs
+  `scripts/templates/mmseqs_templates.py build-db` on them. Rerun the same
   command to resume after an interruption. Needs `mmseqs` on `PATH` and access to files.wwpdb.org, data.rcsb.org and
   files.rcsb.org.
 - The database holds the PDB on the day you build it, and `--cutoff` reproduces a past date: hits released on or

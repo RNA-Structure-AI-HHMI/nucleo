@@ -1,0 +1,23 @@
+# OpenMM + GAFF environment for scripts/relax_qc/holo_relax.py (RNA-ligand complexes; NUCLEO_OPENMM_ENV names it).
+#
+#   mamba env create -f scripts/relax_qc/nucleo_openmm.yml
+#
+# Activate it with `mamba activate nucleo_openmm` (holo_relax.py needs AmberTools' sqm on PATH), not by calling its
+# python directly. Kept apart from nucleo / nucleo_bw: conda-forge OpenMM pulls numpy 2.x (docs/install.md, section 6).
+#
+# Pinned to the versions of the published runs. holo_relax.py names GAFF 2.2.20, the default of openmmforcefields
+# 0.15; 0.14 lacks that force field.
+
+name: nucleo_openmm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - openmm=8.5.1
+  - openmmforcefields=0.15.1
+  - openff-toolkit=0.18.0
+  - rdkit=2025.09.5
+  - ambertools=24.8
+  - pdbfixer=1.12
+  - gemmi=0.7.5
+  - numpy=2.4.3

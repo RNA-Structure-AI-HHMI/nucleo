@@ -18,7 +18,8 @@
 
 9G4Q chain A against its own sequence (a modified residue at position 2 kept as 'N', every row mapped), 9RVP chain B
 (4 unresolved residues left empty), a multi-chain file without a chain and a missing chain refused, the 4-slot cap
-keeping the most identical templates, and the CSV read back through the template loader.
+keeping the most identical templates, a query that is part of a longer template chain landing on the right residues
+(by label_seq, across unresolved residues), and the CSV read back through the template loader.
 
 Run in nucleo from the repo root (or under pytest):
   python tests/test_build_multi_template.py
@@ -85,6 +86,23 @@ def test_unresolved_rows_empty(tmp_path):
     filled = ~np.isnan(x[:, 0])
     assert filled.sum() == 30 and len(x) == 34
     assert np.abs(x[filled] - _c1(RVP, "B")).max() < 1e-3  # the 30 resolved C1' in chain order
+
+
+def test_subdomain_query_maps_by_residue():
+    """A query cut from a longer template chain: every mapped row holds the C1' of the residue the cut came from.
+    Before 2026-12-03 the alignment joined the modelled residues and charged the template overhang, so 9RVP B
+    residues 11-34 mapped 10 of 20 rows to the right residue."""
+    import gemmi
+
+    for path, chain, start, end in ((RVP, "B", 10, 34), (RVP, "B", 0, 24), (G4Q, "A", 0, 42), (G4Q, "A", 8, 44)):
+        st = gemmi.read_structure(str(path))
+        st.setup_entities()
+        by_label = {r.label_seq: r.find_atom("C1'", "*") for r in st[0][chain].get_polymer() if r.find_atom("C1'", "*")}
+        tseq, _ = bmt.template_sequence(str(path), chain)
+        q2t, _ = bmt.slot(tseq[start:end], str(path), chain)
+        expected = {i for i in range(end - start) if start + i + 1 in by_label}
+        assert set(q2t) == expected, (path.parent.name, start, end, sorted(set(q2t) ^ expected))
+        assert all(by_label[start + i + 1].pos.dist(p) < 1e-3 for i, p in q2t.items()), (path.parent.name, start, end)
 
 
 def test_chain_required(tmp_path):

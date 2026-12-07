@@ -409,7 +409,7 @@ def main(argv=None) -> int:
     else:
         print(f"{'metric':22s} {'value':>10s}  status")
         for name, mv in rec.metric_items():
-            val = f"{mv.value:.4f}" if isinstance(mv.value, float) else str(mv.value or "")
+            val = f"{mv.value:.4f}" if isinstance(mv.value, float) else ("" if mv.value is None else str(mv.value))
             print(f"{name:22s} {val:>10s}  {mv.status.value}" + (f"  ({mv.detail})" if mv.detail else ""))
         print(
             f"\ncoverage {rec.coverage:.3f}  identity {rec.identity:.3f}  "

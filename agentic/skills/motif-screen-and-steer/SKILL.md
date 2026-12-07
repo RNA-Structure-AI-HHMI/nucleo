@@ -1,9 +1,9 @@
 ---
 name: motif-screen-and-steer
 description: Use when a target must show a specific local motif or 3D feature (a base pair, triple, A-minor, stack,
-tertiary contact, ligand pocket or pose); it states the feature as checkable clauses, screens the existing pool for
-it, and steers toward it with contacts, atom templates or inference-time training only when no admissible model has
-it.
+  tertiary contact, ligand pocket or pose); it states the feature as checkable clauses, screens the existing pool for
+  it, and steers toward it with contacts, atom templates or inference-time training only when no admissible model has
+  it.
 ---
 
 # motif-screen-and-steer

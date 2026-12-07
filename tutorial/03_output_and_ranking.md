@@ -82,15 +82,15 @@ floor for ablations.
 ## Re-rank without predicting again
 
 ```bash
-python runner/rank_predictions.py --dump_dir tutorial/outputs/01_monomer_9OBM/msa_on_tpl_on --top_n 3 --rank_by gpde
+python runner/rank_predictions.py --dump_dir tutorial/outputs/01_monomer_9OBM/msa_on_tpl_off --top_n 3 --rank_by gpde
 ```
 
-Writes `top_3_by_gpde/` next to the existing directory; nothing is overwritten. `--sample_name <name>` limits it to
+This re-ranks the chapter 01 run. Writes `top_3_by_gpde/` next to the existing directory; nothing is overwritten. `--sample_name <name>` limits it to
 one target. From Python:
 
 ```python
 from runner.rank_predictions import rank_and_symlink
-rank_and_symlink(dump_dir="tutorial/outputs/01_monomer_9OBM/msa_on_tpl_on", sample_name="9OBM", top_n=5, rank_by="plddt")
+rank_and_symlink(dump_dir="tutorial/outputs/01_monomer_9OBM/msa_on_tpl_off", sample_name="9OBM", top_n=5, rank_by="plddt")
 ```
 
 Returns the manifest path, or `None` when the target has no predictions.

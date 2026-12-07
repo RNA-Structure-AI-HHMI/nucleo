@@ -12,7 +12,8 @@ python runner/predict_rna.py --use_wandb False \
   --ranking.top_n 5 --ranking.rank_by plddt
 ```
 
-`nucleo_env.sh` activates the env that matches the GPU ([docs/install.md](../docs/install.md), section 1).
+`nucleo_env.sh` activates the env that matches the GPU ([docs/install.md](../docs/install.md), section 1). This
+command needs no variable from `.env`: the input JSON names its own MSA.
 `bash tutorial/scripts/run_tutorial.sh <archetype> <variant>` runs the same command with the memory settings of
 [docs/troubleshooting.md](../docs/troubleshooting.md), section 2. On a cluster, run either inside a GPU job
 ([docs/lsf.md](../docs/lsf.md)). The output layout is in chapter 03.

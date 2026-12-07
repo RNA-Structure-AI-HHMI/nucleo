@@ -4,8 +4,9 @@
 # move no number and are not hashed.
 version: 1
 
-# Target bootstrap: targets resampled with replacement, 10,000 resamples, seed 0, 95% percentile interval, values
-# sorted by target first. unit: target (each target one unit; a fleet run's or calibration's structures of a target
+# Target bootstrap: targets resampled with replacement, 10,000 resamples, seed 0, 95% percentile interval, the
+# per-target values sorted by value first, as the paper's figure scripts do (a table's row order never changes an
+# interval; evals/lib/stats.py). unit: target (each target one unit; a fleet run's or calibration's structures of a target
 # move together).
 bootstrap: {n: 10000, seed: 0, ci: 0.95, unit: target}
 

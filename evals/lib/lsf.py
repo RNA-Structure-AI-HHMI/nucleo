@@ -61,6 +61,7 @@ KEEP = {
     "MODULEPATH",
     "MODULESHOME",
     "TRITON_PTXAS_PATH",
+    "TRITON_CACHE_DIR",
     "NUCLEO_DATA_ROOT",
     "NUCLEO_PDB_MMCIF_DIR",
     "NUCLEO_GT_ROOT",
@@ -272,6 +273,11 @@ def job_env(protocol, extra=None):
     env = {k: v for k, v in os.environ.items() if k in KEEP or k.startswith(KEEP_PREFIX)}
     # NUCLEO_IGNORE_DOTENV: the runners skip the checkout's .env, so it cannot reach a task past the allowlist
     env.update({"PYTHONPATH": str(REPO), "NUCLEO_ROOT_DIR": str(REPO), "NUCLEO_IGNORE_DOTENV": "1", **(extra or {})})
+    # Triton's compile cache defaults to ~/.triton, shared by every element on a network home: concurrent elements
+    # then fail on "Stale file handle". Each task process gets its own node-local cache unless one is set.
+    env.setdefault(
+        "TRITON_CACHE_DIR", os.path.join(os.environ.get("TMPDIR") or "/tmp", f"nucleo_triton_{os.getpid()}")
+    )
     return env
 
 

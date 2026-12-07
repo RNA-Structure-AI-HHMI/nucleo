@@ -237,8 +237,9 @@ python scripts/relax_qc/holo_relax.py --input model.pdb --output model_holo.pdb 
   restraints pulling one rigid group in different directions can rotate it out of the intended pose.
 
 The env needs OpenMM, openmmforcefields, openff-toolkit, RDKit, AmberTools and gemmi (`nucleo` and `nucleo_bw`
-lack the GAFF parts). No env file ships: build your own and name it in `NUCLEO_OPENMM_ENV`
-([install.md](install.md), section 6). Activate it once in the parent shell before starting parallel jobs; parallel
+lack the GAFF parts): `mamba env create -f scripts/relax_qc/nucleo_openmm.yml`, then
+`NUCLEO_OPENMM_ENV=nucleo_openmm` ([install.md](install.md), section 6). The file pins the versions of the published
+runs; `holo_relax.py` names GAFF 2.2.20, which openmmforcefields 0.14 and older lack. Activate it once in the parent shell before starting parallel jobs; parallel
 `mamba run -n <env>` calls collide on the environment lock.
 
 **Feature-preserving relax.** An unrestrained relax can break non-canonical tertiary contacts (base triples,

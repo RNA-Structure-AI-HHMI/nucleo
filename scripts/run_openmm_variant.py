@@ -73,6 +73,11 @@ def main():
         help="penalise C3' chiral-volume inversion during minimization. OFF by default so "
         "results stay comparable with relaxes run without the guard.",
     )
+    ap.add_argument(
+        "--ribose-chirality-guard",
+        action="store_true",
+        help="guard all four ribose centres (C1', C2', C3', C4'; PLAYBOOK RLX-09). OFF by default.",
+    )
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -97,6 +102,7 @@ def main():
             k_atoms=args.k_atoms,
             restrain_atoms_flat_radius_A=args.flat_radius,
             chirality_guard=args.chirality_guard,
+            ribose_chirality_guard=args.ribose_chirality_guard,
             timeout=3600,
         )
         dt = time.time() - t0

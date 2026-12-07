@@ -1,7 +1,7 @@
 ---
 name: casp-format
 description: Use when a finished, relaxed and checked five-model bundle must become CASP TS submission files that pass
-the format checker.
+  the format checker.
 ---
 
 # casp-format
