@@ -34,6 +34,7 @@ HF_REPO, REV = "owner/nucleo", "v-test"
 FILES = ["nucleo_post_casp.pt", "casp_fleet/PDB-1.pt"]
 KERNEL = "kernels/torch2.7.1_cu128/fast_layer_norm_cuda_v2.so"
 BASE = "protenix_base_20250630_v1.0.0.pt"
+CCD = ["ccd_cache/components.v20240608.cif", "ccd_cache/components.v20240608.cif.rdkit_mol.pkl"]
 
 pytestmark = pytest.mark.skipif(shutil.which("curl") is None, reason="curl not installed")
 
@@ -44,9 +45,9 @@ def _sha(data: bytes) -> str:
 
 @pytest.fixture
 def mirror(tmp_path):
-    """A stand-in repository with two checkpoints and the kernel, its digest list, and the Protenix base digest."""
+    """A stand-in repository with two checkpoints, the kernel and the CCD, its digest list, and the Protenix base digest."""
     root = tmp_path / "endpoint" / HF_REPO / "resolve" / REV
-    content = {f: (f * 50).encode() for f in FILES + [KERNEL]}
+    content = {f: (f * 50).encode() for f in FILES + [KERNEL] + CCD}
     for f, data in content.items():
         (root / f).parent.mkdir(parents=True, exist_ok=True)
         (root / f).write_bytes(data)
@@ -68,6 +69,7 @@ def _env(m, **extra):
         NUCLEO_WEIGHTS_FILES=" ".join(FILES),
         NUCLEO_WEIGHTS_SUMS=str(m["sums"]),
         NUCLEO_WEIGHTS_KERNEL_DIR=str(m["tmp"] / "kernel_dest"),
+        NUCLEO_WEIGHTS_CCD_DIR=str(m["tmp"] / "ccd_dest"),
     )
     env.update(extra)
     return env
@@ -84,8 +86,42 @@ def test_download_places_every_file_after_the_check(mirror):
     for f in FILES:
         assert (dest / f).read_bytes() == mirror["content"][f] and not (dest / f).is_symlink()
     assert (mirror["tmp"] / "kernel_dest" / Path(KERNEL).name).read_bytes() == mirror["content"][KERNEL]
+    for f in CCD:
+        assert (mirror["tmp"] / "ccd_dest" / Path(f).name).read_bytes() == mirror["content"][f]
+        assert not (dest / f).exists()
     assert not (dest / ".download").exists()
-    assert f"note: {BASE} is not here; get it from upstream Protenix" in r.stdout
+    assert f"note: {BASE} is not here" in r.stdout and "--with-base" in r.stdout
+    assert not (dest / BASE).exists()
+
+
+def test_ccd_already_in_place_is_kept_and_no_ccd_skips_it(mirror):
+    dest, ccd = mirror["tmp"] / "dest", mirror["tmp"] / "ccd_dest"
+    ccd.mkdir()
+    for f in CCD:
+        (ccd / Path(f).name).write_bytes(mirror["content"][f])
+        (mirror["root"] / f).write_bytes(b"would fail the digest check if downloaded")
+    r = _run(WEIGHTS, ["--dest", str(dest)], _env(mirror))
+    assert r.returncode == 0, r.stderr
+    assert all(f"have {f} in {ccd}" in r.stdout for f in CCD)
+    assert all((ccd / Path(f).name).read_bytes() == mirror["content"][f] for f in CCD)
+    r = _run(WEIGHTS, ["--dest", str(mirror["tmp"] / "dest2"), "--no-ccd"], _env(mirror, NUCLEO_WEIGHTS_CCD_DIR=str(mirror["tmp"] / "ccd2")))
+    assert r.returncode == 0, r.stderr
+    assert "CCD not placed (--no-ccd)" in r.stdout and not (mirror["tmp"] / "ccd2").exists()
+
+
+def test_a_wrong_ccd_digest_places_nothing(mirror):
+    (mirror["root"] / CCD[1]).write_bytes(b"tampered")
+    r = _run(WEIGHTS, ["--dest", str(mirror["tmp"] / "dest")], _env(mirror))
+    assert r.returncode == 1 and f"FAILED {CCD[1]}" in r.stderr
+    assert not (mirror["tmp"] / "ccd_dest").exists() and not (mirror["tmp"] / "dest" / FILES[0]).exists()
+
+
+def test_with_base_downloads_the_protenix_base(mirror):
+    (mirror["root"] / BASE).write_bytes(mirror["base"])
+    dest = mirror["tmp"] / "dest"
+    r = _run(WEIGHTS, ["--dest", str(dest), "--with-base"], _env(mirror))
+    assert r.returncode == 0, r.stderr
+    assert (dest / BASE).read_bytes() == mirror["base"] and f"OK {BASE}" in r.stdout
 
 
 def test_a_wrong_digest_places_nothing(mirror):
@@ -114,6 +150,9 @@ def test_source_folder_links_as_before_and_checks_the_base(mirror):
     assert r.returncode == 0, r.stderr
     for f in FILES + [BASE]:
         assert (dest / f).is_symlink() and (dest / f).resolve() == (mirror["root"] / f).resolve()
+    for f in CCD:
+        link = mirror["tmp"] / "ccd_dest" / Path(f).name
+        assert link.is_symlink() and link.resolve() == (mirror["root"] / f).resolve()
     assert f"OK {BASE}" in r.stdout
     (mirror["root"] / BASE).write_bytes(b"another base")
     r = _run(WEIGHTS, ["--source", str(mirror["root"]), "--dest", str(mirror["tmp"] / "dest2")], _env(mirror))

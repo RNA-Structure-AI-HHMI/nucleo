@@ -30,7 +30,8 @@ Third-party notes:
 - The benchmark ground-truth structures (benchmark/data/gt/) and the tutorial examples are derived from
   public PDB and sequence-database data.
 - The wwPDB Chemical Component Dictionary and the RCSB PDB sequence cluster file, when provided with
-  the release, are distributed under their providers' terms. The Protenix base checkpoint is not
-  included; get it from upstream Protenix (docs/install.md, section 3).
+  the release, are distributed under their providers' terms. The Nucleo model repository mirrors,
+  unchanged, the CCD files and the Protenix v1.0.0 base checkpoint that upstream Protenix distributes;
+  the base checkpoint is ByteDance's, under the Apache License 2.0 (LICENSE-PROTENIX).
 - THIRD_PARTY.md lists the terms of the other third-party files (PDB-derived data and MSAs) and of the runtime dependencies, including the
   NVIDIA-licensed cuEquivariance ops and CUDA wheels the environments install.

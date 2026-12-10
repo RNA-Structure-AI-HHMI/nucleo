@@ -84,7 +84,7 @@ def get_antibody_clusters() -> set[str]:
     except FileNotFoundError:
         raise FileNotFoundError(
             f"The file {PDB_CLUSTER_FILE} does not exist. \n"
-            + "Downloading it from https://af3-dev.tos-cn-beijing.volces.com/release_data/clusters-by-entity-40.txt"
+            + "Download it from https://cdn.rcsb.org/resources/sequence/clusters/clusters-by-entity-40.txt"
         )
 
     cluster_list = [line.strip().split() for line in lines]

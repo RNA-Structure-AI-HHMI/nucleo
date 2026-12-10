@@ -14,10 +14,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Fetch the Nucleo release weights into release_data/checkpoints/ and check them against SHA256SUMS.
+# Fetch the Nucleo release weights into release_data/checkpoints/ and the chemical component dictionary (CCD) into
+# release_data/ccd_cache/, and check them against SHA256SUMS.
 #
 # Usage, from any directory:
 #   bash scripts/fetch_weights.sh [--source DIR] [--copy] [--dest DIR] [--download-dir DIR] [--no-verify] [--no-kernel]
+#                                 [--no-ccd] [--ccd-dest DIR] [--with-base]
 #
 #   (no --source)  download the files from the Nucleo model repository on Hugging Face (NUCLEO_HF_* below)
 #   --source DIR   take the files from a local folder in the layout below (or set NUCLEO_WEIGHTS_SOURCE): a mirror,
@@ -30,6 +32,10 @@
 #                  resumes from here, and each checked file is moved into place
 #   --no-verify    skip the SHA256SUMS check
 #   --no-kernel    do not fetch or place the prebuilt layer-norm kernel
+#   --no-ccd       do not fetch or place the CCD
+#   --ccd-dest DIR where the CCD goes (default: release_data/ccd_cache of this checkout)
+#   --with-base    also download the Protenix v1.0.0 base (1.5 GB; the training start and the tutorial's base-model
+#                  example; Nucleo inference does not need it)
 #
 #   NUCLEO_HF_REPO      the model repository (default below)
 #   NUCLEO_HF_REVISION  a branch, tag or commit of it (default below)
@@ -44,17 +50,19 @@
 #                                          the prebuilt fused layer-norm kernel (torch 2.7.1, CUDA 12.8; sm_80, sm_90),
 #                                          placed in nucleo/model/layer_norm/ of this checkout (docs/install.md,
 #                                          section 5); skipped with a note when it is not available
+#   ccd_cache/components.v20240608.cif, ccd_cache/components.v20240608.cif.rdkit_mol.pkl
+#                                          the CCD as Protenix distributes it (wwPDB, CC0), mirrored unchanged on the
+#                                          model repository; placed in the CCD folder, not the weights root, and kept
+#                                          when the copy there already matches its digest
+#   protenix_base_20250630_v1.0.0.pt       the Protenix v1.0.0 base (Apache 2.0, ByteDance), mirrored unchanged;
+#                                          downloaded only with --with-base, checked whenever it is present
 # Every file is checked against this checkout's release_data/checkpoints/SHA256SUMS before anything is placed, and a
-# copy is checked again before it replaces a file. The Protenix v1.0.0 base (protenix_base_20250630_v1.0.0.pt, used by
-# the tutorial's base-model example and as the training start) is not part of the Nucleo release: get it from upstream
-# Protenix (docs/install.md, section 3). When it sits in the source folder or the weights root, the script checks it
-# against its SHA256SUMS line too.
+# copy is checked again before it replaces a file.
 set -euo pipefail
 
 HF_REPO=${NUCLEO_HF_REPO:-RNA-Structure-AI-HHMI/nucleo}
-HF_REVISION=${NUCLEO_HF_REVISION:-v1.0.1}  # the release tag of the weights and the evaluation inputs
+HF_REVISION=${NUCLEO_HF_REVISION:-v1.0.3}  # the release tag of the weights and the evaluation inputs
 HF_ENDPOINT=${NUCLEO_HF_ENDPOINT:-https://huggingface.co}
-BASE_URL=https://protenix.tos-cn-beijing.volces.com/checkpoint/protenix_base_20250630_v1.0.0.pt
 
 FILES=(
   nucleo_post_casp.pt
@@ -68,12 +76,15 @@ FILES=(
 )
 BASE=protenix_base_20250630_v1.0.0.pt
 KERNEL=kernels/torch2.7.1_cu128/fast_layer_norm_cuda_v2.so
+CCD=(ccd_cache/components.v20240608.cif ccd_cache/components.v20240608.cif.rdkit_mol.pkl)
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 SUMS=$REPO/release_data/checkpoints/SHA256SUMS
-# Tests only: a different file list (space-separated paths), digest file and kernel destination.
+# NUCLEO_WEIGHTS_FILES: fetch only these checkpoints (space-separated paths as in SHA256SUMS, e.g. nucleo_post_casp.pt).
 [ -z "${NUCLEO_WEIGHTS_FILES:-}" ] || read -r -a FILES <<< "$NUCLEO_WEIGHTS_FILES"
+# Tests only: a different digest file, and kernel and CCD destinations.
 SUMS=${NUCLEO_WEIGHTS_SUMS:-$SUMS}
 KERNEL_DIR=${NUCLEO_WEIGHTS_KERNEL_DIR:-$REPO/nucleo/model/layer_norm}
+CCD_DIR=${NUCLEO_WEIGHTS_CCD_DIR:-$REPO/release_data/ccd_cache}
 
 src=${NUCLEO_WEIGHTS_SOURCE:-}
 dest=$REPO/release_data/checkpoints
@@ -81,6 +92,8 @@ dl=
 mode=link
 verify=1
 kernel=1
+ccd=1
+base=0
 need() { [ $# -ge 2 ] && [ -n "$2" ] && [ "${2#--}" = "$2" ] || { echo "$1 needs a value" >&2; exit 2; }; }
 while [ $# -gt 0 ]; do
   case $1 in
@@ -90,7 +103,10 @@ while [ $# -gt 0 ]; do
     --copy) mode=copy; shift;;
     --no-verify) verify=0; shift;;
     --no-kernel) kernel=0; shift;;
-    -h|--help) sed -n '17,51p' "$0"; exit 0;;
+    --no-ccd) ccd=0; shift;;
+    --ccd-dest) need "$@"; CCD_DIR=$2; shift 2;;
+    --with-base) base=1; shift;;
+    -h|--help) sed -n '17,60p' "$0"; exit 0;;
     *) echo "unknown option: $1" >&2; exit 2;;
   esac
 done
@@ -100,6 +116,8 @@ dest=$(cd "$dest" && pwd)
 
 digest() { awk -v f="$1" '$1 !~ /^#/ && $2 == f {print $1}' "$SUMS"; }
 sha() { sha256sum "$1" | awk '{print $1}'; }
+ccd_path() { echo "$CCD_DIR/$(basename "$1")"; }
+ccd_ok() { local p; p=$(ccd_path "$1"); [ -s "$p" ] && [ "$(sha "$p")" = "$(digest "$1")" ]; }
 
 # Download into the download folder: a file that already matches its digest is kept, a partial one resumes.
 fetch() {
@@ -122,6 +140,13 @@ if [ -z "$src" ]; then
     rm -f -- "$dl/$KERNEL"
     echo "note: $KERNEL could not be downloaded (the fused layer norm is built on first GPU use, or falls back to torch)"
   fi
+  if [ "$ccd" = 1 ]; then
+    for f in "${CCD[@]}"; do
+      if ccd_ok "$f"; then echo "have $f in $CCD_DIR"; continue; fi
+      fetch "$f" || { echo "download failed: $f (rerun to resume)" >&2; exit 1; }
+    done
+  fi
+  if [ "$base" = 1 ]; then fetch "$BASE" || { echo "download failed: $BASE (rerun to resume)" >&2; exit 1; }; fi
   src=$dl
   mode=move
 fi
@@ -146,6 +171,7 @@ if [ "$verify" = 1 ]; then
   for f in "${FILES[@]}"; do check "$f" "$src/$f" || bad=1; done
   if [ "$kernel" = 1 ] && [ -e "$src/$KERNEL" ]; then check "$KERNEL" "$src/$KERNEL" || bad=1; fi
   if [ -e "$src/$BASE" ]; then check "$BASE" "$src/$BASE" || bad=1; fi
+  if [ "$ccd" = 1 ]; then for f in "${CCD[@]}"; do [ ! -e "$src/$f" ] || check "$f" "$src/$f" || bad=1; done; fi
   [ "$bad" = 0 ] || { echo "SHA256SUMS check failed (above); nothing placed (--no-verify skips the check)" >&2; exit 1; }
 else
   echo "SHA256SUMS check skipped (--no-verify)"
@@ -177,7 +203,20 @@ if [ -e "$src/$BASE" ]; then
 elif [ -e "$dest/$BASE" ]; then
   if [ "$verify" = 1 ]; then check "$BASE" "$dest/$BASE" || exit 1; fi
 else
-  echo "note: $BASE is not here; get it from upstream Protenix ($BASE_URL) and put it in $dest"
+  echo "note: $BASE is not here (needed only to train from Protenix or for the tutorial's base-model example; rerun with --with-base)"
+fi
+if [ "$ccd" = 0 ]; then
+  echo "CCD not placed (--no-ccd)"
+else
+  for f in "${CCD[@]}"; do
+    if [ -e "$src/$f" ]; then
+      place "$f" "$(ccd_path "$f")"
+    elif [ -e "$(ccd_path "$f")" ]; then
+      if [ "$verify" = 1 ] && ! ccd_ok "$f"; then echo "FAILED $f: $(ccd_path "$f") differs from SHA256SUMS" >&2; exit 1; fi
+    else
+      echo "note: $f is not here; the runners stop at start-up without the CCD (docs/install.md, section 4)"
+    fi
+  done
 fi
 if [ "$kernel" = 0 ]; then
   echo "prebuilt layer-norm kernel not placed (--no-kernel)"

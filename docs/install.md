@@ -62,6 +62,7 @@ and the launchers do not read it.
 | `NUCLEO_HF_REPO`, `NUCLEO_HF_REVISION`, `NUCLEO_HF_ENDPOINT` | `scripts/fetch_weights.sh`, `scripts/fetch_eval_data.sh` | the Nucleo model repository on Hugging Face, its revision and the server (section 3) |
 | `NUCLEO_HF_EVAL_REPO`, `NUCLEO_HF_EVAL_REVISION` | `scripts/fetch_eval_data.sh` | the `nucleo-eval` dataset repository (default: the model repository's owner) and its revision (default `NUCLEO_HF_REVISION`) |
 | `NUCLEO_WEIGHTS_SOURCE` | `scripts/fetch_weights.sh` | a local folder that holds the release weights, in place of the download (section 3) |
+| `NUCLEO_WEIGHTS_FILES` | `scripts/fetch_weights.sh` | fetch only these checkpoints, space-separated paths as in `SHA256SUMS` (e.g. `nucleo_post_casp.pt`) |
 | `NUCLEO_EVALS_ROOT`, `NUCLEO_INTERNAL_EVAL_DIR` | the evals harness | its run root; a folder of internal references that do not ship ([evaluation.md](evaluation.md), section 5) |
 | `NUCLEO_GT_ROOT`, `NUCLEO_EVAL_GT_ROOT` | the in-training eval | the root of the benchmark references; where an eval writes ground truth it cannot write under the data root ([evaluation.md](evaluation.md), section 2) |
 | `DSSR_BIN`, `NUCLEO_PHENIX_ENV`, `NUCLEO_OPENMM_ENV`, `NUCLEO_HTMLPDF_ENV`, `NUCLEO_RNET_DIR`, `NUCLEO_RNET_WEIGHTS`, `NUCLEO_RMSA_JOB`, `NUCLEO_RMSA_CACHE` | optional tools | section 6 |
@@ -81,7 +82,7 @@ file against `release_data/checkpoints/SHA256SUMS` and then places them beside t
 a check fails; a rerun resumes an interrupted download):
 
 ```bash
-bash scripts/fetch_weights.sh                                   # download (about 12.5 GB)
+bash scripts/fetch_weights.sh                                   # download (about 13 GB with the CCD)
 bash scripts/fetch_weights.sh --source <folder with the release files>     # or from a local copy
 ```
 
@@ -93,27 +94,26 @@ bash scripts/fetch_weights.sh --source <folder with the release files>     # or 
 | `--dest DIR` | this checkout's `release_data/checkpoints` | the weights root; the check always reads this checkout's `SHA256SUMS` |
 | `--no-verify` | off | skip the `SHA256SUMS` check |
 | `--no-kernel` | off | do not place the prebuilt layer-norm kernel (section 5) |
+| `--no-ccd` | off | do not fetch or place the chemical component dictionary (section 4) |
+| `--ccd-dest DIR` | this checkout's `release_data/ccd_cache` | where the CCD goes |
+| `--with-base` | off | also download the Protenix v1.0.0 base (1.5 GB) |
 
 It places `nucleo_post_casp.pt`, `casp_fleet/{PDB-1,PDB-2,Distilled-1,Distilled-2,Distilled-3}.pt`,
-`specialists/contact.pt` and `specialists/atom_template_contacts.pt`, and the Protenix v1.0.0 base
-(`protenix_base_20250630_v1.0.0.pt`, the start of training) when the source folder holds it, after checking it
-against its `SHA256SUMS` line. The base is not part of the Nucleo release and is not downloaded: get it from upstream
-Protenix, which publishes it at
-`https://protenix.tos-cn-beijing.volces.com/checkpoint/protenix_base_20250630_v1.0.0.pt`, and put it in
-`release_data/checkpoints/`. It also places the prebuilt layer-norm kernel,
+`specialists/contact.pt` and `specialists/atom_template_contacts.pt`, and the chemical component dictionary in
+`release_data/ccd_cache/` (section 4). The Protenix v1.0.0 base (`protenix_base_20250630_v1.0.0.pt`, ByteDance,
+Apache 2.0), the start of training and the tutorial's base-model example, is mirrored unchanged on the model repository
+and downloaded with `--with-base`; Nucleo inference does not need it. It is placed in `release_data/checkpoints/`, and
+checked against its `SHA256SUMS` line whenever it is present. It also places the prebuilt layer-norm kernel,
 `kernels/torch2.7.1_cu128/fast_layer_norm_cuda_v2.so`, in `nucleo/model/layer_norm/` (section 5). Which checkpoint to
 run and how each loads: [checkpoints.md](checkpoints.md).
 
 ## 4. Chemical component dictionary
 
 Ligands given as CCD codes (`CCD_<code>`) and the reference conformers of every residue come from the chemical
-component dictionary (CCD). Use the version Protenix distributes:
-
-```bash
-mkdir -p release_data/ccd_cache
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif.rdkit_mol.pkl
-```
+component dictionary (CCD). Nucleo uses the version Protenix distributes (`components.v20240608.cif` and its
+`.rdkit_mol.pkl`, wwPDB data, CC0), mirrored unchanged on the Nucleo model repository. `scripts/fetch_weights.sh`
+places both in `release_data/ccd_cache/` (section 3); to fetch only the CCD into an install that has the weights, rerun
+it: files already in place and matching their digests are kept.
 
 Without them the runners (`predict_rna.py`, `fleet_predict.py`, `inference_rna.py`, `train_rna.py`) stop at start-up,
 before they read a checkpoint, with exit status 2 and a `[ccd]` message that lists the paths searched
@@ -130,7 +130,7 @@ So a CCD under the data root is used only beside the cluster file; nothing else 
 root's copy, add it:
 
 ```bash
-wget -P "$NUCLEO_DATA_ROOT/ccd_cache" https://af3-dev.tos-cn-beijing.volces.com/release_data/clusters-by-entity-40.txt
+wget -P "$NUCLEO_DATA_ROOT/ccd_cache" https://cdn.rcsb.org/resources/sequence/clusters/clusters-by-entity-40.txt
 ```
 
 When step 1 does not apply, each command prints `Try to find the ccd cache data in the code directory for inference.`

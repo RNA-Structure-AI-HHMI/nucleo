@@ -5,9 +5,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-blue.svg"></a>
+  <a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771142v1"><img alt="Paper (bioRxiv)" src="https://img.shields.io/badge/paper-bioRxiv-b31b1b.svg"></a>
   <a href="https://huggingface.co/RNA-Structure-AI-HHMI/nucleo"><img alt="Weights on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20weights-Hugging%20Face-yellow.svg"></a>
-  <a href="https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf"><img alt="Paper (PDF)" src="https://img.shields.io/badge/paper-PDF-teal.svg"></a>
+  <a href="https://huggingface.co/spaces/chaitjo/nucleo"><img alt="Hugging Face Space" src="https://img.shields.io/badge/%F0%9F%A4%97%20demo-Hugging%20Face%20Space-orange.svg"></a>
+  <a href="https://colab.research.google.com/github/RNA-Structure-AI-HHMI/nucleo/blob/main/notebooks/Nucleo.ipynb"><img alt="Open in Colab" src="https://img.shields.io/badge/notebook-Colab-F9AB00.svg?logo=googlecolab&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -59,18 +60,15 @@ repository:
 mamba env create -f environment.yml    # env nucleo, CUDA 12.8; on Blackwell GPUs use environment-bw.yml (nucleo_bw)
 mamba activate nucleo
 pip install -e .                       # editable install: the code reads configs and data from the checkout
-bash scripts/fetch_weights.sh          # from the Nucleo model repository on Hugging Face, checked against SHA256SUMS
-```
-
-The chemical component dictionary (CCD), as Protenix distributes it:
-
-```bash
-mkdir -p release_data/ccd_cache
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif.rdkit_mol.pkl
+bash scripts/fetch_weights.sh          # weights and the chemical component dictionary, from the Nucleo model
+                                       # repository on Hugging Face, checked against SHA256SUMS
 ```
 
 ## Quickstart
+
+To try Nucleo in a browser without a local GPU, use the [Hugging Face Space](https://huggingface.co/spaces/chaitjo/nucleo) (quick interactive demo) or
+the [Google Colab notebook](https://colab.research.google.com/github/RNA-Structure-AI-HHMI/nucleo/blob/main/notebooks/Nucleo.ipynb) ([notebooks/Nucleo.ipynb](notebooks/Nucleo.ipynb), for longer RNAs and
+multi-seed runs).
 
 Predict the tutorial monomer (9OBM, pre-miR-20a, 73 nt, with its MSA) with Nucleo post-CASP on one GPU, from the
 repository root:
@@ -106,6 +104,7 @@ evaluation set, and scores it per target, is in [agentic/benchmark/README.md](ag
 | What | Where |
 |---|---|
 | Tutorial: five public examples (RNA monomer, RNA-protein, RNA-ligand, RNA homodimer, template conditioning), chapters, LSF launchers | [tutorial/README.md](tutorial/README.md) |
+| Web demo and Colab notebook: inference in a browser, with interactive 3D, PAE and 2D reactivity viewers | [Hugging Face Space](https://huggingface.co/spaces/chaitjo/nucleo), [notebooks/Nucleo.ipynb](notebooks/Nucleo.ipynb) |
 | Docs: install, inference, input JSON, conditioning, checkpoints, training, data, evaluation, troubleshooting | [docs/](docs/) |
 | Fleet specs: one YAML per checkpoint set, for `fleet_predict.py` | [fleet_specs/README.md](fleet_specs/README.md) |
 | Evaluation: the harness and the paper's structure and calibration numbers for Nucleo post-CASP and the Nucleo CASP fleet; the inputs of the 32 public targets on Hugging Face | [evals/README.md](evals/README.md), [evals/paper_results/](evals/paper_results/), [nucleo-eval](https://huggingface.co/datasets/RNA-Structure-AI-HHMI/nucleo-eval) |
@@ -123,10 +122,10 @@ Nucleo builds on AlphaFold 3 and Protenix, and we thank their developers.
 
 ## Citation
 
-If you use Nucleo, please cite the paper ([PDF](https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf)):
+If you use Nucleo, please cite the paper ([bioRxiv](https://www.biorxiv.org/content/10.64898/2026.12.07.771142v1)):
 
 ```bibtex
-@misc{joshi2026nucleo,
+@article{joshi2026nucleo,
   title        = {Improved global accuracy in {RNA} structure prediction with {Nucleo}},
   author       = {Joshi, Chaitanya K. and Porebski, Przemyslaw J. and Lee, Youhan and Zouinkhi, Marwan and
                   Anand, Rishabh and Gao, Shihong Max and Yu, Zhiheng and Wu, Vivian and Viel, Theo and
@@ -136,8 +135,9 @@ If you use Nucleo, please cite the paper ([PDF](https://daslab.stanford.edu/asse
                   Huang, Gary and Hingey, Jason and He, Shujun and Haack, Daniel and Fauber, Ben and Didi, Kieran and
                   Dallago, Christian and Das, Rhiju},
   year         = {2026},
-  howpublished = {\url{https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf}},
-  url          = {https://daslab.stanford.edu/assets/pdfs/Nucleo.pdf}
+  journal      = {bioRxiv},
+  doi          = {10.64898/2026.12.07.771142},
+  url          = {https://www.biorxiv.org/content/10.64898/2026.12.07.771142v1}
 }
 ```
 

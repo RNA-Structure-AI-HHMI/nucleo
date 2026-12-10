@@ -7,13 +7,12 @@ Find your symptom, apply the fix. The full list of messages and fixes: [docs/tro
 Symptom: `run_tutorial.sh` stops within seconds with `[ccd] predict_rna.py: chemical component dictionary (CCD) files
 missing; nothing was run.`, the files it looked for and the folders it searched, and exits 2.
 
-The runners need the chemical component dictionary before they load a checkpoint. Download it into
-`release_data/ccd_cache/` ([docs/install.md](../docs/install.md), section 4):
+The runners need the chemical component dictionary before they load a checkpoint. `scripts/fetch_weights.sh` places it
+in `release_data/ccd_cache/` ([docs/install.md](../docs/install.md), section 4); rerun it if the CCD is missing (files
+already in place are kept):
 
 ```bash
-mkdir -p release_data/ccd_cache
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif
-wget -P release_data/ccd_cache https://af3-dev.tos-cn-beijing.volces.com/release_data/components.v20240608.cif.rdkit_mol.pkl
+bash scripts/fetch_weights.sh
 ```
 
 `run_tutorial.sh` exits with `predict_rna.py`'s status when that fails, and with 1 when the run wrote no structure (it

@@ -22,7 +22,7 @@ Nucleo itself is licensed under the Apache License 2.0 ([LICENSE](LICENSE)).
 | RNA MSAs in the tutorial, `casp17/*/inputs/` and the evaluation inputs | rMSA searches of Rfam, RNAcentral and NCBI nt | Rfam and RNAcentral: CC0 1.0; nt: NCBI's data policy |
 | protein MSAs in the same places | the public ColabFold MMseqs2 server (UniRef and the ColabFold environmental databases) | the terms of those databases (UniProt: CC BY 4.0) |
 | the chemical component dictionary and the RCSB PDB sequence cluster file (`scripts/gen_ccd_cache.py` builds the cache) | wwPDB, RCSB PDB | CC0 1.0 (wwPDB and RCSB PDB data policies) |
-| the Protenix base checkpoint (downloaded, not shipped) | Protenix | Apache License 2.0 |
+| the Protenix v1.0.0 base checkpoint (mirrored unchanged on the model repository) | Protenix (ByteDance) | Apache License 2.0 |
 | Nucleo checkpoints | Nucleo authors | Apache License 2.0 ([LICENSE](LICENSE)) |
 
 ## 3. Runtime dependencies (Python packages)

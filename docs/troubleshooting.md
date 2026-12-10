@@ -334,8 +334,8 @@ Searched, in this order (configs/configs_data.py; the first folder with a comple
 
 The message lists the files the run would read and every folder searched: `$NUCLEO_DATA_ROOT/ccd_cache/` (only when
 it also holds `clusters-by-entity-40.txt`; with `NUCLEO_DATA_ROOT` unset, `ccd_cache/` in the working directory),
-then `release_data/ccd_cache/` in the code directory. Fix: download the two files into `release_data/ccd_cache/`
-([install.md](install.md), section 4),.
+then `release_data/ccd_cache/` in the code directory. Fix: rerun `bash scripts/fetch_weights.sh`, which places the two files in
+`release_data/ccd_cache/` ([install.md](install.md), section 4).
 
 An agentic campaign checkout gets links to the source checkout's `release_data/ccd_cache/` files from
 `agentic/benchmark/harness/new_campaign.sh`, which stops when neither that folder nor `$NUCLEO_DATA_ROOT/ccd_cache/`
