@@ -45,6 +45,7 @@ suite, Agentic Folding and the CASP17 records. For any coding agent; `CLAUDE.md`
 | `runner/inference_rna.py` | configured test sets | yes | evaluation: scores against references, per-sample metric JSONs |
 | `runner/predict_rna.py` | input JSON (`docs/input_json.md`) | no | production, one checkpoint |
 | `fleet_predict.py` | input JSON + fleet spec | no | many checkpoints pooled to a top-N, one per checkpoint by default |
+| `runner/predict_bioir.py` | input JSON | no | production on BioIR, one checkpoint, own env (`docs/inference.md` 5c) |
 | `runner/train_rna.py` | configs | yes | training, fine-tuning, inference-time training |
 
 The evaluation and production runners have different kernel and precision defaults: do not compare their

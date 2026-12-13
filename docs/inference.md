@@ -1,13 +1,14 @@
 # Inference
 
-Nucleo predicts with two entry points:
+Nucleo predicts with three entry points:
 
 | Entry point | Runs | Use it for |
 |---|---|---|
 | `runner/predict_rna.py` | one checkpoint, one input JSON (one or more targets) | a single checkpoint, tests, ablations |
 | `fleet_predict.py` | every checkpoint of a fleet spec on one target, then a pooled top N | the evaluated protocols: Nucleo post-CASP through its one-member spec, the Nucleo CASP fleet |
+| `runner/predict_bioir.py` | one checkpoint on BioIR, NVIDIA's fused-kernel inference engine | the same predictions 6 to 10 times faster (section 5c) |
 
-When you run one checkpoint, run Nucleo post-CASP. Both entry points write the same per-checkpoint layout (section
+When you run one checkpoint, run Nucleo post-CASP. All three write the same per-checkpoint layout (section
 6). `predict_rna.py` reseeds before each target, so a target in a multi-target JSON gets the structures a one-target
 JSON gives it. The input JSON reference is [input_json.md](input_json.md); the checkpoints are in
 [checkpoints.md](checkpoints.md).
@@ -385,6 +386,103 @@ Before a GPU run, `python scripts/rna_predict_select/preflight_input.py my_targe
 | `--timeout_per_ckpt_seconds` | 21600 | per-member wall-time cap; 0 disables |
 | `--no_pool` | off | skip the pooled top N, for one target's seeds split across several jobs |
 | `--inference_dropout` | False | never set True (Rules) |
+
+## 5c. Predict on BioIR: `predict_bioir.py`
+
+`runner/predict_bioir.py` runs one released checkpoint on BioIR (BioNeMo Inference Runtime), NVIDIA's inference engine
+with fused kernels and CUDA Graphs. It gives the predictions of `predict_rna.py` 6 to 10 times faster. It reads the same
+input JSON and writes the same per-checkpoint layout (section 6). Use it when you run many targets or many seeds with
+one checkpoint. For several checkpoints, run it once per checkpoint; `fleet_predict.py` does not call it.
+
+BioIR runs in its own environment (Python 3.12, its own torch). The runner attaches Nucleo's weights and modules to
+BioIR internals, so it is pinned to the release it was tested with and refuses another:
+
+```bash
+python3.12 -m venv bioir && . bioir/bin/activate
+pip install "bionemo-ir[all]==0.2.2"
+```
+
+A target with no `conditioning` block runs in one step, in the BioIR env:
+
+```bash
+python runner/predict_bioir.py \
+  --input_json_path my_target.json \
+  --dump_dir output/my_target \
+  --checkpoint release_data/checkpoints/nucleo_post_casp.pt \
+  --seeds 101,102,103
+```
+
+A target with a `conditioning` block (templates, contacts, atom templates, distance maps) takes one step before, in
+the `nucleo` env: `--make_conditioning` builds its features with Nucleo's own code (`<name>.npz` per target) and stops.
+Pass the same `--checkpoint` and `--conditioning_dir` to both steps:
+
+```bash
+# nucleo env
+python runner/predict_bioir.py --make_conditioning \
+  --input_json_path my_target.json --conditioning_dir cond \
+  --checkpoint release_data/checkpoints/specialists/atom_template_contacts.pt
+# bioir env
+python runner/predict_bioir.py \
+  --input_json_path my_target.json --dump_dir output/my_target --conditioning_dir cond \
+  --checkpoint release_data/checkpoints/specialists/atom_template_contacts.pt \
+  --atom_template_inject_mode both --seeds 101,102,103
+```
+
+**What it runs.** Every released checkpoint: Nucleo post-CASP, the five CASP fleet members and the two specialists,
+each with its config copy (`<stem>.nucleo_config.yaml`), as `predict_rna.py` does. Every `conditioning` input:
+templates (CSV, CIF, block-diagonal), contacts and secondary structure, atom templates, distance maps. Nucleo's
+modules for them (the RNA template module, the contact map module, the atom-template embedding) run on BioIR.
+
+**What it does not run.** Modifications, covalent bonds, and SMILES or file ligands: the runner skips such a target
+with a message. Run `predict_rna.py` for it. There is no chemical mapping head output and no relaxation (run section 8
+on the CIFs).
+
+**Outputs.** Every sample as `<name>_seed_<seed>_sample_<k>.cif`, with its scalar confidence scores (`plddt`, `ptm`,
+`iptm`, `gpde`, `ranking_score`) in `<name>_seed_<seed>_summary_confidence_sample_<k>.json`, as `predict_rna.py`
+writes them. Rank them with `python runner/rank_predictions.py --dump_dir <dump_dir> --top_n 5 --rank_by plddt`
+(section 7). BioIR also writes its own copy of its top-ranked sample, `<name>_seed_<seed>.cif`.
+
+**Templates.** As in `predict_rna.py` without `--data.template.enable_3D`, the checkpoint config decides: 3D templates
+are on unless the config pins them off (PDB-1). To run without templates, leave them out of the JSON.
+
+**Atom templates and the specialist.** The atom template and contacts specialist trained with the atom templates in
+the diffusion atom encoder too. Pass `--atom_template_inject_mode both` with it, as you pass
+`--data.template.atom_template_inject_mode both` to `predict_rna.py` ([conditioning.md](conditioning.md), section 5).
+
+**Same seed, same structures.** On the same GPU, a seed gives the same coordinates on every run, conditioning
+included. They are not `predict_rna.py`'s coordinates at that seed: the kernels differ.
+
+**Flags**
+
+| Flag | Default | What it does |
+|---|---|---|
+| `--input_json_path` | required | the input JSON (section 2); MSA paths are relative to its folder |
+| `--dump_dir` | required | output directory (created) |
+| `--checkpoint` | `release_data/checkpoints/nucleo_post_casp.pt` | a released checkpoint; its config copy beside it sets the molecule types, entity splitting, MSA pairing and conditioning modules |
+| `--conditioning_dir` | none | the features `--make_conditioning` writes; required for a target with a `conditioning` block |
+| `--make_conditioning` | off | `nucleo` env: write the conditioning features to `--conditioning_dir`, then stop |
+| `--seeds` | `101` | comma-separated |
+| `--n_sample`, `--n_step` | 5, 200 | samples per seed, denoising steps |
+| `--recycling_steps` | 9 | BioIR counts the recycles after the first: 9 is Nucleo's 10 cycles |
+| `--atom_template_inject_mode` | the config's (`input`) | `both` also feeds atom templates to the diffusion atom encoder; pass it with the atom template and contacts specialist |
+| `--frame_reuse_period` | 0 | N > 0 runs the denoiser every Nth step in the last, noise-free part of the diffusion: a little faster (4: 45.0 s instead of 47.8 s below), same accuracy, coordinates differ slightly |
+
+The first seed of a run also captures BioIR's CUDA graphs, so it takes longer than the next ones.
+
+**Speed and accuracy.** Against `predict_rna.py` on one H100, 25 `eval_external` targets, 5 samples per seed. Times
+are the runners' logged model time (BioIR) and forward time (`predict_rna.py`), without featurization. Accuracy is
+the mean over targets of the best of 5 (TM-score and OpenStructure lDDT through `benchmark/scoring`):
+
+| Run | Seeds | BioIR | `predict_rna.py` | Best-of-5 TM, BioIR / `predict_rna.py` |
+|---|---|---|---|---|
+| Nucleo post-CASP | 1 | 47.8 s | 352.1 s | 0.618 / 0.614 (lDDT 0.754 / 0.752) |
+| CASP fleet member PDB-1 | 3 | 163 s | 1,036 s | 0.489 / 0.500 |
+| CASP fleet member Distilled-1 (RNA only) | 3 | 85 s | 833 s | 0.533 / 0.531 |
+| Nucleo post-CASP, contacts | 3 | 172 s | 1,178 s | 0.625 / 0.625 |
+| Atom template and contacts specialist, inject mode `both` | 3 | 167 s | 1,040 s | 0.587 / 0.589 |
+
+Over every checkpoint and conditioning input, the best-of-5 TM-scores of the two runners differ by at most 0.011, and
+the structures follow the templates and atom templates as closely.
 
 ## 6. Outputs
 
