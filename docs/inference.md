@@ -412,45 +412,47 @@ python runner/predict_bioir.py \
   --seeds 101,102,103
 ```
 
-A target with a `conditioning` block (templates, contacts, atom templates, distance maps) takes one step before, in
-the `nucleo` env: `--make_conditioning` builds its features with Nucleo's own code (`<name>.npz` per target) and stops.
-Pass the same `--checkpoint` and `--conditioning_dir` to both steps:
+A target with a `conditioning` block (templates, contacts, secondary structure, distance maps) takes one step before, in
+the `nucleo` env: `--make_conditioning` builds its features with Nucleo's own code (`<safe_name>.npz` per target, with
+`/` replaced by `_` as `runner/dumper.py` does) and stops. Pass the same `--checkpoint` and `--conditioning_dir` to
+both steps:
 
 ```bash
 # nucleo env
 python runner/predict_bioir.py --make_conditioning \
   --input_json_path my_target.json --conditioning_dir cond \
-  --checkpoint release_data/checkpoints/specialists/atom_template_contacts.pt
+  --checkpoint release_data/checkpoints/nucleo_post_casp.pt
 # bioir env
 python runner/predict_bioir.py \
   --input_json_path my_target.json --dump_dir output/my_target --conditioning_dir cond \
-  --checkpoint release_data/checkpoints/specialists/atom_template_contacts.pt \
-  --atom_template_inject_mode both --seeds 101,102,103
+  --checkpoint release_data/checkpoints/nucleo_post_casp.pt \
+  --seeds 101,102,103
 ```
 
 **What it runs.** Every released checkpoint: Nucleo post-CASP, the five CASP fleet members and the two specialists,
-each with its config copy (`<stem>.nucleo_config.yaml`), as `predict_rna.py` does. Every `conditioning` input:
-templates (CSV, CIF, block-diagonal), contacts and secondary structure, atom templates, distance maps. Nucleo's
-modules for them (the RNA template module, the contact map module, the atom-template embedding) run on BioIR.
+each with its config copy (`<stem>.nucleo_config.yaml`), as `predict_rna.py` does. Unlike `predict_rna.py`, the runner
+applies the checkpoint's `data.global_allowed_mol_types` (so `Distilled-1` and `PDB-2` drop non-RNA chains, matching
+`fleet_predict.py`). Supported `conditioning` inputs: 3D templates (CSV, CIF, block-diagonal), contacts and secondary
+structure, and distance maps. Nucleo's modules for them (the RNA template module, the contact map module, and
+optionally the chemical mapping head) run on BioIR.
 
-**What it does not run.** Modifications, covalent bonds, and `FILE_` ligands: the runner skips such a target
-with a message. Run `predict_rna.py` for it (CCD ligands, ions, and SMILES ligands are supported). There is no
-in-runner relaxation (run section 8 on the CIFs).
+**What it does not run.** Atom templates (`atom_template_cif`), modifications, covalent bonds, and `FILE_` ligands:
+the runner skips such a target with a message. Run `predict_rna.py` for them (CCD ligands, ions, and SMILES ligands
+are supported). There is no in-runner relaxation (run section 8 on the CIFs).
 
-**Outputs.** Every sample as `<name>_seed_<seed>_sample_<k>.cif`, with its scalar confidence scores (`plddt`,
-`ptm_rna`, `ptm`, `iptm`, `gpde`, `ranking_score`) in `<name>_seed_<seed>_summary_confidence_sample_<k>.json`, as
-`predict_rna.py` writes them. Pass `--need_atom_confidence` to also write `<name>_full_data_sample_<k>.json`
-(`token_pair_pae`, `token_asym_id`, `atom_plddt`), and `--dump_chemmap` to run Nucleo's chemical mapping head and
-write `<name>_seed_<seed>_chemmap.npz` (`chemmap_1d`). Rank them with
-`python runner/rank_predictions.py --dump_dir <dump_dir> --top_n 5 --rank_by plddt` (section 7). BioIR also writes
-its own copy of its top-ranked sample, `<name>_seed_<seed>.cif`.
+**Outputs.** Every sample as `<safe_name>_seed_<seed>_sample_<k>.cif`, with its scalar confidence scores (`plddt`,
+`ptm_rna`, `ptm`, `iptm`, `gpde`, `ranking_score`) in `<safe_name>_seed_<seed>_summary_confidence_sample_<k>.json`.
+Pass `--need_atom_confidence` to also write `<safe_name>_full_data_sample_<k>.json` (`token_pair_pae`,
+`token_asym_id`, `atom_plddt`), and `--dump_chemmap` to run Nucleo's chemical mapping head and write
+`<safe_name>_seed_<seed>_chemmap.npz` (`chemmap_1d`). Rank them with
+`python runner/rank_predictions.py --dump_dir <dump_dir> --top_n 5 --rank_by plddt` (section 7). Differences from
+`predict_rna.py`: no 5' `OP3` atom, no `.pdb` copy, `sample_<k>` is unranked (`predict_rna.py` orders samples by
+`ranking_score`), and BioIR also writes its own top-ranked copy `<safe_name>_seed_<seed>.cif` and
+`<safe_name>_seed_<seed>_scores.json` in `predictions/`.
 
-**Templates.** As in `predict_rna.py` without `--data.template.enable_3D`, the checkpoint config decides: 3D templates
-are on unless the config pins them off (PDB-1). To run without templates, leave them out of the JSON.
-
-**Atom templates and the specialist.** The atom template and contacts specialist trained with the atom templates in
-the diffusion atom encoder too. Pass `--atom_template_inject_mode both` with it, as you pass
-`--data.template.atom_template_inject_mode both` to `predict_rna.py` ([conditioning.md](conditioning.md), section 5).
+**Templates, contacts and MSAs.** The checkpoint config sets `data.msa.enable`, `data.template.enable_3D` and
+`data.template.enable_contact` (so `PDB-1` and the two specialists ignore 3D template slots unless overridden). Use
+`--use_msa`, `--enable_3D` and `--enable_contact` (`true`/`false`) to override them as on `predict_rna.py`.
 
 **Same seed, same structures.** On the same GPU, a seed gives the same coordinates on every run, conditioning
 included. They are not `predict_rna.py`'s coordinates at that seed: the kernels differ.
@@ -467,10 +469,12 @@ included. They are not `predict_rna.py`'s coordinates at that seed: the kernels 
 | `--seeds` | `101` | comma-separated |
 | `--n_sample`, `--n_step` | 5, 200 | samples per seed, denoising steps |
 | `--recycling_steps` | 9 | BioIR counts the recycles after the first: 9 is Nucleo's 10 cycles |
-| `--atom_template_inject_mode` | the config's (`input`) | `both` also feeds atom templates to the diffusion atom encoder; pass it with the atom template and contacts specialist |
-| `--frame_reuse_period` | 0 | N > 0 runs the denoiser every Nth step in the last, noise-free part of the diffusion: a little faster (4: 45.0 s instead of 47.8 s below), same accuracy, coordinates differ slightly |
-| `--dump_chemmap` | off | run Nucleo's chemical mapping head on BioIR's Pairformer and write `<name>_seed_<seed>_chemmap.npz` |
-| `--need_atom_confidence` | off | write `<name>_full_data_sample_<k>.json` (`token_pair_pae`, `token_asym_id`, `atom_plddt`) |
+| `--frame_reuse_period` | 0 | BioIR step reuse: `0` (every step) or `4` (requires `--n_step` in `{100, 150, 200, 400}`): runs the denoiser every 4th step in the noise-free tail (4: 45.0 s instead of 47.8 s below), same accuracy, coordinates differ slightly |
+| `--use_msa` | checkpoint config | override `data.msa.enable` (`true`/`false`) |
+| `--enable_3D` | checkpoint config | override `data.template.enable_3D` (`true`/`false`) |
+| `--enable_contact` | checkpoint config | override `data.template.enable_contact` / contact map module (`true`/`false`) |
+| `--dump_chemmap` | off | run Nucleo's chemical mapping head on BioIR's Pairformer and write `<safe_name>_seed_<seed>_chemmap.npz` |
+| `--need_atom_confidence` | off | write `<safe_name>_full_data_sample_<k>.json` (`token_pair_pae`, `token_asym_id`, `atom_plddt`) |
 
 The first seed of a run also captures BioIR's CUDA graphs, so it takes longer than the next ones.
 
@@ -484,10 +488,9 @@ the mean over targets of the best of 5 (TM-score and OpenStructure lDDT through 
 | CASP fleet member PDB-1 | 3 | 163 s | 1,036 s | 0.489 / 0.500 |
 | CASP fleet member Distilled-1 (RNA only) | 3 | 85 s | 833 s | 0.533 / 0.531 |
 | Nucleo post-CASP, contacts | 3 | 172 s | 1,178 s | 0.625 / 0.625 |
-| Atom template and contacts specialist, inject mode `both` | 3 | 167 s | 1,040 s | 0.587 / 0.589 |
 
-Over every checkpoint and conditioning input, the best-of-5 TM-scores of the two runners differ by at most 0.011, and
-the structures follow the templates and atom templates as closely.
+Over every supported checkpoint and conditioning input, the best-of-5 TM-scores of the two runners differ by at most
+0.011, and the structures follow 3D templates and contacts as closely.
 
 ## 6. Outputs
 
