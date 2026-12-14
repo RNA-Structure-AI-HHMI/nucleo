@@ -1,13 +1,14 @@
 # Inference
 
-Nucleo predicts with two entry points:
+Nucleo predicts with three entry points:
 
 | Entry point | Runs | Use it for |
 |---|---|---|
 | `runner/predict_rna.py` | one checkpoint, one input JSON (one or more targets) | a single checkpoint, tests, ablations |
 | `fleet_predict.py` | every checkpoint of a fleet spec on one target, then a pooled top N | the evaluated protocols: Nucleo post-CASP through its one-member spec, the Nucleo CASP fleet |
+| `runner/predict_bioir.py` | one checkpoint on BioIR, NVIDIA's fused-kernel inference engine | the same predictions 6 to 10 times faster (section 5c) |
 
-When you run one checkpoint, run Nucleo post-CASP. Both entry points write the same per-checkpoint layout (section
+When you run one checkpoint, run Nucleo post-CASP. All three write the same per-checkpoint layout (section
 6). `predict_rna.py` reseeds before each target, so a target in a multi-target JSON gets the structures a one-target
 JSON gives it. The input JSON reference is [input_json.md](input_json.md); the checkpoints are in
 [checkpoints.md](checkpoints.md).
@@ -385,6 +386,62 @@ Before a GPU run, `python scripts/rna_predict_select/preflight_input.py my_targe
 | `--timeout_per_ckpt_seconds` | 21600 | per-member wall-time cap; 0 disables |
 | `--no_pool` | off | skip the pooled top N, for one target's seeds split across several jobs |
 | `--inference_dropout` | False | never set True (Rules) |
+
+## 5c. Predict on BioIR: `predict_bioir.py`
+
+`runner/predict_bioir.py` runs one released checkpoint on NVIDIA BioIR (BioNeMo Inference Runtime; fused kernels and
+CUDA Graphs), 6 to 10x faster than `predict_rna.py` with the same JSON input and per-checkpoint output layout
+(`fleet_predict.py` does not call it). It runs in its own Python 3.12 environment, pinned to the tested BioIR release:
+
+```bash
+python3.12 -m venv bioir && . bioir/bin/activate
+pip install "bionemo-ir[all]==0.2.2"
+```
+
+Unconditioned targets run directly in the `bioir` env; targets with a `conditioning` block first run `--make_conditioning`
+in the `nucleo` env to write `<safe_name>.npz` (`/` replaced by `_`, matching `runner/dumper.py`):
+
+```bash
+# nucleo env (only when the input JSON has a conditioning block)
+python runner/predict_bioir.py --make_conditioning \
+  --input_json_path my_target.json --conditioning_dir cond \
+  --checkpoint release_data/checkpoints/nucleo_post_casp.pt
+
+# bioir env (omit --conditioning_dir if unconditioned)
+python runner/predict_bioir.py \
+  --input_json_path my_target.json --dump_dir output/my_target --conditioning_dir cond \
+  --checkpoint release_data/checkpoints/nucleo_post_casp.pt --seeds 101,102,103
+```
+
+- **Supported:** all released checkpoints (reading `<stem>.nucleo_config.yaml`), 3D templates, contacts/secondary
+  structure, distance maps, CCD ligands, ions, SMILES ligands, `--dump_chemmap`, and `--need_atom_confidence`. Unlike
+  `predict_rna.py`, it applies `data.global_allowed_mol_types` (`Distilled-1` and `PDB-2` drop non-RNA chains, matching
+  `fleet_predict.py`).
+- **Not supported (skipped with a message):** atom templates (`atom_template_cif`), modifications, covalent bonds, and
+  `FILE_` ligands; use `predict_rna.py` for those. No in-runner relaxation (run section 8 on the CIFs).
+- **Conditioning & determinism:** `data.msa.enable`, `data.template.enable_3D` and `data.template.enable_contact` come
+  from the checkpoint config (so `PDB-1` and the specialists ignore 3D template slots unless overridden). Same seed is
+  deterministic on the same GPU, though coordinates differ from `predict_rna.py` (different kernels); the first seed also
+  captures CUDA graphs.
+- **Outputs vs `predict_rna.py`:** writes `<safe_name>_seed_<seed>_sample_<k>.cif` and
+  `..._summary_confidence_sample_<k>.json` (including `ptm_rna`), plus optional `_full_data_sample_<k>.json` and
+  `_chemmap.npz`; rank with `runner/rank_predictions.py` (section 7). Differences: no 5' `OP3`, no `.pdb`, `sample_<k>`
+  is unranked (`predict_rna.py` sorts by `ranking_score`), and BioIR also writes `<safe_name>_seed_<seed>.cif` and
+  `<safe_name>_seed_<seed>_scores.json`.
+
+**BioIR-specific flags** (also accepts `--input_json_path`, `--dump_dir`, `--seeds` [default `101`], `--n_sample` [`5`], `--n_step` [`200`]):
+
+| Flag | Default | What it does |
+|---|---|---|
+| `--checkpoint` | `release_data/checkpoints/nucleo_post_casp.pt` | released checkpoint (uses its sibling `.nucleo_config.yaml`) |
+| `--make_conditioning`, `--conditioning_dir` | off, none | build/read conditioning `.npz` features (run `--make_conditioning` in the `nucleo` env) |
+| `--recycling_steps` | `9` | recycles after the first (`9` = Nucleo's 10 cycles) |
+| `--frame_reuse_period` | `0` | `0` (every step) or `4` (requires `--n_step` in `{100, 150, 200, 400}`; reuses denoiser in the noise-free tail for a small extra speedup at the same accuracy) |
+| `--use_msa`, `--enable_3D`, `--enable_contact` | checkpoint config | override `data.msa.enable`, `data.template.enable_3D`, or contact conditioning (`true`/`false`) |
+| `--dump_chemmap`, `--need_atom_confidence` | off | write `<safe_name>_seed_<seed>_chemmap.npz` (`chemmap_1d`) and `<safe_name>_full_data_sample_<k>.json` (PAE/pLDDT) |
+
+Across `eval_external`, BioIR runs 6–10x faster than `predict_rna.py` at matching accuracy across all supported
+checkpoints and conditioning modes.
 
 ## 6. Outputs
 
