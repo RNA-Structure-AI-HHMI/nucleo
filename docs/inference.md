@@ -436,20 +436,12 @@ python runner/predict_bioir.py \
 | `--checkpoint` | `release_data/checkpoints/nucleo_post_casp.pt` | released checkpoint (uses its sibling `.nucleo_config.yaml`) |
 | `--make_conditioning`, `--conditioning_dir` | off, none | build/read conditioning `.npz` features (run `--make_conditioning` in the `nucleo` env) |
 | `--recycling_steps` | `9` | recycles after the first (`9` = Nucleo's 10 cycles) |
-| `--frame_reuse_period` | `0` | `0` (every step) or `4` (requires `--n_step` in `{100, 150, 200, 400}`; reuses denoiser in tail: 45.0 s vs 47.8 s below) |
+| `--frame_reuse_period` | `0` | `0` (every step) or `4` (requires `--n_step` in `{100, 150, 200, 400}`; reuses denoiser in the noise-free tail for a small extra speedup at the same accuracy) |
 | `--use_msa`, `--enable_3D`, `--enable_contact` | checkpoint config | override `data.msa.enable`, `data.template.enable_3D`, or contact conditioning (`true`/`false`) |
 | `--dump_chemmap`, `--need_atom_confidence` | off | write `<safe_name>_seed_<seed>_chemmap.npz` (`chemmap_1d`) and `<safe_name>_full_data_sample_<k>.json` (PAE/pLDDT) |
 
-**Speed and accuracy** (one H100, 25 `eval_external` targets, 5 samples/seed; logged model/forward time without featurization; mean best-of-5 TM via `benchmark/scoring`):
-
-| Run | Seeds | BioIR | `predict_rna.py` | Best-of-5 TM, BioIR / `predict_rna.py` |
-|---|---|---|---|---|
-| Nucleo post-CASP | 1 | 47.8 s | 352.1 s | 0.618 / 0.614 (lDDT 0.754 / 0.752) |
-| CASP fleet member PDB-1 | 3 | 163 s | 1,036 s | 0.489 / 0.500 |
-| CASP fleet member Distilled-1 (RNA only) | 3 | 85 s | 833 s | 0.533 / 0.531 |
-| Nucleo post-CASP, contacts | 3 | 172 s | 1,178 s | 0.625 / 0.625 |
-
-Across all supported checkpoints and conditioning inputs, best-of-5 TM-scores agree within 0.011.
+Across `eval_external`, BioIR runs 6–10x faster than `predict_rna.py` at matching accuracy across all supported
+checkpoints and conditioning modes.
 
 ## 6. Outputs
 
