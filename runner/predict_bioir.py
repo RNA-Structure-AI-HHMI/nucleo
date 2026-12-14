@@ -5,7 +5,7 @@ Every released checkpoint: Nucleo post-CASP, the CASP fleet members and the spec
 environment (docs/inference.md, section 5c): `pip install bionemo-ir[all]==0.2.2`. The pin matters: Nucleo's weights
 and modules attach to BioIR internals.
 
-  # nucleo env, for targets with a `conditioning` block: its model features, <conditioning_dir>/<name>.npz
+  # nucleo env, for targets with a `conditioning` block: its model features, <conditioning_dir>/<safe_name>.npz
   python runner/predict_bioir.py --make_conditioning --input_json_path in.json --conditioning_dir cond \
       [--checkpoint X.pt]
   # bioir env
@@ -13,14 +13,14 @@ and modules attach to BioIR internals.
       [--seeds 101,102] [--frame_reuse_period 4] [--dump_chemmap] [--need_atom_confidence]
 
 The input JSON is predict_rna.py's (docs/input_json.md). --make_conditioning builds the conditioning features with
-Nucleo's own code (templates, contacts and secondary structure, atom templates, distance maps; docs/conditioning.md),
-and the prediction runs Nucleo's modules for them on BioIR: the RNA template module, the contact map module, the
-atom-template embedding (with --atom_template_inject_mode both, also its diffusion-side term), and optionally the
-chemical mapping head (--dump_chemmap). Not supported, and refused: modifications, covalent bonds, and FILE_ ligands
-(CCD ligands, ions, and SMILES ligands are supported). Each seed writes, in <dump_dir>/<name>/seed_<seed>/predictions/,
-<name>_seed_<seed>_sample_<k>.cif and <name>_seed_<seed>_summary_confidence_sample_<k>.json (including ptm_rna), plus
-optionally <name>_full_data_sample_<k>.json (--need_atom_confidence) and <name>_seed_<seed>_chemmap.npz (--dump_chemmap),
-as predict_rna.py does.
+Nucleo's own code (templates, contacts and secondary structure, distance maps; docs/conditioning.md), and the
+prediction runs Nucleo's modules for them on BioIR: the RNA template module, the contact map module, and optionally
+the chemical mapping head (--dump_chemmap). Not supported, and refused: atom templates (atom_template_cif),
+modifications, covalent bonds, and FILE_ ligands (CCD ligands, ions, and SMILES ligands are supported). Each seed
+writes, in <dump_dir>/<safe_name>/seed_<seed>/predictions/, <safe_name>_seed_<seed>_sample_<k>.cif and
+<safe_name>_seed_<seed>_summary_confidence_sample_<k>.json (including ptm_rna), plus optionally
+<safe_name>_full_data_sample_<k>.json (--need_atom_confidence) and <safe_name>_seed_<seed>_chemmap.npz
+(--dump_chemmap), as predict_rna.py does.
 """
 
 import argparse
@@ -36,16 +36,13 @@ import torch
 import torch.nn.functional as F
 import yaml
 
-try:  # the bioir env; --make_conditioning runs in the nucleo env, without BioIR
+try:  # the bioir env; --make_conditioning and CPU unit tests run without BioIR
     import bionemo_ir
     import bionemo_ir.models.protenix.convert as protenix_convert
     import bionemo_ir.models.protenix.modeling as protenix_modeling
     from bionemo_ir._torch.attention_backend.utils import PrecomputedPairMasks
-    from bionemo_ir._torch.layers.sequence_local_atom import build_local_attn_metadata, to_blocks
     from bionemo_ir._torch.layers.token_padding import pad_trunk_tokens, unpad_trunk_tokens
     from bionemo_ir._torch.layers.transformers.pairformer import PairformerModule
-    from bionemo_ir._torch.modules.protenix.atom_attention import ProtenixAtomAttentionEncoder
-    from bionemo_ir._torch.modules.protenix.embedders import ProtenixInputFeatureEmbedder
     from bionemo_ir._torch.modules.protenix.summary import (
         ProtenixConfidenceSummary,
         _bin_centers_on,
@@ -60,7 +57,7 @@ try:  # the bioir env; --make_conditioning runs in the nucleo env, without BioIR
     from bionemo_ir.pipeline.processor.engine_proc import EngineProcessorConfig, build_processor
     from bionemo_ir.pipeline.stages.configs import WriterStageConfig
     from bionemo_ir.pipeline.stages.writer_stage import WriterUDF
-    from bionemo_ir.pipeline.utils.atom import decode_atom_name_chars, to_numpy
+    from bionemo_ir.pipeline.utils.atom import to_numpy
 
     convert_template_embedder = protenix_convert.convert_template_embedder_torch
 except ImportError:
@@ -90,8 +87,35 @@ TOKEN_FEATURES = (
     "contact_map",
     "contact_map_mask",
 )
+VALID_FRAME_REUSE_PERIODS = (0, 4)
+VALID_FRAME_REUSE_STEPS = (100, 150, 200, 400)
 CONDITIONING = {}  # the conditioning features of the request in flight (--make_conditioning's npz)
 REQUEST_STATE = {}  # per-request transient tensors (e.g. token_is_rna mask for ptm_rna)
+
+
+def safe_path_name(name: str) -> str:
+    """Sanitise target names for filesystem paths, matching runner/dumper.py `_safe_path_name`."""
+    return name.replace("/", "_")
+
+
+def parse_bool_flag(value: str) -> bool:
+    v = str(value).strip().lower()
+    if v in ("1", "true", "t", "yes", "y", "on"):
+        return True
+    if v in ("0", "false", "f", "no", "n", "off"):
+        return False
+    raise argparse.ArgumentTypeError(f"expected a boolean (true/false), got {value!r}")
+
+
+def validate_frame_reuse(frame_reuse_period: int, n_step: int) -> None:
+    if frame_reuse_period not in VALID_FRAME_REUSE_PERIODS:
+        raise ValueError(
+            f"--frame_reuse_period must be in {VALID_FRAME_REUSE_PERIODS}, got {frame_reuse_period}"
+        )
+    if frame_reuse_period == 4 and n_step not in VALID_FRAME_REUSE_STEPS:
+        raise ValueError(
+            f"--frame_reuse_period 4 requires --n_step in {VALID_FRAME_REUSE_STEPS}, got {n_step}"
+        )
 
 
 def set_v1_widths(config, seen=None):
@@ -140,20 +164,26 @@ class Zeros(dict):
 class NucleoTemplateEmbedder(torch.nn.Module):
     """Nucleo's RNA template module (nucleo/model/modules/rna_template.py) at prediction, on BioIR's pair-only
     Pairformer: u_ij = s1(s_inputs)_j + s2(s_inputs)_i, plus the contact map when this checkpoint reads contacts here.
-    Each 3D slot (coordinates, or a distance map) adds its C1' distance in 39 bins of 1.25 A from 3.25 A and the raw
-    distance to u_ij + z, through the stack and a LayerNorm; the mean over slots. With contacts but no slot, the stack
-    runs once on u_ij + z. Then the final projection. With no input it returns z (the caller's z += doubles it, as the
-    CASP fleet trained) or zeros (empty_returns_zero, Nucleo post-CASP)."""
+    When `use_3d` is true, each 3D slot (coordinates, or a distance map) adds its C1' distance in 39 bins of 1.25 A
+    from 3.25 A and the raw distance to u_ij + z, through the stack and a LayerNorm; the mean over slots. When
+    `use_3d` is false, 3D slots in the input are ignored (as Nucleo's `data.template.enable_3D` does). With contacts
+    but no slot, the stack runs once on u_ij + z. Then the final projection. With no input it returns z (the caller's
+    z += doubles it, as the CASP fleet trained) or zeros (empty_returns_zero, Nucleo post-CASP)."""
 
-    def __init__(self, state, config, use_contact, empty_returns_zero):
+    def __init__(self, state, config, use_3d, use_contact, empty_returns_zero, stack=None, dtype=torch.float32):
         super().__init__()
-        host = ProtenixTemplateEmbedder(config)
-        stack = convert_template_embedder(config, Zeros(state), prefix="template_embedder")
-        host.pairformer_stack.load_state_dict(
-            {k[len("pairformer_stack.") :]: v for k, v in stack.items() if k.startswith("pairformer_stack.")}
-        )
-        self.stack, self.dtype, self.n_blocks = host.pairformer_stack, host.pairformer_dtype, config.n_blocks
-        self.use_contact, self.empty_returns_zero = use_contact, empty_returns_zero
+        if stack is None:
+            host = ProtenixTemplateEmbedder(config)
+            converted = convert_template_embedder(config, Zeros(state), prefix="template_embedder")
+            host.pairformer_stack.load_state_dict(
+                {k[len("pairformer_stack.") :]: v for k, v in converted.items() if k.startswith("pairformer_stack.")}
+            )
+            self.stack, self.dtype, self.n_blocks = host.pairformer_stack, host.pairformer_dtype, config.n_blocks
+        else:
+            self.stack, self.dtype, self.n_blocks = stack, dtype, 1
+        self.use_3d = bool(use_3d)
+        self.use_contact = bool(use_contact)
+        self.empty_returns_zero = bool(empty_returns_zero)
         self.w = NucleoWeights(
             state,
             "template_embedder",
@@ -176,6 +206,8 @@ class NucleoTemplateEmbedder(torch.nn.Module):
 
     def slots(self, f, n):
         """Per 3D slot: its distance bins [1, n, n, 39], raw distance and pair mask [1, n, n, 1]."""
+        if not self.use_3d:
+            return
         if "template_nucleo_rna_pred_distogram" in f:
             for dgram, mask, dist in zip(
                 f["template_nucleo_rna_pred_distogram"][0].float(),
@@ -378,6 +410,15 @@ def _calculate_normalization_rna(n: int) -> float:
     return 0.6 * (n - 0.5) ** 0.5 - 2.5
 
 
+def _pae_bin_centers(device: torch.device, min_bin: float, max_bin: float, no_bins: int) -> torch.Tensor:
+    if bionemo_ir is not None:
+        return _bin_centers_on(device, torch.get_default_dtype(), min_bin, max_bin, no_bins)
+    bin_width = (max_bin - min_bin) / no_bins
+    return (torch.linspace(min_bin, max_bin - bin_width, no_bins, device=device) + 0.5 * bin_width).to(
+        torch.get_default_dtype()
+    )
+
+
 def _calculate_ptm_rna(
     pae_prob: torch.Tensor, has_frame: torch.Tensor, rna_mask: torch.Tensor, pae_bins: tuple
 ) -> torch.Tensor:
@@ -389,7 +430,7 @@ def _calculate_ptm_rna(
     if rna_frames.numel() == 0:
         return torch.zeros(pae_prob.shape[:-3], device=pae_prob.device)
     d0 = _calculate_normalization_rna(n_rna)
-    bin_center = _bin_centers_on(pae_prob.device, torch.get_default_dtype(), *pae_bins)
+    bin_center = _pae_bin_centers(pae_prob.device, *pae_bins)
     per_bin_weight = 1.0 / (1.0 + (bin_center / d0) ** 2)
     pae_rna = pae_prob.index_select(-3, rna_idx).index_select(-2, rna_idx)
     tok_ptm = (pae_rna * per_bin_weight).sum(dim=-1)
@@ -429,64 +470,46 @@ def recycle_step(
     )
     s = self.linear_no_bias_s(self.layernorm_s(s))
     s.add_(s_init)
-    if getattr(self, "contact_map_module", None) is not None and "template_nucleo_contact_map" in input_feature_dict:
+    if (
+        getattr(self, "contact_map_module", None) is not None
+        and getattr(self, "use_contact_module", True)
+        and "template_nucleo_contact_map" in input_feature_dict
+    ):
         dz, ds = self.contact_map_module(input_feature_dict, s_inputs, s, z, token_mask, pair_mask)
         z, s = z + dz, s + ds
     s_pf, z_pf = self.pairformer_stack(s.to(self.pairformer_dtype), z.to(self.pairformer_dtype), token_mask, pair_mask)
     return s_pf.to(self.dtype), z_pf.to(self.pair_state_dtype)
 
 
-def bioir_atom_templates(f, slots):
-    """Nucleo's atom templates on BioIR's atoms, matched by token and atom name: coordinates [T, N_atom, 3] and mask
-    [T, N_atom] over all of BioIR's atoms (its padding atoms masked)."""
-    real = (f.get("atom_mask", f["ref_mask"])[0] > 0).cpu()
-    token = f["atom_to_token_idx"][0].long().cpu()
-    names = decode_atom_name_chars(f["ref_atom_name_chars"][0].cpu(), real)
-    nucleo_atom = {(int(t), str(a)): i for i, (t, a) in enumerate(zip(slots["atom_token"], slots["atom_name"]))}
-    index = np.array(
-        [nucleo_atom.get((t, str(a)), -1) if r else -1 for t, a, r in zip(token.tolist(), names, real.tolist())]
+def resolve_conditioning_switches(flags, *, enable_3d=None, enable_contact=None, use_msa=None):
+    """Resolve effective MSA, 3D template, and contact switches from checkpoint config + CLI overrides."""
+    eff_use_msa = bool(flags.get("data.msa.enable", True)) if use_msa is None else bool(use_msa)
+    eff_3d = bool(flags.get("data.template.enable_3D", True)) if enable_3d is None else bool(enable_3d)
+    contact_module = bool(flags.get("model.contact_map_module.enable", False))
+    eff_contact = (
+        bool(flags.get("data.template.enable_contact", False)) if enable_contact is None else bool(enable_contact)
     )
-    templated = set(np.flatnonzero(slots["atom_template_mask"].sum(0) > 0))
-    if templated - set(index):
-        print(f"atom templates: {len(templated - set(index))} templated atoms have no BioIR atom", file=sys.stderr)
-    mask = slots["atom_template_mask"][:, index] * (index >= 0)
-    coords = slots["atom_template_coords"][:, index] * mask[..., None]
-    device = f["ref_pos"].device
-    return torch.as_tensor(coords, device=device).float(), torch.as_tensor(mask, device=device).float()
-
-
-def atom_template_term(state, f, coords, mask, n_token):
-    """Nucleo's atom-template embedding (Supplementary Algorithm 7; nucleo/model/modules/embedders.py)."""
-    w = lambda name: state[f"input_embedder.{name}.weight"].float().to(coords.device)
-    real = f.get("atom_mask", f["ref_mask"])[0] > 0
-    token = f["atom_to_token_idx"][0].long()[real]
-    x, m = coords[:, real].movedim(0, 1).flatten(1), mask[:, real].T
-    mlp = linear(F.relu(linear(x, w("atom_template_mlp.0"))), w("atom_template_mlp.2"))
-    e = F.relu(mlp * (m.sum(-1, keepdim=True) > 0) + linear(m, w("atom_template_mask_embed")))
-    # The sum over each token's atoms on the CPU: CUDA's index_add_ adds in no fixed order, and the diffusion turns its
-    # last-bit differences into different structures, so a seed would not reproduce its prediction.
-    token = token.cpu()
-    per_token = torch.zeros(n_token, e.shape[-1]).index_add_(0, token, e.cpu()).to(coords.device)
-    per_token = per_token / torch.bincount(token, minlength=n_token).clamp(min=1)[:, None].to(coords.device)
-    return linear(per_token, w("atom_template_out_proj"))
-
-
-def atom_template_pair_term(state, coords, mask, blocks, queries, keys):
-    """Nucleo's diffusion-side atom-template term (inject mode both; nucleo/model/modules/transformer.py)."""
-    w = lambda name: state[f"diffusion_module.atom_attention_encoder.{name}.weight"].float().to(coords.device)
-    q = to_blocks(torch.cat([coords, mask[..., None]], -1), blocks, queries)
-    k = build_local_attn_metadata(queries, keys, bias_cache={}).query_to_keys(q)
-    pair = q[..., :, None, 3] * k[..., None, :, 3]
-    invd = pair / (1 + ((q[..., :, None, :3] - k[..., None, :, :3]) ** 2).sum(-1))
-    e = linear(invd.movedim(0, -1), w("atom_template_invd_proj")) + linear(
-        pair.movedim(0, -1), w("atom_template_pair_mask_proj")
+    use_template_contact = eff_contact and not contact_module
+    templates_on = (
+        eff_3d
+        or use_template_contact
+        or bool(flags.get("data.template.enable_2D", False))
+        or bool(flags.get("data.template.enable_1D", False))
     )
-    return linear(F.relu(e), w("atom_template_pair_out_proj"))[None]
+    return {
+        "use_msa": eff_use_msa,
+        "use_3d": eff_3d,
+        "contact_module": contact_module,
+        "use_contact": eff_contact,
+        "use_template_contact": use_template_contact,
+        "templates_on": templates_on,
+        "empty_returns_zero": bool(flags.get("model.template_embedder.empty_returns_zero", True)),
+    }
 
 
-def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
+def load_nucleo(checkpoint, flags, *, enable_3d=None, enable_contact=None, dump_chemmap=False):
     """Make BioIR build Nucleo: its weights in place of the hub's, its template module, contact map module,
-    atom-template embedding, RNA pTM summary, and optional chemical mapping head."""
+    RNA pTM summary, and optional chemical mapping head."""
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     state = {re.sub(r"^module\.", "", k): v for k, v in state.get("model", state).items()}
     protenix_modeling.load_weights_from_hubs = lambda name, **kw: state
@@ -494,18 +517,20 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
     protenix_convert.convert_template_embedder_torch = lambda config, weights, prefix="": ProtenixTemplateEmbedder(
         config
     ).state_dict()
-    contact_module = flags.get("model.contact_map_module.enable", False)
-    templates_on = any(flags.get(f"data.template.enable_{m}", m == "3D") for m in ("3D", "2D", "1D", "contact"))
-    use_contact = flags.get("data.template.enable_contact", False) and not contact_module  # (else the module's)
-    empty_returns_zero = flags.get("model.template_embedder.empty_returns_zero", True)
+    sw = resolve_conditioning_switches(flags, enable_3d=enable_3d, enable_contact=enable_contact)
+    use_3d = sw["use_3d"]
+    contact_module = sw["contact_module"]
+    use_contact = sw["use_contact"]
+    use_template_contact = sw["use_template_contact"]
+    templates_on = sw["templates_on"]
+    empty_returns_zero = sw["empty_returns_zero"]
+
     has_chemmap_weights = dump_chemmap and ("chemical_mapping_head.profile_1D_ln.weight" in state)
     if dump_chemmap and not has_chemmap_weights:
         print("Warning: --dump_chemmap requested, but checkpoint has no chemical_mapping_head weights.", file=sys.stderr)
 
     init = Protenix.__init__
     trunk_forward = ProtenixTrunk.forward
-    embed = ProtenixInputFeatureEmbedder.forward
-    prepare = ProtenixAtomAttentionEncoder.prepare_cache
     orig_streaming_conf = Protenix._streaming_confidence
     orig_summary_one = ProtenixConfidenceSummary.summary_one_sample
 
@@ -516,7 +541,7 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
             update={"c": 128, "pairwise_num_heads": 4, "num_intermediate_factor": 4}
         )
         self.trunk.template_embedder = NucleoTemplateEmbedder(
-            state, template_config, use_contact, empty_returns_zero
+            state, template_config, use_3d, use_template_contact, empty_returns_zero
         ).to(device)
         self.trunk.use_template = templates_on
         self.trunk.contact_map_module = (
@@ -526,6 +551,7 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
             if contact_module
             else None
         )
+        self.trunk.use_contact_module = use_contact
         if has_chemmap_weights:
             n_cm_blocks = sum(
                 1
@@ -552,7 +578,11 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
             for k in TOKEN_FEATURES
             if k in CONDITIONING
         }
-        has_input = int(CONDITIONING.get("n_templates", 0)) > 0 or "template_nucleo_contact_map" in token
+        has_3d = use_3d and (
+            int(CONDITIONING.get("n_templates", 0)) > 0 or "template_nucleo_rna_pred_distogram" in token
+        )
+        has_tpl_contact = use_template_contact and "template_nucleo_contact_map" in token
+        has_input = has_3d or has_tpl_contact
         features = {k: v for k, v in features.items() if k != "template_aatype"}  # (BioIR's own template switch)
         if templates_on and (has_input or (not empty_returns_zero and n <= 4096)):  # as Nucleo's _run_tpl
             te = self.template_embedder.w
@@ -561,24 +591,6 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
             )
             token["template_aatype"] = torch.zeros((1, 1, n), dtype=torch.long, device=si.device)
         return trunk_forward(self, {**features, **token}, s_inputs, *a, **kw)
-
-    def embed_nucleo(self, f, *a, **kw):
-        s_inputs = embed(self, f, *a, **kw)
-        if "atom_template_coords" in CONDITIONING:
-            CONDITIONING["bioir_atom_templates"] = bioir_atom_templates(f, CONDITIONING)
-            term = atom_template_term(state, f, *CONDITIONING["bioir_atom_templates"], s_inputs.shape[-2])
-            s_inputs = torch.cat(
-                [s_inputs[..., : term.shape[-1]] + term.to(s_inputs.dtype), s_inputs[..., term.shape[-1] :]], -1
-            )
-        return s_inputs
-
-    def prepare_nucleo(self, ref_pos, *a, **kw):
-        p_lm, c_l = prepare(self, ref_pos, *a, **kw)
-        if self.has_coords and inject_mode == "both" and "bioir_atom_templates" in CONDITIONING:
-            coords, mask = CONDITIONING["bioir_atom_templates"]
-            assert coords.shape[1] == ref_pos.shape[-2], "atom templates and the request differ in atoms"
-            p_lm = p_lm + atom_template_pair_term(state, coords, mask, *p_lm.shape[1:4]).to(p_lm.dtype)
-        return p_lm, c_l
 
     def streaming_conf_nucleo(self, batch, out, held, coordinate, num_cycles, compact_output, return_full_data):
         device = coordinate.device
@@ -650,9 +662,8 @@ def load_nucleo(checkpoint, flags, inject_mode, dump_chemmap=False):
             summary["ptm_rna"] = _calculate_ptm_rna(pae_prob, has_frame, rna_mask[: asym_id.shape[-1]], pae_bins)
         return summary, full
 
-    Protenix.__init__, ProtenixInputFeatureEmbedder.forward = init_nucleo, embed_nucleo
+    Protenix.__init__ = init_nucleo
     ProtenixTrunk.forward, ProtenixTrunk._recycle_step = trunk_forward_nucleo, recycle_step
-    ProtenixAtomAttentionEncoder.prepare_cache = prepare_nucleo
     Protenix._streaming_confidence = streaming_conf_nucleo
     ProtenixConfidenceSummary.summary_one_sample = summary_one_nucleo
 
@@ -706,7 +717,7 @@ def write_every_sample(need_atom_confidence=False, dump_chemmap=False):
     async def write_each(self, row):
         result = await write(self, row)
         stem = row[self.RECORD_ID_IN_BATCH_COLUMN]
-        # stem is "<name>/seed_<seed>/predictions/<name>_seed_<seed>"
+        # stem is "<safe_name>/seed_<seed>/predictions/<safe_name>_seed_<seed>"
         name_prefix = re.sub(r"_seed_\d+$", "", stem)
         for k, (record, scores, full_clean) in enumerate(samples):
             writer = self._create_writer("cif")
@@ -736,18 +747,29 @@ def allowed_sequences(target, flags):
     return [item for item in target["sequences"] if MOL_TYPES[next(iter(item))] in allowed]
 
 
-def to_request(target, base, input_id, flags):
-    """A Nucleo input target as a BioIR request, under the checkpoint's data settings: the allowed molecule types,
-    identical chains split into entities or not, a lone protein's paired MSA merged or dropped. MSA files are
-    inlined (a path is relative to the input JSON's folder)."""
+def validate_target_supported(target):
+    """Raise ValueError for target features that BioIR does not support."""
     if target.get("covalent_bonds"):
         raise ValueError("covalent_bonds are not supported on BioIR; use predict_rna.py")
+    cond = target.get("conditioning") or {}
+    if cond.get("atom_template_cif"):
+        raise ValueError("atom_template_cif (atom templates) is not supported on BioIR; use predict_rna.py")
+
+
+def to_request(target, base, input_id, flags, *, use_msa=None):
+    """A Nucleo input target as a BioIR request, under the checkpoint's data settings: the allowed molecule types,
+    identical chains split into entities or not, MSA enablement, and a lone protein's paired MSA merged or dropped.
+    MSA files are inlined (a path is relative to the input JSON's folder)."""
+    validate_target_supported(target)
     entities = [next(iter(item.items())) for item in allowed_sequences(target, flags)]
     proteins = {e["sequence"] for kind, e in entities if kind == "proteinChain"}
-    keep_paired = len(proteins) > 1 or flags.get("data.merge_single_protein_paired_msa", True)
+    eff_use_msa = bool(flags.get("data.msa.enable", True)) if use_msa is None else bool(use_msa)
+    keep_paired = eff_use_msa and (len(proteins) > 1 or flags.get("data.merge_single_protein_paired_msa", True))
     split = flags.get("data.split_identical_entities", True)
 
     def msa(entity, key):
+        if not eff_use_msa:
+            return None
         text = entity.get(key) or (Path(base, entity[key + "Path"]).read_text() if entity.get(key + "Path") else None)
         return [MSARecord(content=text)] if text else None
 
@@ -778,9 +800,8 @@ def to_request(target, base, input_id, flags):
 
 
 def make_conditioning(a, flags):
-    """Each target's conditioning features, <conditioning_dir>/<name>.npz: what Nucleo's builder returns
-    (nucleo/data/conditioning/build.py), the token count, and each atom's token and name for the atom templates; on
-    the tokens of predict_bioir.py's request (the checkpoint's allowed molecule types, one chain per copy)."""
+    """Each target's conditioning features, <conditioning_dir>/<safe_name>.npz: what Nucleo's builder returns
+    (nucleo/data/conditioning/build.py) and the token count, on the tokens of predict_bioir.py's request."""
     from nucleo.data.conditioning.build import build_conditioning
     from nucleo.data.conditioning.spec import ConditioningSpec
     from nucleo.data.conditioning.tokens import QueryTokens
@@ -789,28 +810,29 @@ def make_conditioning(a, flags):
 
     Path(a.conditioning_dir).mkdir(parents=True, exist_ok=True)
     for target in json.loads(Path(a.input_json_path).read_text()):
+        name = target["name"]
+        try:
+            validate_target_supported(target)
+        except ValueError as e:
+            print(f"{name}: skipped, {e}", file=sys.stderr)
+            continue
         sample = expand_polymer_counts({**target, "sequences": allowed_sequences(target, flags)})
         features, atom_array, _ = SampleDictToFeatures(sample).get_feature_dict()
         built = build_conditioning(
             ConditioningSpec.from_json(target.get("conditioning") or {}),
             QueryTokens.from_features(features, atom_array),
             atom_array,
-            max_atom_templates=int(flags.get("max_atom_templates", 3)),
+            max_atom_templates=0,
             unmapped="warn",
         )
         k = int(built.get("n_templates", 0))  # (the filled template slots come first)
         built = {
-            name: np.asarray(v)[:k] if name.startswith("template_coords") else np.asarray(v)
-            for name, v in built.items()
+            name_k: np.asarray(v)[:k] if name_k.startswith("template_coords") else np.asarray(v)
+            for name_k, v in built.items()
         }
-        np.savez(
-            Path(a.conditioning_dir, f"{target['name']}.npz"),
-            **built,
-            n_tokens=len(features["token_index"]),
-            atom_token=np.asarray(features["atom_to_token_idx"]),
-            atom_name=np.asarray(atom_array.atom_name, str),
-        )
-        print(target["name"], sorted(built))
+        safe = safe_path_name(name)
+        np.savez(Path(a.conditioning_dir, f"{safe}.npz"), **built, n_tokens=len(features["token_index"]))
+        print(name, sorted(built))
 
 
 def main():
@@ -822,7 +844,9 @@ def main():
         default=str(REPO / "release_data/checkpoints/nucleo_post_casp.pt"),
         help="a released Nucleo checkpoint; its config copy <stem>.nucleo_config.yaml is read beside it",
     )
-    p.add_argument("--conditioning_dir", help="--make_conditioning's <name>.npz per target with a `conditioning` block")
+    p.add_argument(
+        "--conditioning_dir", help="--make_conditioning's <safe_name>.npz per target with a `conditioning` block"
+    )
     p.add_argument(
         "--make_conditioning", action="store_true", help="nucleo env: write the conditioning features, then stop"
     )
@@ -834,34 +858,48 @@ def main():
         "--frame_reuse_period",
         type=int,
         default=0,
-        help="BioIR step reuse: in the diffusion tail, run the denoiser every Nth step only (0: every step)",
+        help="BioIR step reuse: 0 (every step) or 4 (requires --n_step in {100, 150, 200, 400})",
     )
     p.add_argument(
-        "--atom_template_inject_mode",
-        choices=("input", "both"),
-        help="atom templates in the input embedding only, or also in the diffusion atom encoder (both, as "
-        "the atom template and contacts specialist trained; docs/conditioning.md). Default: the "
-        "checkpoint's config",
+        "--use_msa",
+        type=parse_bool_flag,
+        default=None,
+        help="override checkpoint config's data.msa.enable (true/false)",
+    )
+    p.add_argument(
+        "--enable_3D",
+        type=parse_bool_flag,
+        default=None,
+        help="override checkpoint config's data.template.enable_3D (true/false)",
+    )
+    p.add_argument(
+        "--enable_contact",
+        type=parse_bool_flag,
+        default=None,
+        help="override checkpoint config's data.template.enable_contact / contact_map_module (true/false)",
     )
     p.add_argument(
         "--dump_chemmap",
         action="store_true",
-        help="run Nucleo's chemical mapping head and write <name>_seed_<seed>_chemmap.npz",
+        help="run Nucleo's chemical mapping head and write <safe_name>_seed_<seed>_chemmap.npz",
     )
     p.add_argument(
         "--need_atom_confidence",
         action="store_true",
-        help="write <name>_full_data_sample_<k>.json (token_pair_pae, token_asym_id, atom_plddt)",
+        help="write <safe_name>_full_data_sample_<k>.json (token_pair_pae, token_asym_id, atom_plddt)",
     )
     a = p.parse_args()
     flags = yaml.safe_load(Path(a.checkpoint).with_suffix(".nucleo_config.yaml").read_text())["flags"]
-    inject_mode = a.atom_template_inject_mode or flags.get("data.template.atom_template_inject_mode", "input")
     if a.make_conditioning:
         if not a.conditioning_dir:
             p.error("--make_conditioning needs --conditioning_dir")
         return make_conditioning(a, flags)
     if not a.dump_dir:
         p.error("--dump_dir is required")
+    try:
+        validate_frame_reuse(a.frame_reuse_period, a.n_step)
+    except ValueError as e:
+        p.error(str(e))
     if getattr(bionemo_ir, "__version__", None) != BIOIR_VERSION:
         sys.exit(f"this runner needs bionemo-ir {BIOIR_VERSION} (pip install 'bionemo-ir[all]=={BIOIR_VERSION}')")
     # The chemical component conformers Nucleo itself reads, not those of BioIR's Protenix v2
@@ -869,7 +907,12 @@ def main():
         "BIOIR_PROTENIX_CCD_MOLS_PATH", str(REPO / "release_data/ccd_cache/components.v20240608.cif.rdkit_mol.pkl")
     )
 
-    load_nucleo(a.checkpoint, flags, inject_mode, dump_chemmap=a.dump_chemmap)
+    sw = resolve_conditioning_switches(
+        flags, enable_3d=a.enable_3D, enable_contact=a.enable_contact, use_msa=a.use_msa
+    )
+    load_nucleo(
+        a.checkpoint, flags, enable_3d=a.enable_3D, enable_contact=a.enable_contact, dump_chemmap=a.dump_chemmap
+    )
     write_every_sample(need_atom_confidence=a.need_atom_confidence, dump_chemmap=a.dump_chemmap)
     config = Protenix.get_pretrained_config("protenix-v2")
     set_v1_widths(config)
@@ -893,18 +936,21 @@ def main():
     base, seeds = Path(a.input_json_path).resolve().parent, [int(s) for s in a.seeds.split(",")]
     for target in json.loads(Path(a.input_json_path).read_text()):
         name = target["name"]
+        safe = safe_path_name(name)
         try:
-            requests = {seed: to_request(target, base, f"{name}_seed_{seed}", flags) for seed in seeds}
+            requests = {
+                seed: to_request(target, base, f"{safe}_seed_{seed}", flags, use_msa=sw["use_msa"]) for seed in seeds
+            }
             CONDITIONING.clear()
             if target.get("conditioning"):
                 if not a.conditioning_dir:
                     raise ValueError("it has a `conditioning` block: run --make_conditioning, pass --conditioning_dir")
-                CONDITIONING.update(np.load(Path(a.conditioning_dir, f"{name}.npz")))
+                CONDITIONING.update(np.load(Path(a.conditioning_dir, f"{safe}.npz")))
         except (ValueError, OSError) as e:
             print(f"{name}: skipped, {e}", file=sys.stderr)
             continue
         for seed, request in requests.items():
-            stem = f"{name}/seed_{seed}/predictions/{name}_seed_{seed}"
+            stem = f"{safe}/seed_{seed}/predictions/{safe}_seed_{seed}"
             [row] = processor([{"record": request, "__record_id": stem, "random_seed": seed}])
             error = (row.get("__inference_error__") or {}).get("error_msg")
             if error:
