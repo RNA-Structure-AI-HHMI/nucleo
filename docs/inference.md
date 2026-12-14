@@ -433,14 +433,17 @@ each with its config copy (`<stem>.nucleo_config.yaml`), as `predict_rna.py` doe
 templates (CSV, CIF, block-diagonal), contacts and secondary structure, atom templates, distance maps. Nucleo's
 modules for them (the RNA template module, the contact map module, the atom-template embedding) run on BioIR.
 
-**What it does not run.** Modifications, covalent bonds, and SMILES or file ligands: the runner skips such a target
-with a message. Run `predict_rna.py` for it. There is no chemical mapping head output and no relaxation (run section 8
-on the CIFs).
+**What it does not run.** Modifications, covalent bonds, and `FILE_` ligands: the runner skips such a target
+with a message. Run `predict_rna.py` for it (CCD ligands, ions, and SMILES ligands are supported). There is no
+in-runner relaxation (run section 8 on the CIFs).
 
-**Outputs.** Every sample as `<name>_seed_<seed>_sample_<k>.cif`, with its scalar confidence scores (`plddt`, `ptm`,
-`iptm`, `gpde`, `ranking_score`) in `<name>_seed_<seed>_summary_confidence_sample_<k>.json`, as `predict_rna.py`
-writes them. Rank them with `python runner/rank_predictions.py --dump_dir <dump_dir> --top_n 5 --rank_by plddt`
-(section 7). BioIR also writes its own copy of its top-ranked sample, `<name>_seed_<seed>.cif`.
+**Outputs.** Every sample as `<name>_seed_<seed>_sample_<k>.cif`, with its scalar confidence scores (`plddt`,
+`ptm_rna`, `ptm`, `iptm`, `gpde`, `ranking_score`) in `<name>_seed_<seed>_summary_confidence_sample_<k>.json`, as
+`predict_rna.py` writes them. Pass `--need_atom_confidence` to also write `<name>_full_data_sample_<k>.json`
+(`token_pair_pae`, `token_asym_id`, `atom_plddt`), and `--dump_chemmap` to run Nucleo's chemical mapping head and
+write `<name>_seed_<seed>_chemmap.npz` (`chemmap_1d`). Rank them with
+`python runner/rank_predictions.py --dump_dir <dump_dir> --top_n 5 --rank_by plddt` (section 7). BioIR also writes
+its own copy of its top-ranked sample, `<name>_seed_<seed>.cif`.
 
 **Templates.** As in `predict_rna.py` without `--data.template.enable_3D`, the checkpoint config decides: 3D templates
 are on unless the config pins them off (PDB-1). To run without templates, leave them out of the JSON.
@@ -466,6 +469,8 @@ included. They are not `predict_rna.py`'s coordinates at that seed: the kernels 
 | `--recycling_steps` | 9 | BioIR counts the recycles after the first: 9 is Nucleo's 10 cycles |
 | `--atom_template_inject_mode` | the config's (`input`) | `both` also feeds atom templates to the diffusion atom encoder; pass it with the atom template and contacts specialist |
 | `--frame_reuse_period` | 0 | N > 0 runs the denoiser every Nth step in the last, noise-free part of the diffusion: a little faster (4: 45.0 s instead of 47.8 s below), same accuracy, coordinates differ slightly |
+| `--dump_chemmap` | off | run Nucleo's chemical mapping head on BioIR's Pairformer and write `<name>_seed_<seed>_chemmap.npz` |
+| `--need_atom_confidence` | off | write `<name>_full_data_sample_<k>.json` (`token_pair_pae`, `token_asym_id`, `atom_plddt`) |
 
 The first seed of a run also captures BioIR's CUDA graphs, so it takes longer than the next ones.
 
