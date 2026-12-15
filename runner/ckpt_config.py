@@ -136,6 +136,23 @@ def apply_checkpoint_config(configs, pt, explicit=None, override=False, keys=Non
     return doc
 
 
+def match_module_prefix(state_dict, ddp, source="checkpoint"):
+    """The weights with the names the model expects: multi-GPU training wraps the model, so its weight names start
+    with `module.`; a release weights file and a single-GPU checkpoint have none. Adds or strips the prefix as the
+    run needs; a file with no weights, or with the prefix on only some names, is refused."""
+    keys = list(state_dict)
+    if not keys:
+        raise RuntimeError(f"{source}: no weights in the file")
+    n_prefixed = sum(k.startswith("module.") for k in keys)
+    if n_prefixed not in (0, len(keys)):
+        raise RuntimeError(f"{source}: {n_prefixed} of {len(keys)} weight names start with 'module.'; expected all or none")
+    if n_prefixed and not ddp:
+        return {k[len("module.") :]: v for k, v in state_dict.items()}
+    if not n_prefixed and ddp:
+        return {"module." + k: v for k, v in state_dict.items()}
+    return state_dict
+
+
 def guard_load(model_keys, missing, unexpected, override=False, log=print, fresh_ok=False):
     """Refuse a load that drops a conditioning module (see the module docstring); --override_ckpt_config true warns.
     model_keys: the model's state_dict keys; missing / unexpected: load_state_dict's report. fresh_ok (training): a
