@@ -75,7 +75,7 @@ from nucleo.utils.torch_utils import autocasting_disable_decorator, to_device
 from nucleo.utils.training import get_optimizer, is_loss_nan_check, remap_optimizer_state_by_name
 from runner.ccd_check import require_ccd_files
 from runner.option_check import require_supported_options
-from runner.ckpt_config import RUN_ARGS, apply_checkpoint_config, guard_load, pop_runner_args
+from runner.ckpt_config import RUN_ARGS, apply_checkpoint_config, guard_load, match_module_prefix, pop_runner_args
 from runner.ema import EMAWrapper
 from runner.dumper import DataDumper
 import warnings
@@ -345,11 +345,9 @@ class AF3Trainer(object):
                 raise Exception(f"Given checkpoint path not exist [{checkpoint_path}]")
             self.print(f"Loading from {checkpoint_path}, strict: {self.configs.load_strict}")
             checkpoint = torch.load(checkpoint_path, self.device)
-            sample_key = [k for k in checkpoint["model"].keys()][0]
-            self.print(f"Sampled key: {sample_key}")
-            if sample_key.startswith("module.") and not self.use_ddp:
-                # DDP checkpoint has module. prefix
-                checkpoint["model"] = {k[len("module.") :]: v for k, v in checkpoint["model"].items()}
+            # a multi-GPU checkpoint has the module. prefix; a release weights file and a single-GPU checkpoint do not
+            checkpoint["model"] = match_module_prefix(checkpoint["model"], self.use_ddp, checkpoint_path)
+            self.print(f"Sampled key: {next(iter(checkpoint['model']))}")
 
             # Drop keys matching skip_load_keywords (used to force a fresh
             # confidence head, etc). Combined with load_strict=False, those
