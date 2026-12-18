@@ -506,6 +506,7 @@ Both check that the head's weights load, not that they were trained. Which check
   that needs your own script.
 - **The sample number `R` is not a quality order.** Samples are numbered by `ranking_score`. Use the
   `top_N_by_plddt/` directory.
+- **Consensus ranking (`facility_location` / `facility_location_ptm`).** On multi-seed pools where `plddt` packs all five slots with near-identical conformations, `runner/rank_predictions.py --rank_by facility_location` (uniform, zero parameters) or `--rank_by facility_location_ptm` (weighted by `ptm_rna`, falling back to `ptm`) greedily maximizes expected maximum pairwise Kabsch C1' RNA TM-score so rank 1 is the pool medoid and later ranks cover distinct structural modes (works with both single-checkpoint and fleet modes; requires no retraining).
 - **Re-rank without predicting again.** A new `top_n` / `rank_by` writes a new directory beside the old ones; the
   same pair overwrites that directory's links and manifest:
   ```bash

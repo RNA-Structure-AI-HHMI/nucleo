@@ -30,6 +30,8 @@ Ranker keys:
     plddt, ptm, ranking_score    (higher = better)
     gpde                         (lower = better)
     random                       (reproducible via --random_seed)
+    facility_location            (greedy submodular expected-max pairwise C1' TM-score; zero parameters)
+    facility_location_ptm        (same, weighted by ptm_rna if present else ptm)
 
 Files that can't be parsed or have missing ranker keys are skipped with a
 warning; ranking still proceeds over the surviving pool.
@@ -68,7 +70,10 @@ _RANK_DIRECTION: dict[str, bool] = {
     "ranking_score": True,
     "gpde": False,
     "random": True,  # irrelevant: the random path does not sort
+    "facility_location": True,  # higher marginal coverage gain = better
+    "facility_location_ptm": True,  # same, weighted by ptm_rna (fallback: ptm)
 }
+_FACILITY_LOCATION_KEYS = frozenset({"facility_location", "facility_location_ptm"})
 
 
 @dataclass
@@ -132,6 +137,18 @@ def _load_rows(dump_dir: Path, sample_name: str, rank_by: str, since: Optional[f
 
         if rank_by == "random":
             val = 0.0  # placeholder; not used for sorting
+        elif rank_by == "facility_location":
+            val = 1.0  # uniform weight
+        elif rank_by == "facility_location_ptm":
+            v = d.get("ptm_rna")
+            if v is None or not isinstance(v, (int, float)) or not math.isfinite(v):
+                v = d.get("ptm")
+            if v is None or not isinstance(v, (int, float)) or not math.isfinite(v):
+                logger.warning(
+                    f"[rank] skip {summary_path.name} (missing or non-finite ptm_rna/ptm for {rank_by!r})"
+                )
+                continue
+            val = max(float(v), 0.0)
         else:
             v = d.get(rank_by)
             if v is None or not isinstance(v, (int, float)) or not math.isfinite(v):
@@ -153,6 +170,156 @@ def _load_rows(dump_dir: Path, sample_name: str, rank_by: str, since: Optional[f
     return rows
 
 
+def _rna_d0(n_res: int) -> float:
+    """US-align RNA TM-score scale d0 (matches nucleo.model.sample_confidence.calculate_normalization_rna)."""
+    if n_res < 30:
+        return 0.3 if n_res < 12 else 0.4 if n_res < 16 else 0.5 if n_res < 20 else 0.6 if n_res < 24 else 0.7
+    return 0.6 * math.sqrt(n_res - 0.5) - 2.5
+
+
+def _load_c1_coords(struct_path: Path) -> "Optional[dict[tuple[str, int, str], np.ndarray]]":
+    """Read nucleotide C1' coordinates keyed by (chain_name, seq_num, icode) from the first model/conformer."""
+    import gemmi
+
+    try:
+        st = gemmi.read_structure(str(struct_path))
+    except Exception as exc:
+        logger.warning(f"[rank] skip {struct_path.name} (structure parse error: {exc})")
+        return None
+    if len(st) == 0:
+        return None
+    coords: dict[tuple[str, int, str], np.ndarray] = {}
+    for chain in st[0]:
+        for res in chain.first_conformer():
+            atom = res.find_atom("C1'", "*")
+            if atom is not None:
+                key = (chain.name, int(res.seqid.num), str(res.seqid.icode))
+                if key not in coords:
+                    coords[key] = np.array([atom.pos.x, atom.pos.y, atom.pos.z], dtype=np.float64)
+    return coords if len(coords) >= 3 else None
+
+
+def pairwise_c1_tm_matrix(coords_list: "list[np.ndarray]") -> np.ndarray:
+    """Symmetric pairwise proper-rotation Kabsch C1' RNA TM-score matrix in [0, 1].
+
+    Each entry of ``coords_list`` has shape ``(L, 3)`` with identical residue ordering.
+    Reflections are excluded (``det(R) = +1``).
+    """
+    n = len(coords_list)
+    if n == 0:
+        return np.zeros((0, 0), dtype=np.float64)
+    n_res = coords_list[0].shape[0]
+    d0_sq = _rna_d0(n_res) ** 2
+    centered = [np.asarray(c, dtype=np.float64) - np.mean(c, axis=0, keepdims=True) for c in coords_list]
+    sim = np.eye(n, dtype=np.float64)
+    for i in range(n):
+        pi = centered[i]
+        for j in range(i + 1, n):
+            qj = centered[j]
+            u, _, vt = np.linalg.svd(pi.T @ qj)
+            rot = vt.T @ np.diag([1.0, 1.0, 1.0 if np.linalg.det(vt.T @ u.T) >= 0.0 else -1.0]) @ u.T
+            dist_sq = np.sum((pi @ rot.T - qj) ** 2, axis=-1)
+            tm_ij = float(np.mean(1.0 / (1.0 + dist_sq / d0_sq)))
+            sim[i, j] = sim[j, i] = tm_ij
+    return sim
+
+
+def select_facility_location(
+    sim_matrix: np.ndarray,
+    top_n: int,
+    weights: "Optional[np.ndarray]" = None,
+    group_ids: "Optional[list[str]]" = None,
+    max_per_group: "Optional[int]" = None,
+) -> "list[tuple[int, float]]":
+    """Greedy (1 - 1/e)-optimal monotone submodular facility-location selection.
+
+    Maximizes ``(1 / sum(w)) * sum_j w_j * max_{i in S} sim_matrix[i, j]`` over ``|S| <= top_n``,
+    returning ``(index, marginal_gain)`` in selection order. Ties break deterministically to the
+    lowest index. Rank 1 is the weighted medoid; subsequent ranks cover distinct high-mass modes.
+    """
+    n = sim_matrix.shape[0]
+    if n == 0 or top_n <= 0:
+        return []
+    w = np.ones(n, dtype=np.float64) if weights is None else np.asarray(weights, dtype=np.float64)
+    w_sum = float(np.sum(w))
+    if w_sum <= 0.0:
+        logger.warning("[rank] facility_location weights sum to 0; falling back to uniform weights")
+        w = np.ones(n, dtype=np.float64)
+        w_sum = float(n)
+    w_norm = w / w_sum
+
+    chosen: list[tuple[int, float]] = []
+    used = np.zeros(n, dtype=bool)
+    group_counts: dict[str, int] = {}
+    cur_max = np.zeros(n, dtype=np.float64)
+    cur_obj = 0.0
+
+    for _ in range(min(top_n, n)):
+        best_idx = -1
+        best_obj = -1.0
+        objs = np.maximum(cur_max[None, :], sim_matrix) @ w_norm
+        for i in range(n):
+            if used[i]:
+                continue
+            if group_ids is not None and max_per_group is not None:
+                if group_counts.get(group_ids[i], 0) >= max_per_group:
+                    continue
+            val = float(objs[i])
+            if val > best_obj:
+                best_obj = val
+                best_idx = i
+        if best_idx < 0:
+            break
+        used[best_idx] = True
+        if group_ids is not None:
+            gid = group_ids[best_idx]
+            group_counts[gid] = group_counts.get(gid, 0) + 1
+        gain = max(0.0, best_obj - cur_obj)
+        chosen.append((best_idx, gain))
+        cur_max = np.maximum(cur_max, sim_matrix[best_idx])
+        cur_obj = best_obj
+    return chosen
+
+
+def _select_by_facility_location(
+    rows: "list[_Row]",
+    top_n: int,
+    weighted: bool,
+    group_ids: "Optional[list[str]]" = None,
+    max_per_group: "Optional[int]" = None,
+) -> "list[tuple[int, float]]":
+    """Load shared C1' coordinates for ``rows`` and run greedy facility-location selection.
+
+    Returns ``(original_row_index, marginal_gain)`` pairs.
+    """
+    valid_indices: list[int] = []
+    coord_maps: list[dict[tuple[str, int, str], np.ndarray]] = []
+    for i, r in enumerate(rows):
+        cmap = _load_c1_coords(r.cif)
+        if cmap is not None:
+            valid_indices.append(i)
+            coord_maps.append(cmap)
+        else:
+            logger.warning(f"[rank] skip {r.cif.name} (fewer than 3 C1' atoms for facility_location)")
+    if not valid_indices:
+        return []
+
+    common_keys = sorted(set.intersection(*(set(m.keys()) for m in coord_maps)))
+    if len(common_keys) < 3:
+        logger.warning(
+            f"[rank] only {len(common_keys)} shared C1' residue(s) across {len(valid_indices)} candidates; "
+            "cannot run facility_location"
+        )
+        return []
+
+    coords_list = [np.stack([m[k] for k in common_keys], axis=0) for m in coord_maps]
+    sim = pairwise_c1_tm_matrix(coords_list)
+    weights = np.array([rows[i].ranker_value for i in valid_indices], dtype=np.float64) if weighted else None
+    sub_groups = [group_ids[i] for i in valid_indices] if group_ids is not None else None
+    picks = select_facility_location(sim, top_n=top_n, weights=weights, group_ids=sub_groups, max_per_group=max_per_group)
+    return [(valid_indices[sub_i], gain) for sub_i, gain in picks]
+
+
 def _select(rows: "list[_Row]", top_n: int, rank_by: str, random_seed: int) -> "list[_Row]":
     if not rows:
         return []
@@ -160,6 +327,13 @@ def _select(rows: "list[_Row]", top_n: int, rank_by: str, random_seed: int) -> "
         rng = np.random.default_rng(random_seed)
         idx = rng.choice(len(rows), size=min(top_n, len(rows)), replace=False)
         return [rows[int(i)] for i in idx]
+    if rank_by in _FACILITY_LOCATION_KEYS:
+        picks = _select_by_facility_location(rows, top_n=top_n, weighted=(rank_by == "facility_location_ptm"))
+        out: list[_Row] = []
+        for idx, gain in picks:
+            r = rows[idx]
+            out.append(_Row(r.seed, r.sample_idx, gain, r.cif, r.pdb, r.summary))
+        return out
 
     descending = _RANK_DIRECTION[rank_by]
     rows_sorted = sorted(rows, key=lambda r: r.ranker_value, reverse=descending)
@@ -288,6 +462,9 @@ def fleet_rank_and_symlink(
                 rng = np.random.default_rng(random_seed)
                 idx = rng.permutation(len(rows))[:max_per_ckpt]
                 kept = [rows[int(i)] for i in idx]
+            elif rank_by in _FACILITY_LOCATION_KEYS:
+                # Preserve full weight/pool for joint Stage 2 facility-location (cap enforced in Stage 2).
+                kept = rows
             else:
                 descending = _RANK_DIRECTION[rank_by]
                 kept = sorted(rows, key=lambda r: r.ranker_value, reverse=descending)[:max_per_ckpt]
@@ -306,6 +483,8 @@ def fleet_rank_and_symlink(
                 rng = np.random.default_rng(random_seed + _deterministic_seed_offset(cid))
                 idx = rng.permutation(len(local_rows))[:max_per_ckpt]
                 kept_local = [local_rows[int(i)] for i in idx]
+            elif local_rb in _FACILITY_LOCATION_KEYS:
+                kept_local = _select(local_rows, top_n=max_per_ckpt, rank_by=local_rb, random_seed=random_seed)
             else:
                 descending = _RANK_DIRECTION[local_rb]
                 kept_local = sorted(local_rows, key=lambda r: r.ranker_value, reverse=descending)[:max_per_ckpt]
@@ -319,27 +498,40 @@ def fleet_rank_and_symlink(
         logger.warning(f"[fleet-rank] empty pool across ckpts={ckpt_ids} for {sample_name}")
         return None
 
-    # Stage 2: cross-ckpt sort by global ranker. ranker_value on rows is the
+    # Stage 2: cross-ckpt selection by global ranker. ranker_value on rows is the
     # global ranker now (regardless of local pre-selection ranker).
-    if rank_by == "random":
-        rng = np.random.default_rng(random_seed)
-        order = rng.permutation(len(pool))
-        pool_sorted = [pool[int(i)] for i in order]
-    else:
-        descending = _RANK_DIRECTION[rank_by]
-        pool_sorted = sorted(pool, key=lambda cr: cr[1].ranker_value, reverse=descending)
-
-    # Walk the pool, accept up to top_n with the per-ckpt cap (Stage 1 already
-    # applies it; this check repeats it).
     accepted: list[tuple[str, _Row, str]] = []
     per_ckpt_accepted: dict[str, int] = {cid: 0 for cid in ckpt_ids}
-    for cid, row, local_rb in pool_sorted:
-        if len(accepted) >= top_n:
-            break
-        if per_ckpt_accepted.get(cid, 0) >= max_per_ckpt:
-            continue
-        accepted.append((cid, row, local_rb))
-        per_ckpt_accepted[cid] = per_ckpt_accepted.get(cid, 0) + 1
+    if rank_by in _FACILITY_LOCATION_KEYS:
+        pool_rows = [cr[1] for cr in pool]
+        pool_cids = [cr[0] for cr in pool]
+        picks = _select_by_facility_location(
+            pool_rows,
+            top_n=top_n,
+            weighted=(rank_by == "facility_location_ptm"),
+            group_ids=pool_cids,
+            max_per_group=max_per_ckpt,
+        )
+        for idx, gain in picks:
+            cid, r, local_rb = pool[idx]
+            accepted.append((cid, _Row(r.seed, r.sample_idx, gain, r.cif, r.pdb, r.summary), local_rb))
+            per_ckpt_accepted[cid] = per_ckpt_accepted.get(cid, 0) + 1
+    else:
+        if rank_by == "random":
+            rng = np.random.default_rng(random_seed)
+            order = rng.permutation(len(pool))
+            pool_sorted = [pool[int(i)] for i in order]
+        else:
+            descending = _RANK_DIRECTION[rank_by]
+            pool_sorted = sorted(pool, key=lambda cr: cr[1].ranker_value, reverse=descending)
+
+        for cid, row, local_rb in pool_sorted:
+            if len(accepted) >= top_n:
+                break
+            if per_ckpt_accepted.get(cid, 0) >= max_per_ckpt:
+                continue
+            accepted.append((cid, row, local_rb))
+            per_ckpt_accepted[cid] = per_ckpt_accepted.get(cid, 0) + 1
 
     if not accepted:
         return None
